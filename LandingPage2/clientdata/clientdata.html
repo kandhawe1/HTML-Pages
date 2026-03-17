@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Data</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .form-container {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        .mobile-container {
+            display: none;
+        }
+
+        .mobile-card {
+            border: 1px solid #ddd;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+        }
+
+        .mobile-card div {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            border-bottom: 1px dashed #ccc;
+        }
+
+        .mobile-card div:last-child {
+            border-bottom: none;
+        }
+
+        .mobile-card strong {
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .table-container {
+                display: none;
+            }
+            .mobile-container {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<h2>Non-Approved Stock Pledge</h2>
+
+<div class="form-container">
+    <label for="clientCode">Enter Client Code: </label>
+    <input type="text" id="clientCode" placeholder="Enter code...">
+    <button onclick="fetchClientData()">Search</button>
+</div>
+	
+<p>We would like to inform you of an important update regarding margin requirements. Effective <b>Wednesday, March 12, 2025</b>, we will no longer provide limits against <b>Non-Approved Stock Pledge</b> with us. This decision has been taken to streamline compliance with regulatory guidelines and to enhance operational efficiency.</p>
+
+<p>Details of Non Approved Collateral is as under:</p>
+<!-- Table View for Desktop -->
+<div class="table-container">
+    <table id="clientTable">
+        <thead>
+            <tr id="tableHead"></tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+    </table>
+</div>
+
+<!-- Mobile View (Card Format) -->
+<div class="mobile-container" id="mobileContainer"></div>
+
+<script>
+	function getQueryParam(param) {
+        const urlParams = new URLSearchParams(window.location.search);
+        return urlParams.get(param) ? urlParams.get(param).trim() : null;
+    }
+
+    function parseCSV(csv) {
+        const lines = csv.split("\n").filter(line => line.trim() !== "");
+        const headers = lines[0].split(",");
+        const result = [];
+
+        for (let i = 1; i < lines.length; i++) {
+            const data = lines[i].split(",");
+            const obj = {};
+            headers.forEach((header, index) => {
+                obj[header.trim()] = data[index] ? data[index].trim() : "";
+            });
+            result.push(obj);
+        }
+        return result;
+    }
+
+    function fetchClientData() {
+        const clientCode = document.getElementById("clientCode").value.trim().toUpperCase();
+        if (!clientCode) {
+            alert("Please enter a client code.");
+            return;
+        }
+
+        fetch('Non Approved Stock_07.03.25.csv')
+            .then(response => response.text())
+            .then(csvText => {
+                const data = parseCSV(csvText);
+                const filteredData = data.filter(item => String(item.Code).toUpperCase() === clientCode);
+                
+                const tableHead = document.getElementById("tableHead");
+                const tableBody = document.getElementById("tableBody");
+                const mobileContainer = document.getElementById("mobileContainer");
+                
+                tableHead.innerHTML = "";
+                tableBody.innerHTML = "";
+                mobileContainer.innerHTML = "";
+
+                if (filteredData.length > 0) {
+                    Object.keys(filteredData[0]).forEach(key => {
+                        let th = document.createElement("th");
+                        th.textContent = key;
+                        tableHead.appendChild(th);
+                    });
+
+                    filteredData.forEach(item => {
+                        let row = tableBody.insertRow();
+                        Object.values(item).forEach(value => {
+                            let cell = row.insertCell();
+                            cell.textContent = value;
+                        });
+                    });
+
+                    filteredData.forEach(item => {
+                        let card = document.createElement("div");
+                        card.classList.add("mobile-card");
+
+                        Object.entries(item).forEach(([key, value]) => {
+                            let div = document.createElement("div");
+                            div.innerHTML = `<strong>${key}:</strong> <span>${value}</span>`;
+                            card.appendChild(div);
+                        });
+
+                        mobileContainer.appendChild(card);
+                    });
+                } else {
+                    mobileContainer.innerHTML = `<p>No records found for client <b>${clientCode}</b></p>`;
+                }
+            })
+            .catch(error => {
+                console.error("Error loading CSV:", error);
+                document.getElementById("mobileContainer").innerHTML = `<p style="color: red;">⚠ Error loading CSV file.</p>`;
+            });
+    }
+	
+	// Check for client code in the query string and auto-search
+    window.onload = function () {
+        const clientCode = getQueryParam('client');
+        if (clientCode) {
+            document.getElementById("clientCode").value = clientCode.trim().toUpperCase();
+            fetchClientData();
+        }
+    };
+</script>
+
+<p>We kindly request you to take the necessary actions to meet your margin requirements in light of
+this change. To avoid any disruptions to your trading activities, we recommend the following:
+
+<ol>
+<li><b>Review Your Current Pledges: </b>Assess your pledged stocks and ensure they fall under the list of approved securities.</li>
+
+<li><b>Meet Margin Requirements: </b>Arrange alternative funds or securities from the approved list to maintain adequate margins.</li>
+
+<li><b>Contact Us for Assistance: </b>If you require clarification or support, please feel free to reach out to our [Support Team/Relationship Manager] at [contact information]</li>
+</ol>
+</p>
+
+<p>We greatly value your business and are committed to making this transition as seamless as
+possible. Thank you for your cooperation and understanding.</p>
+
+</body>
+</html>

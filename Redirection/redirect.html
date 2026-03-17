@@ -1,0 +1,156 @@
+<html>
+ <head>
+<script type="text/JavaScript">
+var os = [
+    { name: 'Windows Phone', value: 'Windows Phone', version: 'OS' },
+    { name: 'Windows', value: 'Win', version: 'NT' },
+    { name: 'iPhone', value: 'iPhone', version: 'OS' },
+    { name: 'iPad', value: 'iPad', version: 'OS' },
+    { name: 'Kindle', value: 'Silk', version: 'Silk' },
+    { name: 'Android', value: 'Android', version: 'Android' },
+    { name: 'PlayBook', value: 'PlayBook', version: 'OS' },
+    { name: 'BlackBerry', value: 'BlackBerry', version: '/' },
+    { name: 'Macintosh', value: 'Mac', version: 'OS X' },
+    { name: 'Linux', value: 'Linux', version: 'rv' },
+    { name: 'Palm', value: 'Palm', version: 'PalmOS' }
+];
+
+var browser = [
+    { name: 'Chrome', value: 'Chrome', version: 'Chrome' },
+    { name: 'Firefox', value: 'Firefox', version: 'Firefox' },
+    { name: 'Safari', value: 'Safari', version: 'Version' },
+    { name: 'Internet Explorer', value: 'MSIE', version: 'MSIE' },
+    { name: 'Opera', value: 'Opera', version: 'Opera' },
+    { name: 'BlackBerry', value: 'CLDC', version: 'CLDC' },
+    { name: 'Mozilla', value: 'Mozilla', version: 'Mozilla' }
+];
+
+var header = [
+    navigator.platform,
+    navigator.userAgent,
+    navigator.appVersion,
+    navigator.vendor,
+    window.opera
+];
+
+
+function matchItem(string, data) {
+    var i = 0,
+        j = 0,
+        html = '',
+        regex,
+        regexv,
+        match,
+        matches,
+        version;
+    
+    for (i = 0; i < data.length; i += 1) {
+        regex = new RegExp(data[i].value, 'i');
+        match = regex.test(string);
+        if (match) {
+            regexv = new RegExp(data[i].version + '[- /:;]([\d._]+)', 'i');
+            matches = string.match(regexv);
+            version = '';
+            if (matches) { if (matches[1]) { matches = matches[1]; } }
+            if (matches) {
+                matches = matches.split(/[._]+/);
+                for (j = 0; j < matches.length; j += 1) {
+                    if (j === 0) {
+                        version += matches[j] + '.';
+                    } else {
+                        version += matches[j];
+                    }
+                }
+            } else {
+                version = '0';
+            }
+            return {
+                name: data[i].name,
+                version: parseFloat(version)
+            };
+        }
+    }
+    return { name: 'unknown', version: 0 };
+}
+
+function Redirect() {
+	var agent = header.join(' ');
+	var osData = this.matchItem(agent, os);
+	var browserData = this.matchItem(agent, browser);
+	
+	var finalLink = "https://play.google.com/store/apps/details?id=com.bpwealth.stoxbox&hl=en_IN&gl=US";
+	
+	var isMobile = mobileCheck();
+	
+	if( isAndroid() === true){
+		finalLink = "https://play.google.com/store/apps/details?id=com.bpwealth.stoxbox&hl=en_IN&gl=US";
+	}
+	else if( isIOS() === true){
+		finalLink = "https://apps.apple.com/us/app/stoxbox/id1597988143";
+	}
+	else
+	{
+		if( isMobile === true ){
+			finalLink = "http://ur5h8.app.link/";
+		}
+		else
+		{
+			if (osData.name === 'Windows') { 
+				finalLink = "https://powertrader.stoxbox.in/";
+			}
+			else{
+				finalLink = "https://apps.apple.com/us/app/stoxbox/id1597988143";
+			}			
+			
+		}
+	}
+
+	window.location.href = finalLink;
+}
+
+
+
+function mobileCheck() {
+ var status = false;
+ if (navigator.userAgent.match(/Android/i)
+ || navigator.userAgent.match(/webOS/i)
+ || navigator.userAgent.match(/iPhone/i)
+ || navigator.userAgent.match(/iPad/i)
+ || navigator.userAgent.match(/iPod/i)
+ || navigator.userAgent.match(/BlackBerry/i)
+ || navigator.userAgent.match(/Windows Phone/i)) {
+	status = true ;
+ } 
+ return status;
+}
+
+function mobileCheckv2() {
+ var answer = window.orientation > 1;
+ alert(answer ? 'It is a mobile device' : 'It is not a mobile device');
+}
+
+function isAndroid() {
+ var status = false;
+ if (navigator.userAgent.match(/Android/i)) {
+	status = true ;
+ } 
+ return status;
+}
+
+function isIOS() {
+ var status = false;
+ if (navigator.userAgent.match(/iPhone/i)
+	 || navigator.userAgent.match(/iPad/i)
+	 || navigator.userAgent.match(/iPod/i)) {
+	status = true ;
+ } 
+ return status;
+}
+
+
+document.write("You will be redirected to the main page in 1 second.");
+
+setTimeout(function() { Redirect();}, 10);
+</script>
+ </head>
+</html>

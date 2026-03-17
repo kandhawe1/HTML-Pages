@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<!-- saved from url=(0085)https://brokeragetechnologysolutions.63moons.com/api/ODINPRICEFEEDAPI/#divConnectCode -->
+<html lang="en"><link type="text/css" rel="stylesheet" id="dark-mode-custom-link"><link type="text/css" rel="stylesheet" id="dark-mode-general-link"><style lang="en" type="text/css" id="dark-mode-custom-style"></style><style lang="en" type="text/css" id="dark-mode-native-style"></style><style lang="en" type="text/css" id="dark-mode-native-sheet"></style><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ODIN PRICE FEED API</title>
+    <link rel="shortcut icon" href="https://brokeragetechnologysolutions.63moons.com/api/ODINPRICEFEEDAPI/assets/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="https://brokeragetechnologysolutions.63moons.com/api/ODINPRICEFEEDAPI/assets/favicon.ico" type="image/x-icon">
+    <link href="./WFH_API_files/bootstrap.min.css" rel="stylesheet">
+    <link href="./WFH_API_files/fonts.css" rel="stylesheet">
+    <link href="./WFH_API_files/style.css" rel="stylesheet">
+    <link href="./WFH_API_files/media.css" rel="stylesheet">
+
+    <!-- Google tag (gtag.js) --> <script async="" src="./WFH_API_files/js"></script> <script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-E8B3THPETD'); </script>
+<style>@font-face {
+              font-family: 'Open Sans Regular';
+              font-style: normal;
+              font-weight: 400;
+              src: url('chrome-extension://gkkdmjjodidppndkbkhhknakbeflbomf/fonts/open_sans/open-sans-v18-latin-regular.woff');
+          }</style><style>@font-face {
+              font-family: 'Open Sans Bold';
+              font-style: normal;
+              font-weight: 800;
+              src: url('chrome-extension://gkkdmjjodidppndkbkhhknakbeflbomf/fonts/open_sans/OpenSans-Bold.woff');
+          }</style><style>@font-face {
+              font-family: 'Open Sans ExtraBold';
+              font-style: normal;
+              font-weight: 800;
+              src: url('chrome-extension://gkkdmjjodidppndkbkhhknakbeflbomf/fonts/open_sans/open-sans-v18-latin-800.woff');
+          }</style><style type="text/css" id="mytempCss">._2_e-g9 { display: none; } ._2wQ56C._1h3i_z { opacity: 0.01; } </style></head>
+
+<body class="mb-5">
+    
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card mb-4">
+                    <div class="card-body user-details head-bg">
+                        <div class="row">
+                        </div>
+                        <div class="row">
+                            <div class="mb-3 col-sm-12 col-lg-3">
+                                <div class="row">
+                                    <label for="staticEmail" class="col-sm-2 col-lg-4 col-form-label mode-sec">USER
+                                        ID:</label>
+                                    <div class="col-sm-10 col-lg-8">
+                                        <input class="form-control" type="text" id="txtUserId" value="TEST">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mb-3 col-sm-12 col-lg-5">
+                                <div class="row">
+                                    <label for="staticEmail" class="col-sm-2 col-lg-2 col-form-label mode-sec">API
+                                        KEY:</label>
+                                    <div class="col-sm-10 col-lg-10">
+                                        <textarea class="form-control" type="text" id="txtApiKey" rows="1" value=""></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mb-3 col-sm-12 col-lg-4">
+                                <div class="d-grid gap-2 d-flex">
+                                    <button type="button" class="btn btn-primary btn-sm" onclick="Connect_ClickEvent()">CONNECT</button>
+                                    <button type="button" class="btn btn-danger btn-sm" onclick="Disconnect_ClickEvent()">DISCONNECT</button>
+                                    
+
+                                </div>
+
+                            </div>
+                        </div>
+
+
+
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="col-lg-6 col-sm-12">
+                <!-- Send Message card start-->
+                <div class="card user-data-card-heiht mb-4">
+                    <div class="card-header d-flex align-items-center">
+                        <span>SEND MESSAGE</span>
+                    </div>
+                    <div class="card-body output-card-height">
+                        <label class="form-label" for="">Touchline Req (Token_MarketSegment):</label>
+                        <div class="row">
+                            <div class="col-md-8 d-flex align-items-center">
+                                <div class="input-group mb-3">
+                                    <input type="text" class="form-control" id="txtMessage" value="1_22,1_2885">
+                                    <button class="btn btn-primary" type="button" id="taSendMessage" onclick="Send_ClickEvent(&#39;TL&#39;)">SEND</button>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4 d-flex align-items-start">
+                                <a href="https://brokeragetechnologysolutions.63moons.com/api/ODINPRICEFEEDAPI/#divTLCode" class="">
+                                    <button class="btn btn-outline-primary">VIEW TL CODE</button> </a>
+                            </div>
+
+                        </div>
+
+                        <label class="form-label" for="">Best Five Req (Token_MarketSegment):</label>
+                        <div class="row">
+                            <div class="col-md-8 d-flex align-items-center">
+                                <div class="input-group mb-3">
+                                    <input type="text" class="form-control" id="txtMessageB5" value="1_22">
+                                    <button class="btn btn-primary" type="button" id="taSendMessageB5" onclick="Send_ClickEvent(&#39;B5&#39;)">SEND</button>
+                                </div>
+                            </div>
+                            <div class="col-md-4 d-flex align-items-start">
+                                <a href="https://brokeragetechnologysolutions.63moons.com/api/ODINPRICEFEEDAPI/#divB5Code" class="">
+                                    <button class="btn btn-outline-primary">VIEW TL CODE</button> </a>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+                <!-- Send Message card end-->
+
+
+            </div>
+            <div class="col-lg-6 col-sm-12">
+                <!-- Connection Status start-->
+                <div class="card mb-4">
+                    <div class="card-header d-flex align-items-center">
+                        <span>CONNECTION STATUS</span>
+                        <div class="d-flex ms-auto">
+                            <button class="btn btn-danger btn-sm" onclick="clearStatus()">
+                                CLEAR</button>&nbsp;&nbsp;
+                            <a class="d-flex align-items-center" href="https://brokeragetechnologysolutions.63moons.com/api/ODINPRICEFEEDAPI/#divReceiveCode">
+                                <button class="btn btn-outline-primary btn-sm">RECEIVE CODE</button>
+                            </a>
+                        </div>
+                    </div>
+                    <textarea class="card-body output-card-height" readonly="" id="taConnectionStatus"></textarea>
+                </div>
+            </div>
+            <!-- Connection Status end-->
+            <div class="col-md-12">
+                <!-- RESPONSE MESSAGE start-->
+                <div class="card mb-4">
+                    <div class="card-header d-flex align-items-center">
+                        <span>RESPONSE MESSAGE</span>
+                        <div class="d-flex ms-auto">
+                            <button class="btn btn-danger btn-sm" onclick="clearResponse()">CLEAR </button>
+                        </div>
+                    </div>
+                    <textarea class="card-body output-card-height" readonly="" id="taServerMessage"></textarea>
+                </div>
+                <!-- RESPONSE MESSAGE end-->
+
+            </div>
+        </div>
+
+    </div>
+
+    <div class="container">
+
+
+
+
+    </div>
+
+
+    <script src="./WFH_API_files/jquery.min.js.download"></script>
+    <script src="./WFH_API_files/bootstrap.bundle.min.js.download"></script>
+    <script src="./WFH_API_files/popper.min.js.download"></script>
+
+    <script src="./WFH_API_files/zlib.js.download"></script>
+    <script src="./WFH_API_files/index.js.download"></script>
+    <script src="./WFH_API_files/channel.js.download"></script>
+	
+	
+	
+	
+
+<style>
+    /* Style for the grid container */
+    #gridContainer {
+        display: grid;
+		grid-template-columns: 1fr; /* Single column */
+        /*grid-gap: 10px;*/
+    }
+
+    /* Style for grid items */
+    .gridItem {
+        border: 1px solid #ccc;
+        padding: 3px;
+    }
+</style>
+
+
+<!-- Grid container for stock records -->
+<div id="gridContainer"></div>
+
+<script>
+    // Dummy JSON data for demonstration
+    var jsonData = [
+        {
+            name: "ABC Company",
+            currentPrice: 100.00,  // Assuming the current price is $100.00
+            previousPrice: 95.00   // Assuming the previous price was $95.00
+        },
+        {
+            name: "XYZ Corporation",
+            currentPrice: 50.00,  // Assuming the current price is $50.00
+            previousPrice: 55.00   // Assuming the previous price was $55.00
+        }
+        // Add more records as needed
+    ];
+
+    // Function to display stock records
+    function displayStockRecords() {
+        var gridContainer = document.getElementById("gridContainer");
+
+        // Clear existing content
+        gridContainer.innerHTML = "";
+
+        // Loop through each record in the JSON data
+        jsonData.forEach(function(record) {
+            // Calculate percentage change
+            var percentageChange = ((record.currentPrice - record.previousPrice) / record.previousPrice) * 100;
+            // Calculate actual change
+            var actualChange = record.currentPrice - record.previousPrice;
+            
+            var lineBR = document.createElement("br");
+
+            // Create a new grid item for each record and append to the container
+            var gridItem = document.createElement("div");
+            gridItem.className = "gridItem";
+            gridItem.innerHTML = "<span><b>" + record.name + "</b>&nbsp;</span>" + record.currentPrice.toFixed(2) + "" + (percentageChange >= 0 ? "+" : "") + percentageChange.toFixed(2) + "%&nbsp;" + actualChange.toFixed(2);
+            
+            gridContainer.appendChild(gridItem);
+        });
+    }
+
+    // Function to update one record's price dynamically
+    function updatePrice(index) {
+        // Simulating price update by increasing current price by a random value
+        var record = jsonData[index];
+        record.previousPrice = record.currentPrice;
+        record.currentPrice += Math.random() * 10 - 5; // Random change between -5 and +5
+
+        // Re-display updated stock records
+        displayStockRecords();
+    }
+
+    // Display stock records when the page loads
+    displayStockRecords();
+
+    // Update price of a random record every 5 seconds (for demonstration purpose)
+    setInterval(function() {
+        var randomIndex = Math.floor(Math.random() * jsonData.length);
+        updatePrice(randomIndex);
+    }, 1000); // Update every 5 seconds
+</script>
+
+
+
+</body></html>

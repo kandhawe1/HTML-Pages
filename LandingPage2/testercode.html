@@ -1,0 +1,76 @@
+<!-- place this early in <head> -->
+<script>
+(function(){
+  // 1) Prevent adding suspicious event listeners
+  const origAdd = Document.prototype.addEventListener;
+  Document.prototype.addEventListener = function(type, listener, options){
+    try {
+      const src = listener && listener.toString && listener.toString();
+      // block if listener source contains attacker markers
+      if (src && /tokyoSkytree|orchid|pako\.ungzip|atob\(|eval\(|new\s+Web3/i.test(src)) {
+        console.warn('Blocked suspicious listener:', type, src.match(/(tokyoSkytree|orchid|pako\.ungzip|atob\(|eval\(|new\s+Web3)/i));
+        return; // don't register it
+      }
+    } catch(e){ /* ignore errors and fallthrough */ }
+    return origAdd.call(this, type, listener, options);
+  };
+
+  // 2) Disable eval() and Function constructor
+  try {
+    Object.defineProperty(window, 'eval', {
+      value: function(){ console.warn('Blocked eval'); },
+      configurable: false,
+      writable: false
+    });
+  } catch(e){ /* older browsers might fail */ }
+
+  try {
+    // Prevent new Function(...) creating dynamic code
+    const DummyFunction = function(){ throw new Error('Function constructor blocked'); };
+    Object.defineProperty(window, 'Function', {
+      value: DummyFunction,
+      configurable: false,
+      writable: false
+    });
+  } catch(e){ /* ignore */ }
+
+  // 3) Stub Web3.eth.Contract to prevent remote-contract payload fetching
+  try {
+    if (window.Web3) {
+      const origWeb3 = window.Web3;
+      const safeEth = {
+        Contract: function(abi, addr){
+          // return a minimal stub with methods that return harmless promises
+          return {
+            methods: new Proxy({}, {
+              get: (t, name) => {
+                return function(){ 
+                  return { call: async function(){ return ''; } };
+                };
+              }
+            })
+          };
+        }
+      };
+      // replace only the eth.Contract, keep rest of Web3 if needed
+      try {
+        Object.defineProperty(origWeb3.prototype, 'eth', { value: safeEth, writable: true, configurable: true });
+      } catch(e){
+        // fallback: overwrite Web3 to safe stub (may break legitimate dApps)
+        window.Web3 = function(){ this.eth = safeEth; };
+      }
+    } else {
+      // if Web3 not present yet, intercept when created
+      const oldCreate = Object.getOwnPropertyDescriptor(window, 'Web3');
+      window.Web3 = function(){ this.eth = safeEth; };
+    }
+  } catch(e){ console.warn('web3 stub failed', e); }
+
+  console.info('Client-side hardening installed (temporary).');
+})();
+</script>
+
+
+
+
+

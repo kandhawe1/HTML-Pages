@@ -1,0 +1,2209 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta name="description" content="StoxCalls Stock Market NSE BSE Landing Page Open Demat Account Charges Form">
+    <title>StoxBox - StoxCalls</title>
+	<link rel="icon" href="assets/images/stoxbox.svg">
+	
+	<link rel="preconnect" href="https://connect.facebook.net">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	
+	<link href='https://fonts.googleapis.com/css?family=Montserrat&display=swap&subset=latin' rel='stylesheet'>
+    <link rel="stylesheet" href="assets/css/stylesheet.css" />
+    <link rel="stylesheet" href="assets/css/responsive.css" />
+
+	<style>
+		body {
+			font-family: 'Montserrat';
+		}
+		
+		.form-group select {
+			font-family: "Montserrat";
+			width: 100%;
+			height: 50px;
+			padding: 0px 35px;
+			font-size: 15px;
+			font-weight: 400;
+			border-radius: 12px;
+			border: 1px solid #efefef;
+			margin-bottom: 10px;
+			color: #757E7E;
+		}
+		
+		.form-group input {
+			font-family: "Montserrat";
+		}
+		
+		.banner-section {
+			background: url( "assets/images/main_bannerfreedemat.webp" );
+		}
+		
+			
+		#sticky-bottom {
+			position: fixed;
+			bottom: 0;
+			width: 100%;
+			background-color: #26175C;
+			text-align: center;
+			padding: 1px 0;
+			box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+			display:none;
+		}
+		
+		.buttonImpact{
+			border-radius: 1.5rem;
+			background-color: #f6e58d;
+			color: #000;
+			transition: all .5s ease 0s;
+			box-shadow: 0 10px #f9ca24;
+			display: flex;
+			width: fit-content;
+			margin: 0 auto;
+			align-items: center;
+			text-decoration: none;
+			font-family: "proxima_novasemibold";
+			list-style: none;
+		}
+	
+		.comm-space {
+		  padding: 10px 0px 20px 0px;
+		  /* margin-top: 30px; */
+		  /* margin-bottom: -62px; */
+		}
+
+		/* General container styling */
+        .containerFeature1 {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 auto;
+            padding: 10px;
+            max-width: 1200px;
+            box-sizing: border-box;
+        }
+
+        /* Individual block styling */
+        .blockFeature1 {
+            flex: 1 1 15%;
+            margin: 10px;
+            padding: 20px;
+            text-align: center;
+            box-sizing: border-box;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s;
+			color: white;
+        }
+
+        /* Hover effect */
+        .blockFeature1:hover {
+            transform: scale(1.05);
+        }
+
+        /* Text styling inside blocks */
+        .blockFeature1 h2 {
+            font-size: 3.5em;
+            margin-bottom: 10px;
+        }
+
+        .blockFeature1 p {
+            font-size: 1.2em;
+            line-height: 1.5;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .blockFeature1 {
+                flex: 1 1 15%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .blockFeature1 {
+                flex: 1 1 30%;
+            }
+        }
+		
+		.containerFeature {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 auto;
+            padding: 10px;
+            max-width: 1200px;
+            box-sizing: border-box;
+        }
+		
+		
+		.containerBlock { 
+			display: flex;     
+			flex: 1 1 30%;
+			align-items: center; 
+			background: rgba(38, 23, 92, 0.1); 
+			padding: 10px; 
+			border-radius: 10px; 
+			box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+			margin: 10px;
+		}
+		.circleBlock { flex-shrink: 0; width: 80px; height: 80px; border-radius: 50%; overflow: hidden; display: flex; justify-content: center; align-items: center; background: #F5F7F9; margin-right: 20px;
+		}
+		.circleBlock img { object-fit: cover; }
+		.contentBlock { display: flex; flex-direction: column; }
+		.contentBlock h2 { margin: 0; font-size: 18px; color: #333; }
+		.contentBlock p { margin: 5px 0 0; font-size: 14px; color: #666; }
+		
+		.containerBlock:hover {
+            transform: scale(1.05);
+        }
+
+        /* Individual block styling */
+        .blockFeature {
+            flex: 1 1 30%;
+            margin: 10px;
+            padding: 5px;
+            text-align: center;
+            box-sizing: border-box;
+            border: 2px solid #ccc;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s;
+        }
+
+        /* Hover effect */
+        .blockFeature:hover {
+            transform: scale(1.05);
+        }
+
+        /* Text styling inside blocks */
+        .blockFeature h2 {
+            /*font-size: 0.8em;*/
+            margin-bottom: 10px;
+        }
+
+        .blockFeature p {
+            font-size: 1em;
+            line-height: 1.5;
+            color: #333;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 480px) {
+            .blockFeature {
+                flex: 1 1 30%;
+            }
+			.blockFeature span {
+				font-size: 0.7em;
+				display: inline-block;
+			}
+			.blockFeature h2 {
+            font-size: 0.8em;
+			}
+        }
+
+        @media (max-width: 320px) {
+            .blockFeature {
+                flex: 1 1 100%;
+            }
+			.blockFeature span {
+				font-size: 0.7em;
+				display: inline-block;
+			}
+			.blockFeature h2 {
+            font-size: 0.8em;
+			}
+        }
+		
+		.containerFeature3 {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 auto;
+            padding: 10px;
+            max-width: 1200px;
+            box-sizing: border-box;
+        }
+		
+		.containerImage{
+			display: none;
+		}
+		
+		.containerImage center img {
+            max-width: 500px;
+			max-height: 500px;
+        }
+
+        /* Individual block styling */
+        .blockFeature3 {
+            flex: 1 1 10%;
+            margin: 10px;
+            padding: 20px;
+            text-align: center;
+            box-sizing: border-box;
+            border-radius: 10px;
+            transition: transform 0.2s;
+        }
+
+        /* Hover effect */
+        .blockFeature3:hover {
+            transform: scale(1.05);
+        }
+
+        /* Text styling inside blocks */
+        .blockFeature3 h2 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+		
+		.blockFeature3 span {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .blockFeature3 p {
+            font-size: 1em;
+            line-height: 1.5;
+            color: #333;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .blockFeature3 {
+                flex: 1 1 45%;
+            }
+			
+			.containerImage center img {
+				max-width: 500px;
+				max-height: 500px;
+			}
+			
+			.containerImage{
+				display: block;
+			}
+			
+			.containerFeature3{
+				display: none;
+			}
+        }
+
+        @media (max-width: 480px) {
+            .blockFeature3 {
+                flex: 1 1 100%;
+            }
+			
+			.containerImage center img {
+				max-width: 100%;
+				max-height: 100%;
+			}
+			
+			.containerImage{
+				display: block;
+			}
+			
+			.containerFeature3{
+				display: none;
+			}
+        }
+		
+		.comm-section-hdnTitle {
+		  font-size: 50px;
+		  font-family: "Montserrat";
+		  line-height: 1;
+		  position: relative;
+		  color: #000000;
+		  padding-bottom: 12px;
+		  margin-bottom: 16px;
+		  text-align: center
+		}
+		
+		
+		.containerFeature4 {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 auto;
+            padding: 10px;
+            max-width: 1200px;
+            box-sizing: border-box;
+        }
+
+        /* Individual block styling */
+        .blockFeature4 {
+            flex: 1 1 10%;
+            margin: 10px;
+            padding: 20px;
+            background: linear-gradient(90deg, rgba(38,23,92,1) 15%, rgba(60,29,175,1) 85%);
+            box-sizing: border-box;
+            border: 2px solid #ccc;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s;
+			color: white;
+        }
+
+        /* Hover effect */
+        .blockFeature4:hover {
+            transform: scale(1.05);
+        }
+
+        /* Text styling inside blocks */
+        .blockFeature4 h2 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+		.blockFeature4 ul {
+            padding-left: 10px;
+        }
+
+        .blockFeature4 p {
+            font-size: 1em;
+            line-height: 1.5;
+            color: #333;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .blockFeature4 {
+                flex: 1 1 45%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .blockFeature4 {
+                flex: 1 1 100%;
+            }
+        }
+		
+		.box {
+		  display: grid;
+		  place-content: center;
+		  color: black;
+
+			  
+			  border: solid 5px transparent;
+			  border-radius: 2em;
+			  --gradient-border: conic-gradient(from var(--border-angle), transparent 25%, #08f, #f03 99%, transparent);
+			  
+			  background: 
+				// padding-box clip this background in to the overall element except the border.
+				var(--main-bg) padding-box,
+				// border-box extends this background to the border space
+				var(--gradient-border) border-box, 
+				// Duplicate main background to fill in behind the gradient border. You can remove this if you want the border to extend "outside" the box background.
+				var(--main-bg) border-box;
+			  
+			  background-position: center center;
+
+			  animation: bg-spin 3s linear infinite;
+			  @keyframes bg-spin {
+				to {
+				  --border-angle: 1turn;
+				}
+			  }
+
+			  &:hover {
+				animation-play-state: paused;
+			  }
+			}
+
+	@property --border-angle {
+	  syntax: "<angle>";
+	  inherits: true;
+	  initial-value: 0turn;
+	}
+
+
+/* Main container for the list */
+    .list-containerKYC {
+      padding: 20px;
+      width: 300px;
+    }
+
+    /* Individual list item styling */
+    .list-itemKYC {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    /* Green checkmark icon */
+    .checkmarkKYC {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: #28a745; /* Green color */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-size: 12px;
+      margin-right: 10px;
+    }
+
+    /* Text styling for the item */
+    .item-textKYC {
+      font-size: 16px;
+      color: #333;
+    }
+	
+	/* Parent container */
+    .kycfeature {
+      display: flex;
+      gap: 20px;
+    }
+
+    /* Individual div styles */
+    .kycfeature .box {
+      flex: 1;
+      background-color: #ffffff;
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+    }
+	
+	.bgblue {
+      background-color: #251755 !important;
+    }
+	
+	.kycfeature .box .title{
+		font-size: 50px; 
+		font-family: 'Montserrat'; 
+		line-height: 1; 
+		position: relative; 
+		color: #000000; 
+		padding-bottom: 12px; 
+		margin-bottom: 16px; 
+		text-align: left; 
+	}
+	
+	.kycfeature .box p{
+		text-align: left; 
+	}
+
+    /* Responsive styles */
+    @media (max-width: 768px) {
+      .kycfeature {
+        flex-direction: column;
+      }
+	  
+	  .kycfeature .box {
+        h2 { text-align: center; }
+		p {text-align: center;}
+		.title  { text-align: center; }
+      }
+	  
+	  
+    }
+	
+	.tableCharge{
+		border: 1px #ccc solid;
+		width:95%;
+	}
+	
+	.thCharge {
+        background-color: #ccc !important;
+		padding: 6px !important;
+		border: 1px #ccc solid;
+		color: #000;
+    }
+	
+	.thChargeCol2 {
+        background-color: #ccc !important;
+		padding: 6px !important;
+		border: 1px #ccc solid;
+		text-align: center;
+		font-weight: 700;
+		color: #000;
+    }
+	
+	.tdCharge {
+		border: 1px #ccc solid;
+        padding: 6px !important;
+		background-color: #fff !important;
+		color: #000;
+    }
+	
+	.tdChargeCol2 {
+		border: 1px #ccc solid;
+        padding: 6px !important;
+		background-color: #fff !important;
+		text-align: center;
+		font-weight: 700;
+		color: #000;
+    }
+	
+	.tdChargeCol2 span {
+		text-align: center;
+		font-weight: 400;
+		color: #857e7e;
+		font-size:14px;
+    }
+	
+	.bannerplaytext {
+      width: 330px;
+      background: rgba(255, 255, 255, 0.35); /* Translucent background */
+      color: white;
+      border-radius: 10px;
+      padding: 15px;
+      display: flex;
+      align-items: center;
+      font-family: Montserrat;
+      position: relative;
+    }
+
+    /* Left child div */
+    .bannerplaytext .left {
+      flex: 1;
+      text-align: center;
+    }
+
+    .bannerplaytext .left .number {
+      font-size: 20px;
+      font-weight: bold;
+	  margin-bottom: 5px;
+    }
+
+    .bannerplaytext .left .label {
+      font-size: 16px;
+    }
+
+    /* Separator line */
+    .bannerplaytext .separator {
+      width: 1px;
+      background-color: rgba(255, 255, 255, 0.5); /* Translucent white */
+      height: 100%;
+      margin: 0 5px;
+    }
+
+    /* Right child div */
+    .bannerplaytext .right {
+      flex: 1;
+      text-align: center;
+    }
+
+    .bannerplaytext .right .rating {
+      font-size: 20px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+	  margin-bottom: 5px;
+    }
+
+    .bannerplaytext .right .rating .star {
+      color: yellow;
+      margin-left: 5px;
+    }
+
+    .bannerplaytext .right .label {
+      font-size: 16px;
+    }
+	
+	.banner-content-wrap{
+	    display: flex;
+		gap: 60px;
+		justify-content: space-between;
+		align-items: center;
+		width: 100%;
+	}
+	
+	.banner-hdn {
+		font-size: 42pt;
+		margin-bottom: 0px;
+		font-family: "Montserrat";
+		color: #ffffff;
+		line-height: 1;
+		margin-top: 42px;
+	}
+	
+	.banner-hdndiv {
+		font-size: 42pt;
+		margin-bottom: 0px;
+		font-family: "Montserrat";
+		color: #ffff00;
+		line-height: 1;
+	}
+	
+	
+	
+	/* Carousel Container */
+    .carousel-container {
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Carousel Track */
+    .carousel-track {
+      display: flex;
+      animation: scroll 10s linear infinite;
+    }
+
+    /* Carousel Item */
+    .carousel-item {
+      flex: 1 0 15%; /* 4 images in desktop view */
+      box-sizing: border-box;
+      padding: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    /* Image Styling */
+    .carousel-item img {
+      height: auto;
+      border-radius: 10px;
+    }
+
+    /* Pause Animation on Hover */
+    .carousel-container:hover .carousel-track {
+      animation-play-state: paused;
+    }
+	
+	.playerimage{
+		zoom: 80%;
+	}
+	
+	.nohidden{
+		border: 1px #A65D1F solid; 
+		border-radius: 8px; 
+		color: #A65D1F; 
+		padding: 5px; 
+		width: 220px; 
+		font-weight:700
+	}
+	
+	.ctaStartNowMob{
+		display: none;
+	}
+	
+	.ctaStartNowDesk{
+		display: none;
+	}
+	
+	@media (max-width: 768px) {
+		.banner-content-wrap{
+			display: block !important;
+		}
+		
+		.banner-hdn-box {
+			max-width: 500px;
+		}
+		
+		.banner-hdn {
+			font-size: 25pt;
+		}
+		
+		.banner-hdndiv {
+			font-size: 25pt;
+		}
+		
+		.playerimage{
+			zoom: 40%;
+		}
+		
+		.nohidden{
+			margin: auto;
+		}
+		
+		.ctaStartNowMob{
+			display: block;
+		}
+		
+		.visDesk{
+			display: none;
+		}
+		
+		.visMobile{
+			display: block;
+		}
+		
+		.comm-section-hdnTitle {
+		  font-size: 30px;
+		}
+		
+		.kycfeature .box .title {
+			font-size: 30px !important;
+		}
+		
+		.tableCharge{
+			border: 1px #ccc solid !important;
+			width:95% !important;
+			margin-bottom: 10px !important;
+			zoom: 80% !important;
+		}
+		
+		.banner-hdn span {
+			font-size: 25pt !important;
+			font-family: "Montserrat";
+		}
+
+	}
+	
+	/* Animation Keyframes */
+    @keyframes scroll {
+      0% {
+        transform: translateX(0%);
+      }
+      100% {
+        transform: translateX(-100%);
+      }
+    }
+	
+	@media (min-width: 769px) {
+		.banner-content-wrap{
+			display: flex;
+			gap: 60px;
+			justify-content: space-between;
+			align-items: center;
+			width: 100%;
+		}
+		.banner-hdn-box {
+			max-width: 700px;
+		}
+		
+		.banner-hdn {
+			font-size: 42pt;
+		}
+		
+		.banner-hdndiv {
+			font-size: 42pt;
+		}
+		
+		.playerimage{
+			zoom: 80%;
+		}
+		
+		.nohidden{
+			text-align: left;
+		}
+
+		.ctaStartNowDesk{
+			display: block;
+		}
+		
+		.visDesk{
+			display: block;
+		}
+		
+		.visMobile{
+			display: none;
+		}
+		
+		.banner-hdn span {
+			font-family: "Montserrat";
+		}
+		
+	}
+	
+	.banner-hdn font {
+        font-size: 42pt;
+        font-family: 'Montserrat', sans-serif;
+        font-style: normal;
+        font-weight: 700;
+        color: white;
+    }
+	
+	
+	
+	
+		
+    </style>
+	
+	<script>
+		var emailAddress;
+	</script>
+	
+	<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "q3xm3dg41x");
+	</script>
+	
+	<!-- Meta Pixel Code -->
+	<script>
+	!function(f,b,e,v,n,t,s)
+	{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+	n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+	if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+	n.queue=[];t=b.createElement(e);t.async=!0;
+	t.src=v;s=b.getElementsByTagName(e)[0];
+	s.parentNode.insertBefore(t,s)}(window, document,'script',
+	'https://connect.facebook.net/en_US/fbevents.js');
+	fbq('init', '794881611575278');
+	fbq('track', 'PageView');
+	</script>
+	<noscript><img height="1" width="1" style="display:none"
+	src="https://www.facebook.com/tr?id=794881611575278&ev=PageView&noscript=1"
+	/></noscript>
+	<!-- End Meta Pixel Code -->
+
+	<!-- Google Tag Manager -->
+	<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+	new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+	j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+	'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+	})(window,document,'script','dataLayer','GTM-WCMCP6R');</script>
+	<!-- End Google Tag Manager -->
+	<script>
+	var player;
+	var playCounter = 0;
+	var utm_source, utm_medium, utm_campaign, utm_id;
+	var utm_term, utm_content, utm_adgroup, utm_adset, utm_ads, commSource;
+	var sub_id, affiliate_id;
+	utm_source = utm_medium = utm_campaign = utm_id = utm_term = utm_content = utm_adgroup = utm_adset = utm_ads = commSource = "";
+	sub_id = affiliate_id = "";
+	</script>
+	
+  </head>
+  <body>
+	<!-- Google Tag Manager (noscript) -->
+	<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WCMCP6R"
+	height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+	<!-- End Google Tag Manager (noscript) -->
+
+    <!-- Header Start -->
+    <header>
+      <div class="container">
+        <div class="logo-section">
+          <img src="assets/images/stoxbox-newlogo.webp" height="100%" width="100%" alt="stoxbox_logo" />
+        </div>
+      </div>
+    </header>
+    <!-- Header End -->
+
+    <!-- Banner Starts -->
+    <section class="banner-section">
+      
+	  
+      <div class="container">
+        <div class="banner-content-wrap" id="formElement">
+          <div class="banner-hdn-box">
+			<h1 class="banner-hdn">Maximize your <span>trading returns</span> with our accurate research!</h1>
+			<br>
+			<font weight="400" color="white">#BelieveInResearch</font>
+			<br>
+			<br>
+			<div class="bannerplaytext">
+				<!-- Left Side -->
+				<div class="left">
+				  <div class="number">100K+</div>
+				  <div class="label">Downloads</div>
+				</div>
+				<!-- Separator -->
+				<div class="separator"></div>
+				<!-- Right Side -->
+				<div class="right">
+				  <div class="rating">4.0+ <span class="star">★</span></div>
+				  <div class="label" style="width:100px">App Rating</div>
+				</div>
+				<div class="separator"></div>
+				<div class="right">
+				  <div class="rating">2nd <span class="star">&#127941;</span></div>
+				  <div class="label" style="width:104px">NDTV Profit*</div>
+				</div>
+			  </div>
+			  
+			  <p style="font-size:14px; font-weight: 400; color: white;margin-top:15px;">*Ranked 2nd by NDTV Profit for Diwali'24 Picks</p>
+          </div>
+          <div class="form-wrap">
+            <form name="frmregister" id="frmregister" method="post">
+              <div class="title">Open Free Demat Account</div>
+				
+              <div class="form-group">
+				<label for="fname" class="form-label" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">fname</label>
+                <input
+                  class="form-control form-control-lg usericon"
+                  type="text"
+                  placeholder="Your Name*"
+                  aria-label=".form-control-lg example"
+                  required  name="fname"  id="fname"        
+                />
+              </div>
+                
+              <div class="form-group">
+				<label for="email" class="form-label" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">email</label>
+                <input
+                  class="form-control form-control-lg mailicon"
+                  type="email"
+                  placeholder="Your Email id*"
+                  aria-label=".form-control-lg example"
+                 required     
+                    name="email"     
+                    id="email"         
+                />
+              </div>    
+			  
+			  
+			  
+			  <!-- Age dropdown -->
+			  <div class="form-group">
+				<label for="age" class="form-label" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">age</label>
+				<select
+				  class="form-control form-control-lg mailicon"
+				  name="age"
+				  id="age"
+				  required
+				>
+				  <option value="" disabled selected>Select Your Age</option>
+				  <option value="18 - 24 years" >18 - 24 years</option>
+				  <option value="25 - 30 years">25 - 30 years</option>
+				  <option value="Above 30 years">Above 30 years</option>
+				</select>
+			  </div>
+                
+                <div class="form-group">
+				<label for="phone" class="form-label" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">phone</label>
+                <input
+                  class="form-control form-control-lg callicon"
+                  type="text"
+                  placeholder="Your mobile number*"
+                  aria-label=".form-control-lg example"
+                   required     
+                 name="phone"     
+                 id="phone"    
+                 maxlength="10"           
+                />
+              </div>
+                
+                <!------ replace till here --->
+
+              <div class="checboxcls">
+				<label for="terms" class="form-label" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">terms</label>
+                <input
+                  type="checkbox"
+                 id="terms"
+                  name="terms"
+                 value="Yes" checked
+                />
+                <label for="check" class="checboxcls label">
+                  I consent to receive promotional & marketing updates from StoxBox via email, SMS, RCS and WhatsApp.</label>
+              </div>
+              <button type="button" href="javascript:void(0)" id="ctaBtnProtipsSubscribeNow" class="blue-btn" onclick="collectRedirect()">Get Started</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+	
+	<br>
+
+    <!-- ProTip Starts -->
+    <section class="comm-space">
+      <div class="body-container">
+		<div class="comm-section-hdnTitle">Why open a demat account with StoxBox? </div>
+		<div class="containerFeature">
+			<div class="containerBlock">
+				<div class="circleBlock">
+				  <img src="assets/images/why1_createwealth.webp" alt="advancechart">
+				</div>
+				<div class="contentBlock">
+				  <h2>Creating Wealth for Clients</h2>
+				</div>
+		    </div>
+			<div class="containerBlock">
+				<div class="circleBlock">
+				  <img src="assets/images/why2_premiumbuysell.webp" alt="Optionsbox">
+				</div>
+				<div class="contentBlock">
+				  <h2>Premium Buy-Sell Alerts</h2>
+				</div>
+		    </div>
+			<div class="containerBlock">
+				<div class="circleBlock">
+				  <img src="assets/images/why3_dedicateddealer.webp" alt="Stoxbox">
+				</div>
+				<div class="contentBlock">
+				  <h2>Dedicated Dealer</h2>
+				</div>
+		    </div>
+			<div class="containerBlock">
+				<div class="circleBlock">
+				  <img src="assets/images/why4_relationship.webp" alt="Stoxboxai">
+				</div>
+				<div class="contentBlock">
+				  <h2>Relationship Advisor</h2>
+				</div>
+		    </div>
+			<div class="containerBlock">
+				<div class="circleBlock">
+				  <img src="assets/images/why5_247.webp" alt="80yearsoflegacy">
+				</div>
+				<div class="contentBlock">
+				  <h2>24/7 Support</h2>
+				</div>
+		    </div>
+		</div>
+		
+		<div class="containerFeature">
+			
+		</div>
+		<br>
+        <a href="#frmregister" class="text_decoration_none">
+			<button class="blue-btn center" type="button">Open Now</button>
+		</a>
+        <br>
+		<br>
+      </div>
+    </section>
+    <!-- ProTip Ends -->
+
+
+
+    <!-- Analysts Starts -->
+    <section class="comm-space">
+		<div class="body-container">
+		<div class="kycfeature">
+		<div class="box">
+		  <div class="title">Open An Account In Minutes</div>
+			<p>
+				<div class="list-containerKYC">
+					<div class="list-itemKYC">
+					  <div class="checkmarkKYC">✔</div>
+					  <div class="item-textKYC">Add Contact Details</div>
+					</div>
+					<div class="list-itemKYC">
+					  <div class="checkmarkKYC">✔</div>
+					  <div class="item-textKYC">Verify Aadhar and PAN Card </div>
+					</div>
+					<div class="list-itemKYC">
+					  <div class="checkmarkKYC">✔</div>
+					  <div class="item-textKYC">Submit Bank Details</div>
+					</div>
+					<div class="list-itemKYC">
+					  <div class="checkmarkKYC">✔</div>
+					  <div class="item-textKYC">Upload Documents</div>
+					</div>
+					<div class="list-itemKYC">
+					  <div class="checkmarkKYC">✔</div>
+					  <div class="item-textKYC">E-Sign</div>
+					</div>	
+				</div>
+			</p>
+			<p>Note: Aadhar and PAN Card Details are mandatory</p>
+			<br>
+			<div class="ctaStartNowMob">
+				<center>
+					<a href="#frmregister" class="text_decoration_none" >
+						<button class="blue-btn center" type="button" style="margin: 0 !important;">Start Now</button>
+					</a>
+				</center>
+			</div>
+			<div class="ctaStartNowDesk">
+				<a href="#frmregister" class="text_decoration_none" >
+					<button class="blue-btn center" type="button" style="margin: 0 !important;">Start Now</button>
+				</a>
+			</div>
+		</div>
+		<div class="box bgblue">
+		  <p style="background-color: red">
+			<div id="player">
+				<img style="playerimage" src="assets/images/Just_pay_for_your_trades.webp" style="zoom:80%" />
+			</div>
+
+			<script>
+			  var tag = document.createElement('script');
+
+			  tag.src = "https://www.youtube.com/iframe_api";
+			  var firstScriptTag = document.getElementsByTagName('script')[0];
+			  firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+			  // 3. This function creates an <iframe> (and YouTube player)
+			  //    after the API code downloads.
+			  
+			  function onYouTubeIframeAPIReady() {
+				player = new YT.Player('player', {
+				  height: '480',
+				  width: '270',
+				  videoId: 's2RfiGqZObE',
+				  playerVars: {
+					'playsinline': 1
+				  },
+				  events: {
+					'onReady': onPlayerReady,
+					'onStateChange': onPlayerStateChange
+				  }
+				});
+			  }
+
+			  // 4. The API will call this function when the video player is ready.
+			  function onPlayerReady(event) {
+				//event.target.playVideo();
+			  }
+
+			  // 5. The API calls this function when the player's state changes.
+			  //    The function indicates that when playing a video (state=1),
+			  //    the player should play for six seconds and then stop.
+			  var done = false;
+			  function onPlayerStateChange(event) {
+				//if (event.data == YT.PlayerState.PLAYING && !done) {
+				  //setTimeout(stopVideo, 6000);
+				//  done = true;
+				//}
+			  }
+			  function stopVideo() {
+				player.stopVideo();
+			  }
+			</script>
+		  </p>
+		</div>
+		</div>
+	  </div>
+		
+	
+	
+      
+    </section>
+    <!-- Analysts Ends -->
+	<br>
+	<section class="comm-space">
+      <div class="body-container">
+		<div class="comm-section-hdnTitle">Multiple Investment Options</div>
+		<div class="containerFeature">
+			<div class="containerBlock">
+				<div class="circleBlock">
+				  <img src="assets/images/invest_equity.webp" alt="Equity">
+				</div>
+				<div class="contentBlock">
+				  <h2>Equity</h2>
+				</div>
+		    </div>
+			<div class="containerBlock">
+				<div class="circleBlock">
+				  <img src="assets/images/invest_etf.webp" alt="ETFs">
+				</div>
+				<div class="contentBlock">
+				  <h2>ETFs</h2>
+				</div>
+		    </div>
+			<div class="containerBlock">
+				<div class="circleBlock">
+				  <img src="assets/images/invest_ipo.webp" alt="IPOs">
+				</div>
+				<div class="contentBlock">
+				  <h2>IPOs</h2>
+				</div>
+		    </div>
+			<div class="containerBlock">
+				<div class="circleBlock">
+				  <img src="assets/images/invest_fo.webp" alt="FO">
+				</div>
+				<div class="contentBlock">
+				  <h2>Future &amp; Options</h2>
+				</div>
+		    </div>
+			<div class="containerBlock">
+				<div class="circleBlock">
+				  <img src="assets/images/invest_mf.webp" alt="MF">
+				</div>
+				<div class="contentBlock">
+				  <h2>Mutual Funds</h2>
+				</div>
+		    </div>
+			<div class="containerBlock">
+				<div class="circleBlock">
+				  <img src="assets/images/invest_stoxcalls.webp" alt="StoxCalls">
+				</div>
+				<div class="contentBlock">
+				  <h2>StoxCalls</h2>
+				</div>
+		    </div>
+		</div>
+		
+		<div class="containerFeature">
+			
+		</div>
+        <a href="#frmregister" class="text_decoration_none">
+			<button class="blue-btn center" type="button">Get Started</button>
+		</a>
+        <br>
+		<br>
+      </div>
+    </section>
+    <!-- ProTip Ends -->
+	
+	<section class="comm-space">
+		<div class="body-container">
+		<div class="kycfeature">
+		<div class="box">
+		  <div class="nohidden">No Hidden Charges</div>
+		  <br>
+		  <div class="title">Just pay for your trades</div>
+		  <table class="tableCharge">
+			<tr><th class="thCharge">Particulars</th><th class="thChargeCol2">Charges(&#8377;)</th></tr>
+			<tr><td class="tdCharge">Account Opening Fees</td><td class="tdChargeCol2">&#8377;&nbsp;0</td></tr>
+			<tr><td class="tdCharge">Research Fee</td><td class="tdChargeCol2">&#8377;&nbsp;0</td></tr>
+			<tr><td class="tdCharge">Platform Fee</td><td class="tdChargeCol2">&#8377;&nbsp;0</td></tr>
+			<tr><td class="tdCharge">Brokerage <br>equity delivery</td><td class="tdChargeCol2">0.30% or 3P/ share<br><span>(whichever is higher)</span></td></tr>
+			<tr><td class="tdCharge">Brokerage <br>equity intraday</td><td class="tdChargeCol2">0.03% or 3P/ share<br><span>(whichever is higher)</span></td></tr>
+			<tr><td class="tdCharge">Brokerage <br>equity futures</td><td class="tdChargeCol2">0.03% or 3P/ share<br><span>(whichever is higher)</span></td></tr>
+			<tr><td class="tdCharge">Brokerage <br>equity options</td><td class="tdChargeCol2">&#8377; 30/ Lot<br><span>Applies on both sides</span></td></tr>
+		  </table>
+		</div>
+		<div class="box">
+			<img class="playerimage" src="assets/images/Just_pay_for_your_trades.webp" alt="happyboy" />
+		</div>
+		</div>
+	  </div>
+		
+	
+	
+      
+    </section>
+	
+	<!-- Banner Ends -->
+	<section style="background: rgb(255,255,255);background: -moz-linear-gradient(90deg, rgba(255,255,255,1) 0%, rgba(242,201,162,1) 100%);background: -webkit-linear-gradient(90deg, rgba(255,255,255,1) 0%, rgba(242,201,162,1) 100%);background: linear-gradient(90deg, rgba(255,255,255,1) 0%, rgba(242,201,162,1) 100%);filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#ffffff',endColorstr='#f2c9a2',GradientType=1);">
+		<div class="body-container">
+			<br><br>
+			<div class="comm-section-hdnTitle visDesk">Real Success, Real Stories</div>
+			<div class="comm-section-hdnTitle visMobile">Real Success<br>Real Stories</div>
+			<center>
+			<p style="color: #535353 !important; max-width: 750px; text-align: center;">
+			Our clients' stories are proof of what's possible with StoxBox. Hear from traders and investors who've turned market insights into success.
+			</p>
+			<br>
+			
+			
+			
+			
+			<div class="carousel-container">
+				<div class="carousel-track">
+				  <!-- Carousel Items -->
+				  <div class="carousel-item"><img height="225" width="196" src="assets/images/feedback01.webp" alt="feedback01" loading="lazy"></div>
+				  <div class="carousel-item"><img height="225" width="196" src="assets/images/feedback02.webp" alt="feedback02" loading="lazy"></div>
+				  <div class="carousel-item"><img height="225" width="196" src="assets/images/feedback03.webp" alt="feedback03" loading="lazy"></div>
+				  <div class="carousel-item"><img height="225" width="196" src="assets/images/feedback04.webp" alt="feedback04" loading="lazy"></div>
+				  <!-- Duplicating items for infinite scroll effect -->
+				  <div class="carousel-item"><img height="225" width="196" src="assets/images/feedback05.webp" alt="feedback05" loading="lazy"></div>
+				  <div class="carousel-item"><img height="225" width="196" src="assets/images/feedback06.webp" alt="feedback06" loading="lazy"></div>
+				  <div class="carousel-item"><img height="225" width="196" src="assets/images/feedback07.webp" alt="feedback07" loading="lazy"></div>
+				  <div class="carousel-item"><img height="225" width="196" src="assets/images/feedback08.webp" alt="feedback08" loading="lazy"></div>
+				</div>
+			</div>
+			
+			<br>
+			
+			</center>
+		</div>
+	</section>
+	
+	<br>
+	<br>
+	<br>
+	
+	
+    <!-- FAQ Starts -->
+    <section class="comm-space comm-space2">
+      <div class="body-container">
+        <div class="comm-section-hdnTitle">Frequently Asked Questions</div>
+
+        <div class="faq-acc-container">
+          <div class="acc-faq">
+            <div class="accordion">
+              Q1. What is a Demat Account?
+            </div>
+            <div class="panel">
+              <p>
+                A Demat account, short for Dematerialized account, is an account that holds your shares and securities in electronic format. It allows you to trade stocks, bonds, ETFs, and other securities online without the need for physical certificates.
+              </p>
+            </div>
+          </div>
+          <div class="acc-faq">
+            <div class="accordion">
+             Q2. What is the eligibility to open a Demat account?
+            </div>
+            <div class="panel">
+              <p>
+                To open a Demat account in India, you must meet the following eligibility criteria:
+				<ol>
+				<li>You must be an Indian citizen.
+				<li>You should be at least 18 years old. Minors can also have a Demat account operated by a guardian.
+				<li>You must have a valid PAN (Permanent Account Number) card.
+				</ol>
+              </p>
+            </div>
+          </div>
+          <div class="acc-faq">
+            <div class="accordion">
+              Q3. What all documents require to open a Demat account?
+            </div>
+            <div class="panel">
+              <p>
+                To open a Demat account, you need to submit the following documents:
+				<ol>
+				<li>Identity Proof: PAN card, Aadhaar card, Passport, Voter ID, or Driving License.
+				<li>Address Proof: Aadhaar card, Passport, Voter ID, Driving License, or utility bills (not older than 3 months).
+				<li>Income Proof: Recent salary slip, Form-16, IT return, or a bank statement (for trading in F&O).
+				<li>Bank Proof: Cancelled cheque, bank passbook, or bank statement with IFSC code.
+				<li>Passport-size Photographs: Usually 2-3 recent photos.
+				<li>Signed Account Opening Form: Provided by the depository participant (DP).
+				</ol>
+
+              </p>
+            </div>
+          </div>
+          <div class="acc-faq">
+            <div class="accordion">
+              Q4. Can I invest in equity, F&O without a Demat account?
+            </div>
+            <div class="panel">
+              <p>
+                With the introduction of Physical Settlement of Stock Derivatives, having an active Demat account linked to your trading account has become mandatory. This is necessary in case your open positions in physically settled stock derivatives are not closed for any reason, resulting in the need for physical delivery against your open positions.Also, to invest in equity shares, a Demat account is mandatory as it holds the shares you buy in electronic form.
+              </p>
+            </div>
+          </div>
+		  <div class="acc-faq">
+            <div class="accordion">
+			Q5. What is KYC?
+            </div>
+            <div class="panel">
+              <p>
+                KYC, or Know Your Customer, is a mandatory process for verifying the identity and address of investors. This process helps prevent fraudulent activities and ensures compliance with regulatory requirements.
+              </p>
+            </div>
+          </div>
+          
+          <div class="acc-faq">
+            <div class="accordion">
+              Q6. Why is KYC necessary?
+            </div>
+            <div class="panel">
+              <p>
+                KYC is essential to verify the identity of investors, ensure the legitimacy of transactions, and comply with regulatory requirements. It helps prevent money laundering, identity theft, and financial fraud.
+              </p>
+            </div>
+          </div>
+          <div class="acc-faq">
+            <div class="accordion">
+              Q7. What if my KYC application is rejected?
+            </div>
+            <div class="panel">
+              <p>
+                If your KYC application is rejected, you will receive a notification with the reasons for rejection. You can correct the errors or provide additional information and resubmit your application.
+              </p>
+            </div>
+          </div>
+		  <div class="acc-faq">
+            <div class="accordion">
+			Q8. How do I contact customer support if I have questions or issues with StoxCalls?
+            </div>
+            <div class="panel">
+              <p>
+                You can reach our dedicated customer support team by emailing <a href="mailto:support@stoxbox.in"><span style="color:#ffffff">support@stoxbox.in</span></a>. We are here to assist you with any
+                questions or concerns you may have. You may also reach us at <a href="tel:+91 9152928550"><span style="color:#ffffff">+91 9152928550</span></a> (08:30am to 6:00pm Mon-Fri)
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- FAQ Ends -->
+
+    <!-- Stoxbox Detail Starts -->
+    <section class="comm-space stoxbox-detail-section">
+      <div class="body-container">
+        <div class="detail-img">
+          <img src="assets/images/stoxbox_logo.webp" alt="logo" loading="lazy"/>
+        </div>
+        <div class="content-detail">
+          <p>© 2023 BP Group All Rights Reserved</p>
+
+
+          <p>
+            By signing up, you agree to receive transactional messages on WhatsApp. You may also receive a call from a BP Wealth representative to help you with the account opening process.
+          </p>
+
+          <p>
+            Disclosures and Disclaimers: Investments in securities markets aresubject to market risks; please read all the related documents carefully before investing. The securities quoted are exemplary andare not recommendatory. Past performance is not indicative of the future result. Details provided in the above newsletter are for educational purposes and should not be construed as an investment advice by BP Equities Pvt. Ltd. Investors should consult their investment advisor before making any investment decision. BP Equities Pvt. Ltd., SEBI Regn No.: INZ000176539 (BSE/NSE)
+IN-DP-CDSL-183-2002 (CDSL), INH000000974 (Research Analyst), CIN:U45200MH1994PTC081564. Please ensure you carefully read the Risk Disclosure Document as Prescribed by SEBI | ICF
+          </p>
+
+          <p>Attention Investors</p>
+
+          <ol>
+            <li>
+              Stock Brokers can accept securities as margin from clients only by
+              way of pledge in the depository system w.e.f. September 1, 2020.
+            </li>
+
+            <li>
+              Update your mobile number &amp; email Id with your stock
+              broker/depository participant and receive OTP directly from
+              depository on your email id and/or mobile number to create pledge.
+            </li>
+
+            <li>
+              Pay 20% upfront margin of the transaction value to trade in cash
+              market segment.
+            </li>
+
+            <li>
+              Investors may please refer to the Exchange’s Frequently Asked
+              Questions (FAQs) issued vide circular reference NSE/INSP/45191
+              dated July 31, 2020 and NSE/INSP/45534 dated August 31, 2020 and
+              other guidelines issued from time to time in this regard.
+            </li>
+
+            <li>
+              Check your Securities /MF/ Bonds in the consolidated account
+              statement issued by NSDL/CDSL every month. Issued in the interest
+              of Investors Communications: When You use the Website or send
+              emails or other data, information or communication to us, You
+              agree and understand that You are communicating with Us through
+              electronic records and You consent to receive communications via
+              electronic records from Us periodically and as and when required.
+              We may communicate with you by email or by such other mode of
+              communication, electronic or otherwise.
+            </li>
+          </ol>
+
+          <p>Investor Alert:</p>
+
+          <ol>
+            <li>
+              Prevent Unauthorised Transactions in your demat account –&gt;
+              Update your Mobile Number with your Depository Participant.
+              Receive alerts on your Registered Mobile for all debit and other
+              important transactions in your demat account directly from CDSL on
+              the same day………………….issued in the interest of investors.
+            </li>
+
+            <li>
+              KYC is one time exercise while dealing in securities markets –
+              once KYC is done through a SEBI registered intermediary (broker,
+              DP, Mutual Fund etc.), you need not undergo the same process again
+              when you approach another intermediary.
+            </li>
+
+            <li>
+              No need to issue cheques by investors while subscribing to IPO.
+              Just write the bank account number and sign in the application
+              form to authorise your bank to make payment in case of allotment.
+              No worries for refund as the money remains in investor’s account.
+            </li>
+          </ol>
+
+          <p>
+            
+              BP Equities Pvt Ltd – SEBI Regn No: INZ000176539 (BSE/NSE),
+              INZ000030431 (MCX/NCDEX), IN-DP-CDSL-183-2002 (CDSL), INH000000974
+              (Research Analyst)
+            
+          </p>
+
+          <p> CIN: U45200MH1994PTC081564</p>
+
+          <p>
+           
+              BP Comtrade Pvt Ltd – SEBI Regn No: INZ000030431 CIN:
+              U45200MH1994PTC081564
+            
+          </p>
+
+          <p>For complaints, send email on investor@bpwealth.com</p>
+
+          <p>Copyrights © 2023 BP Group All Rights Reserved</p>
+        </div>
+      </div>
+    </section>
+    <!-- Stoxbox Detail Enss  -->
+
+    <!-- Disclosure Starts-->
+    <section class="disclosure-sec">
+      <div class="container">
+        <p>
+          <a href="https://stoxbox.in/stoxbox-terms-conditions" target="_blank" class="font_14"
+            >Terms, Conditions & Policies</a
+          >
+          |
+          <a href="https://stoxbox.in/stoxbox-disclosures" target="_blank" class="font_14"
+            >Disclosures</a
+          >
+        </p>
+      </div>
+    </section>
+    <!-- Disclosure Ends -->
+	
+	
+	<div id="sticky-bottom">
+		<a href="#frmregister" class="text_decoration_none">
+			<button style="font-family: 'Montserrat';padding: 0 24px;height: 50px;font-size: 16px;background: #26175c;border-radius: 20px;overflow: hidden;color: #fbfbfc;border: 1px solid transparent;transition: all 0.3s ease-in-out;cursor: pointer;text-transform: uppercase;" type="button">Open Free Demat Account</button>
+		</a>
+	</div>
+	
+	<br>
+	<br>
+
+    <!-- API CODING STARTS HERE  -->
+<input type="hidden" name="token"  id="token"  />      
+<input type="hidden" name="clientCode"  id="clientCode"  /> 
+<input type="hidden" name="mailId"  id="mailId"  /> 
+<input type="hidden" name="name"  id="name"  />
+<input type="hidden" name=""  id="utm_source"  /> 
+<input type="hidden" name=""  id="targetLink"  />
+<script>
+/* ==== GET TRACKER INFO FROM QUERYSTRING ==== */
+function generateUTMLinkWeb( urldata ){
+	var extraParaIndex = urldata.indexOf("/?");
+	if( extraParaIndex == -1 )
+	{
+		extraParaIndex = urldata.indexOf("?");
+	}
+	
+	utm_source = utm_medium = utm_campaign = utm_id = utm_term = utm_content = utm_adgroup = utm_adset = utm_ads = commSource = sub_id = affiliate_id = "";
+	var newUTMData;
+
+	newUTMData = "";
+	if( extraParaIndex > -1 ){
+		newValue = urldata.substring( extraParaIndex, urldata.length);
+		if(urldata.indexOf("utm_campaign") > -1 && urldata.indexOf("utm_source") > -1) {
+			var myArray = newValue.split("&");
+			var record, perRec;
+			for(var i=0;i<myArray.length;i++) {
+				record = myArray[i];
+				if(record.indexOf("utm_source") > -1){ perRec = record.split("="); utm_source = perRec[1]; }
+				else if(record.indexOf("utm_medium") > -1){ perRec = record.split("="); utm_medium = perRec[1]; }
+				else if(record.indexOf("utm_campaign") > -1){ perRec = record.split("="); utm_campaign = perRec[1]; }
+				else if(record.indexOf("utm_id") > -1){ perRec = record.split("="); utm_id = perRec[1]; }
+				else if(record.indexOf("utm_term") > -1){ perRec = record.split("="); utm_term = perRec[1]; }
+				else if(record.indexOf("utm_content") > -1){ perRec = record.split("="); utm_content = perRec[1]; }
+				else if(record.indexOf("utm_adgroup") > -1){ perRec = record.split("="); utm_adgroup = perRec[1]; }
+				else if(record.indexOf("utm_adset") > -1){ perRec = record.split("="); utm_adset = perRec[1]; }
+				else if(record.indexOf("utm_ads") > -1){ perRec = record.split("="); utm_ads = perRec[1]; }
+				else if(record.indexOf("commSource") > -1){ perRec = record.split("="); commSource = perRec[1]; }
+				else if(record.indexOf("sub_id") > -1){ perRec = record.split("="); subid = perRec[1]; }
+				else if(record.indexOf("affiliate_id") > -1){ perRec = record.split("="); affiliate_id = perRec[1]; }
+			}
+		}
+
+
+		if( utm_source != "" ){ newUTMData = newUTMData + "&utm_source=" + utm_source; }
+		if( utm_medium != "" ){ newUTMData = newUTMData + "&utm_medium=" + utm_medium; }
+		if( utm_campaign != "" ){ newUTMData = newUTMData + "&utm_campaign=" + utm_campaign; }
+		if( utm_id != "" ){ newUTMData = newUTMData + "&utm_id=" + utm_id; }
+		if( utm_term != "" ){ newUTMData = newUTMData + "&utm_term=" + utm_term; }
+		if( utm_content != "" ){ newUTMData = newUTMData + "&utm_content=" + utm_content; }
+		if( utm_adgroup != "" ){ newUTMData = newUTMData + "&utm_adgroup=" + utm_adgroup; }
+		if( utm_adset != "" ){ newUTMData = newUTMData + "&utm_adset=" + utm_adset; }
+		if( utm_ads != "" ){ newUTMData = newUTMData + "&utm_ads=" + utm_ads; }
+		if( commSource != "" ){ newUTMData = newUTMData + "&commSource=" + commSource; }
+		if( sub_id != "" ){ newUTMData = newUTMData + "&sub_id=" + sub_id; }
+		if( affiliate_id != "" ){ newUTMData = newUTMData + "&affiliate_id=" + affiliate_id; }
+	}
+	
+	return newUTMData;
+}
+
+
+function openAccountActivityWeb(){
+	var openLink = "https://ekyc.stoxbox.in/?name=<<NAME>>&mobile=<<MOBILENUMBER>>&mail=<<MAILID>>&otpverified=true&mailverified=false&mailotp=false&age=<<AGE>>";
+	
+	//var openLink = "https://pg.stoxbox.in:9008/paytm?clientCode=<<CLIENTCODE>>&mobile=<<MOBILENUMBER>>&mailId=<<MAILID>>&planCode=<<PLANCODE>>&paymentMethod=subscription&formattype=custom&first_name=<<NAME>>";
+	var currLink = document.location.href;
+	var newUTMData = generateUTMLinkWeb(currLink);
+	if( newUTMData.length == 0 ){
+		newUTMData = "&utm_source=sbwebsite&utm_medium=campaign_landingpage&utm_campaign=ekyc&utm_adgroup=organic";
+	}
+	var newUrl = openLink + newUTMData;
+	return newUrl;
+	//window.open(newUrl, "_blank");
+}
+
+
+
+/* ==== GENERATE OTP==== */        
+function generateotp( phoneno ){
+    var phonePattern = /^\d{10}$/; // Assumes a 10-digit phone number format
+    // Validation checks
+	var isValid = true;
+
+	if (!phonePattern.test(phoneno)) {
+		alert("Invalid Phone Number (must be 10 digits)");
+		isValid = false;
+	}     
+    
+if (isValid) {    
+        var myHeaders = new Headers();
+        myHeaders.append("Content-Type", "application/json");
+
+        var raw = JSON.stringify({
+          "username": "bpdashboard",
+          "password": "YTMG3-N6DKC-DKB77-7M9GH-8HVX7"
+        });
+
+        var requestOptions = {
+          method: 'POST',
+          headers: myHeaders,
+          body: raw,
+          redirect: 'follow'
+        };  
+
+        fetch("https://activity1.stoxbox.in:9015/api/authorizereq", requestOptions)
+          .then(response => response.json())
+          .then(dataAuth => {
+            if (dataAuth.id_token) {
+               // alert(dataAuth.id_token);
+				document.getElementById("token").value = dataAuth.id_token;
+				//console.log("id_token:", dataAuth.id_token);
+			  
+				verifyUser(dataAuth.id_token, phoneno);
+				
+				//var clientCode = document.getElementById("clientCode").value;
+			    //alert(clientCode);
+				
+                /* SEND OTP  function call*/
+				sendotp(dataAuth.id_token, phoneno, "");
+				document.getElementById("otpmessage").style.display="block";
+				
+				
+				
+					
+            } else {
+              console.log("Error: id_token not found in response");
+            }
+          })
+          .catch(error => console.error('Error:', error));
+    }
+}   
+
+/* ====== VERIFY USER ====== */
+function verifyUser(token, phoneno){
+
+// If mobilenumber is preregistered, then pass prefilled info and direct MakePayment should be visible
+	var myHeaders = new Headers();
+	myHeaders.append("Authorization", "Bearer "+token);
+	myHeaders.append("Content-Type", "application/json");
+
+	var raw = JSON.stringify({
+	  "taskcode": "101",
+	  "entitycode": "502",
+	  "body": {
+		"mob": phoneno,
+		"ucc": ""
+	  }
+	});
+
+	var requestOptions = {
+	  method: 'POST',
+	  headers: myHeaders,
+	  body: raw,
+	  redirect: 'follow'
+	};
+
+	fetch("https://activity1.stoxbox.in:9010/stxauth/authentication", requestOptions)
+		.then(response => response.json())
+		.then(data => {
+			console.log(data);
+			if (data == null || data == undefined)
+			{
+				// Do Nothing
+				alert("No Data Found");
+			}
+			else{
+				if( Array.isArray(data) )
+				{
+					if( data.length > 0 ){
+						var userData = data[0];
+						
+						console.log( userData );
+						
+						document.getElementById("clientCode").value = userData.code;
+						document.getElementById("mailId").value = userData.emailId;
+						document.getElementById("name").value = userData.name;
+					}
+				}
+				else
+				{
+					if( data.status < 0 )
+					{
+						//alert("New User");
+					}
+				}
+			}
+		})
+	  .catch(error => console.log('error', error));  
+}
+    
+/* ====== SEND OTP ======*/    
+function sendotp(token, phoneno){
+	var myHeaders = new Headers();
+	myHeaders.append("Authorization", "Bearer "+token);
+	myHeaders.append("Content-Type", "application/json");
+
+	var raw = JSON.stringify({
+	  "taskcode": "100",
+	  "entitycode": "554",
+	  "body": {
+		"mob": phoneno,
+		"ucc": "",
+		"email": "",
+		"otpMode": ""
+	  }
+	});
+
+	var requestOptions = {
+	  method: 'POST',
+	  headers: myHeaders,
+	  body: raw,
+	  redirect: 'follow'
+	};
+
+	fetch("https://activity1.stoxbox.in:9010/stxauth/authentication", requestOptions)
+	  .then(response => response.text())
+	  .then(result => console.log(result))
+	  .catch(error => console.log('error', error));
+}    
+
+
+function delay(milliseconds){
+    return new Promise(resolve => {
+        setTimeout(resolve, milliseconds);
+    });
+}
+
+async function init(){
+    await delay(2000);
+	var openLink = document.getElementById("targetLink").value;
+	document.location = openLink;
+}    
+
+function submitToLSQ(strName, strEmail, strMobile, strAge){
+	//console.log("SubmitToLSQ");
+	var myHeaders = new Headers();
+	myHeaders.append("Content-Type", "application/json");
+	
+	var currLink = document.location.href;
+	var newUTMData = generateUTMLinkWeb(currLink);
+
+	if( utm_source.length == "" ){
+		utm_source = "freedemataccount";
+	}
+	
+	if( utm_medium.length == "" ){
+		utm_medium = "freedemataccountlanding";
+	}
+	
+	if( utm_campaign.length == "" ){
+		utm_campaign = "freedemataccountlanding";
+	}
+	
+	if( commSource.length == "" ){
+		commSource = "landingpage";
+	}
+	
+	var raw = JSON.stringify([
+	{
+		"Attribute": "FirstName",
+		"Value": strName
+	}, 
+	{
+		"Attribute": "EmailAddress",
+		"Value": strEmail
+	},  
+	{
+		"Attribute": "Phone",
+		"Value": strMobile
+	},
+	{
+		"Attribute": "mx_Lead_Age_Group",
+		"Value": strAge
+	},
+	{
+		"Attribute": "Source",
+		"Value": utm_source
+	}, 
+	{
+		"Attribute": "mx_UTMSource",
+		"Value": utm_source
+	},
+	{
+		"Attribute": "SourceMedium",
+		"Value": utm_medium
+	},
+	{
+		"Attribute": "mx_CommSource",
+		"Value": commSource
+	},
+	{
+		"Attribute": "SourceCampaign",
+		"Value": utm_campaign
+	}, 
+	{
+		"Attribute": "mx_Ad_Group",
+		"Value": utm_adgroup
+	},
+	{
+		"Attribute": "mx_Ad_Set",
+		"Value": utm_adset
+	},
+	{
+		"Attribute": "mx_Ads",
+		"Value": utm_ads
+	},
+	{
+		"Attribute": "ProspectID",
+		"Value": ""
+	}, 
+	{
+		"Attribute": "SearchBy",
+		"Value": "Phone"
+	}]);
+
+	var requestOptions = {
+		method: 'POST',
+		headers: myHeaders,
+		body: raw,
+		redirect: 'follow'
+	};
+
+	fetch("https://ws.stoxbox.in:9016/stxgeneralapi/Lead.Capture", requestOptions)
+	.then(response=>response.text())
+	.then(result=>{
+		console.log(result);
+	})
+	.catch(error=>console.log('error', error));
+}
+
+function collectRedirect(){
+	var openUrlData = openAccountActivityWeb();
+	
+	if( utm_content.length == "" ){
+		utm_content = "freedemataccountcontent";
+	}
+	
+	if( utm_source.length == "" ){
+		utm_source = "freedemataccount";
+	}
+	
+	if( utm_medium.length == "" ){
+		utm_medium = "freedemataccountlanding";
+	}
+	
+	if( utm_campaign.length == "" ){
+		utm_campaign = "freedemataccountlanding";
+	}
+	
+	if( commSource.length == "" ){
+		commSource = "landingpage";
+	}
+
+	var fname = document.getElementById("fname").value;
+	var email = document.getElementById("email").value;
+	var phone = document.getElementById("phone").value;
+	var termsCheckbox = document.getElementById("terms");
+	var strage = document.getElementById("age").value;
+	var emailPattern = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/;
+	var phonePattern = /^\d{10}$/;
+	var secTgDt = atob('SUJabXZneHZHVUhneE5WcG9Yb0sxYzNmRlZMNzZQMGo=');
+	//var wrkFlow = atob('SW5kaXZpZHVhbA==');
+	var wrkFlow = atob('aW5kaXZpZHVhbA==');
+	var cmpnm = atob('YnB3ZWFsdGg=');
+	
+	// Validation checks
+	var isValid = true;
+
+	if (fname.trim() === "") {
+		alert("Please enter name.");
+		isValid = false;
+	}
+
+	if (isValid && !emailPattern.test(email)) {
+		alert("Invalid Email Address");
+		isValid = false;
+	}
+
+	if (isValid && !phonePattern.test(phone)) {
+		alert("Invalid Phone Number (must be 10 digits)");
+		isValid = false;
+	}
+	
+	if (isValid && strage == "") {
+		alert("Please select your age");
+		isValid = false;
+	}
+	
+	if (isValid && !termsCheckbox.checked) {
+		alert("Please check the terms and conditions checkbox.");
+		isValid = false;
+	}
+    
+	if (isValid) {
+		var myHeaders = new Headers();
+        myHeaders.append("Content-Type", "application/json");
+
+		var raw = JSON.stringify({
+			"company" : cmpnm, "workflowName" : wrkFlow, "secret_key" : secTgDt,
+			"notification" : true,
+			"unique_keys" : {"mobile_number" : phone },
+			"additional_info": {
+				"mx_utmsource": utm_source,
+				"source_medium": utm_medium,
+				"source_campaign": utm_campaign,
+				"mx_adgroup": utm_adgroup,
+				"mx_adset": utm_adset,
+				"sourcecontent": utm_content,
+				"mx_comsource": commSource,
+				"mx_ads": utm_ads,
+				"firstname": fname,
+				"emailaddress": email,
+				"age_group": strage
+			}
+		});
+
+        var requestOptions = {
+          method: 'POST',
+          headers: myHeaders,
+          body: raw,
+          redirect: 'follow'
+        };
+        
+		fetch("https://ekyc.stoxbox.in/get_sso_route", requestOptions)
+		  .then(response => response.json())
+		  .then(data => {
+			console.log( data.url );
+			
+			if (data.url) {
+			
+				console.log("URL generated successfully!");
+				submitToLSQ(fname,email,phone,strage);
+
+				emailAddress = email;
+
+				var clientCode = document.getElementById("clientCode").value;
+				var mailId = document.getElementById("mailId").value;
+				var name = document.getElementById("name").value;
+				
+				if( name.length == 0 ){
+					name = fname;
+				}
+				
+				if( mailId.length == 0 ){
+					mailId = email;
+				}
+				
+				emailAddress = mailId;
+				
+				window.dataLayer = window.dataLayer || [];
+				window.dataLayer.push({'event': 'leadFreeDematAccount','mail': mailId});
+				window.dataLayer.push({'event':'lead_form_submitted','enhanced_conversion_data': {"email": mailId}})
+				
+				document.getElementById("clientCode").value = '';
+				document.getElementById("mailId").value = '';	
+				document.getElementById("name").value = '';		
+				document.getElementById("token").value ='';    
+				document.getElementById("fname").value =''; 
+				document.getElementById("email").value =''; 
+				document.getElementById("phone").value ='';     
+				document.getElementById("targetLink").value = data.url;
+
+				try{
+					init();
+				}
+				catch(err) {
+					document.location = data.url;
+				}
+			} 
+			else {
+				document.getElementById("targetLink").value = "https://ekyc.stoxbox.in";
+				
+				try{
+					init();
+				}
+				catch(err) {
+					document.location = data.url;
+				}
+			}
+		  })
+		  .catch(error => console.error('Error:', error));
+	}
+}
+
+/* ==== VARIFY OTP ==== */    
+function verifyotp(){
+    
+// Get form field values
+	var fname = document.getElementById("fname").value;
+	var email = document.getElementById("email").value;
+	var phone = document.getElementById("phone").value;
+	var termsCheckbox = document.getElementById("terms");
+	
+	var strage = document.getElementById("age").value;
+	
+	//console.log(strage);
+
+	// Regular expressions for validation
+	var emailPattern = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/;
+	var phonePattern = /^\d{10}$/; // Assumes a 10-digit phone number format
+
+	// Validation checks
+	var isValid = true;
+
+	if (fname.trim() === "") {
+		alert("Please enter name.");
+		isValid = false;
+	} 
+
+	if (!emailPattern.test(email)) {
+		alert("Invalid Email Address");
+		isValid = false;
+	}    
+
+	if (!phonePattern.test(phone)) {
+		alert("Invalid Phone Number (must be 10 digits)");
+		isValid = false;
+	}
+	
+	if (strage == "") {
+		alert("Please select your age");
+		isValid = false;
+	}	
+	
+
+	if (!termsCheckbox.checked) {
+	  // Show an alert message
+	  alert("Please check the terms and conditions checkbox.");
+	  // Prevent the form from submitting
+	   isValid = false;
+	}    
+    
+	if (isValid) {
+    
+        var token=document.getElementById("token").value;     
+        var otp=document.getElementById("otp").value;   
+      
+        var myHeaders = new Headers();
+        myHeaders.append("Authorization", "Bearer " + token);
+        myHeaders.append("Content-Type", "application/json");
+
+        var raw = JSON.stringify({
+          "taskcode": "100",
+          "entitycode": "555",
+          "body": {
+            "mob": phone,
+            "otp": otp,
+            "email": "",
+            "otpMode": "",
+            "ucc": "",
+            "password": "",
+            "UDID": "",
+            "plainpwd": ""
+          }
+        });
+
+        var requestOptions = {
+          method: 'POST',
+          headers: myHeaders,
+          body: raw,
+          redirect: 'follow'
+        };
+        
+		fetch("https://activity1.stoxbox.in:9010/stxauth/authentication", requestOptions)
+		  .then(response => response.json())
+		  .then(data => {
+			//console.log( data );
+			if (data.isOTPVerified == true) {
+				console.log("OTP verified successfully!");
+
+				submitToLSQ(fname,email,phone,strage);
+
+				emailAddress = email;
+
+				//var blockObj = document.getElementById("otpmessage");
+				//if( blockObj ){
+				//	blockObj.innerHTML = "OTP verified successfully! \nRedirecting to checkout page in 1 second...";
+				//	document.getElementById("otpmessage").style.display="block";
+				//}
+			   
+				var clientCode = document.getElementById("clientCode").value;
+				var mailId = document.getElementById("mailId").value;
+				var name = document.getElementById("name").value;
+				
+				if( name.length == 0 ){
+					name = fname;
+				}
+				
+				if( mailId.length == 0 ){
+					mailId = email;
+				}
+				
+				emailAddress = mailId;
+				
+				window.dataLayer = window.dataLayer || [];
+				window.dataLayer.push({
+				 'event': 'leadFreeDematAccount',
+				 'mail': mailId
+				 });
+				 
+				 
+				 window.dataLayer.push({
+					'event':'lead_form_submitted',
+					'enhanced_conversion_data': {
+					  "email": mailId
+					}
+				  })
+
+				
+				document.getElementById("clientCode").value = '';
+				document.getElementById("mailId").value = '';	
+				document.getElementById("name").value = '';		
+				document.getElementById("token").value ='';    
+				document.getElementById("fname").value =''; 
+				document.getElementById("email").value =''; 
+				document.getElementById("phone").value ='';     
+				document.getElementById("otp").value ='';   
+				//document.getElementById("otpmessage").style.display="none";
+
+				var openLink = openAccountActivityWeb();
+				openLink = openLink.replace("<<CLIENTCODE>>",clientCode);
+				openLink = openLink.replace("<<MOBILENUMBER>>",phone);
+				openLink = openLink.replace("<<MAILID>>",mailId);
+				openLink = openLink.replace("<<NAME>>",name);
+				openLink = openLink.replace("<<AGE>>",strage);
+				  
+				document.getElementById("otpmessage").style.display="none";
+				document.getElementById("targetLink").value = openLink;
+				
+				//alert(openLink);
+				
+				try{
+					init();
+				}
+				catch(err) {
+					document.location = openLink;
+				}
+				
+				//alert(openLink);
+				//document.location = openLink;
+				
+			} else {
+				if( data.status == -11 ){
+					alert(data.body);
+				}
+				else {
+					alert("Invalid OTP. Please enter correct six digit otp received on your phone.");
+				}
+			}
+		  })
+		  .catch(error => console.error('Error:', error));
+    }    
+}    
+
+</script>
+<script>
+	document.addEventListener('scroll', function() {
+		const targetElement = document.getElementById('formElement');
+		const hiddenElement = document.getElementById('sticky-bottom');
+		const targetRect = targetElement.getBoundingClientRect();
+
+		if (targetRect.bottom < 0 || targetRect.top > window.innerHeight) {
+			hiddenElement.style.display = 'block';
+		} else {
+			hiddenElement.style.display = 'none';
+		}
+	});	
+  </script>
+<!-- API CODING ENDS  HERE  -->
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> 
+    <script src="assets/js/index.js"></script>
+	
+  </body>
+</html>

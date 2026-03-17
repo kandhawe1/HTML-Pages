@@ -1,0 +1,42 @@
+<html>
+ <head>
+<script type="text/JavaScript">
+
+function Redirect() {
+
+	var urldata = document.location.href;
+	var paraIndex = urldata.indexOf("/?");
+	if( paraIndex <= -1 ){
+		paraIndex = urldata.indexOf("?");
+	}
+	var stoxCallsId, waMob;
+	stoxCallsId = waMob = "";
+
+	if( paraIndex > -1 ){
+		newValue = urldata.substring( paraIndex, urldata.length);
+		if(urldata.indexOf("stoxCallsId") > -1) {
+			var myArray = newValue.split("&");
+			var record, perRec;
+			for(var i=0;i<myArray.length;i++) {
+				record = myArray[i];
+				if(record.indexOf("stoxCallsId") > -1){ perRec = record.split("="); stoxCallsId = perRec[1]; }
+				else if(record.indexOf("wa") > -1){ perRec = record.split("="); waMob = perRec[1]; }
+			}
+		}
+	}
+	
+	if( waMob == "" )
+	{
+		waMob = "917045576472";
+	}
+	
+	var finalLink = "https://wa.me/"+ waMob +"?text=" + stoxCallsId;
+	window.location.href = finalLink;
+}
+
+document.write("You will be redirected to the main page in 1 second.");
+
+setTimeout(function() { Redirect();}, 10);
+</script>
+ </head>
+</html>

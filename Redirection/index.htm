@@ -1,0 +1,224 @@
+<html>
+ <head>
+<script type="text/JavaScript">
+document.write("You will be redirected to the main page in 1 second.");
+</script>
+ </head>
+ <body style="background-color: #26175C">
+	<script>
+	var getUniqKeyUrl = "https://cloud.stoxbox.in/subscription/api/deeplink/get/{unikey}";
+	
+	function removeDomainFromUrl() {
+	  // Get the full URL from window.location.href
+	  let fullUrl = window.location.href;
+
+	  // Create a new URL object from the full URL
+	  let urlObj = new URL(fullUrl);
+
+	  // Get the pathname, search (query string), and hash (fragment) from the URL
+	  let path = urlObj.pathname;
+	  let search = urlObj.search;
+	  let hash = urlObj.hash;
+
+	  // Combine the parts to get the URL without the domain name
+	  let urlWithoutDomain = path + search + hash;
+
+	  return urlWithoutDomain;
+	}
+	
+	function getTypeAndQuery(){
+		var urldata = removeDomainFromUrl();
+		var paraIndex = urldata.indexOf("/?");
+		if( paraIndex <= -1 ){
+			paraIndex = urldata.indexOf("?");
+		}
+		
+		var type, newValue;
+		type = "";
+		newValue = "";
+		
+		if( paraIndex > -1 ){
+			type = urldata.substring( 0, paraIndex );
+			newValue = urldata.substring( paraIndex, urldata.length);
+		} else type = urldata;
+
+		if (type.charAt(0) === '/') {
+			type = type.slice(1);
+		}
+		
+		var extraQuery = "";
+		var newLink = "https://link.stoxbox.in/stoxcalls/payonlyforresearch.html";
+		if( type != "" ){
+			var myHeaders = new Headers();
+			myHeaders.append("Content-Type", "application/json");
+
+			var requestOptions = {
+				method: 'GET',
+				redirect: 'follow'
+			};
+			
+			getUniqKeyUrl = getUniqKeyUrl.replace("{unikey}", type );
+			
+			var searchItem;
+			var defaultPage = "https://www.bpwealth.com";
+			var firstChar = type.charAt(0);
+			if (firstChar === "S" || firstChar === "s") {
+				defaultPage = "https://link.stoxbox.in/stoxcalls/payonlyforresearch.html";
+			}
+			else if (firstChar === "B" || firstChar === "b") {
+				defaultPage = "https://www.bpwealth.com";
+			}
+			
+			
+			fetch(getUniqKeyUrl, requestOptions)
+			.then(response => response.json())
+			.then(data => { 
+				if( data != null )
+				{
+					if (Array.isArray(data)) {
+						searchItem = data[0];
+						extraQuery = searchItem ? searchItem.query_param : "";
+						
+						newValue = newValue.replace("?t="+type,"");
+						newValue = newValue.replace("&t="+type,"");
+						newValue = newValue.replace("t="+type,"");
+						newValue.trim();
+						newValue = replaceAmpersandWithQuestionMark(newValue);
+						
+						if( extraQuery != "" ){
+							if( newValue != "" )
+								newValue = newValue + "&" + extraQuery;
+							else
+								newValue = "?" + extraQuery;
+						}
+						
+						newLink = searchItem ? searchItem.link : defaultPage;
+						newLink = newLink + newValue;
+						
+						console.log(newLink);
+						if( newLink != "" ){
+							window.location.href = newLink;
+						}	
+					}
+					else
+					{
+						newLink = defaultPage;
+						if( newLink != "" ){
+							window.location.href = newLink;
+						}
+					}
+				}
+			} )
+			.catch(error => console.error('Error:', error));
+		}
+		
+		
+	}
+
+	function Redirect() {
+
+		var urldata = removeDomainFromUrl();
+		var paraIndex = urldata.indexOf("/?");
+		if( paraIndex <= -1 ){
+			paraIndex = urldata.indexOf("?");
+		}
+	
+		var type, newValue;
+		type = "";
+
+		if( paraIndex > -1 ){
+			newValue = urldata.substring( paraIndex, urldata.length);
+			var myArray = newValue.split("&");
+			var record, perRec;
+			for(var i=0;i< myArray.length;i++) {
+				record = myArray[i];
+				if(record.indexOf("t=") > -1) { 
+					perRec = record.split("="); 
+					type = perRec[1]; 
+					type = type.trim();
+				}
+			}
+		}
+	
+		var extraQuery = "";
+		var newLink = "https://link.stoxbox.in/stoxcalls/payonlyforresearch.html";
+		if( type != "" ){
+			var myHeaders = new Headers();
+			myHeaders.append("Content-Type", "application/json");
+
+			var requestOptions = {
+				method: 'GET',
+				redirect: 'follow'
+			};
+			
+			getUniqKeyUrl = getUniqKeyUrl.replace("{unikey}", type );
+			
+			var searchItem;
+			var defaultPage = "https://www.bpwealth.com";
+			var firstChar = type.charAt(0);
+			if (firstChar === "S" || firstChar === "s") {
+				defaultPage = "https://link.stoxbox.in/stoxcalls/payonlyforresearch.html";
+			}
+			else if (firstChar === "B" || firstChar === "b") {
+				defaultPage = "https://www.bpwealth.com";
+			}
+			
+			
+			fetch(getUniqKeyUrl, requestOptions)
+			.then(response => response.json())
+			.then(data => { 
+				if( data != null )
+				{
+					if (Array.isArray(data)) {
+						searchItem = data[0];
+						extraQuery = searchItem ? searchItem.query_param : "";
+						
+						newValue = newValue.replace("?t="+type,"");
+						newValue = newValue.replace("&t="+type,"");
+						newValue = newValue.replace("t="+type,"");
+						newValue.trim();
+						newValue = replaceAmpersandWithQuestionMark(newValue);
+						
+						if( extraQuery != "" ){
+							if( newValue != "" )
+								newValue = newValue + "&" + extraQuery;
+							else
+								newValue = "?" + extraQuery;
+						}
+						
+						newLink = searchItem ? searchItem.link : defaultPage;
+						newLink = newLink + newValue;
+						
+						console.log(newLink);
+						if( newLink != "" ){
+							window.location.href = newLink;
+						}	
+					}
+					else
+					{
+						newLink = defaultPage;
+						if( newLink != "" ){
+							window.location.href = newLink;
+						}
+					}
+				}
+			} )
+			.catch(error => console.error('Error:', error));
+		}
+	}
+	
+	function replaceAmpersandWithQuestionMark(str) {
+	  // Check if the first character is an ampersand (&)
+	  if (str.charAt(0) === '&') {
+		// Replace the first character with a question mark (?)
+		return '?' + str.slice(1);
+	  }
+	  // Return the original string if the first character is not an ampersand
+	  return str;
+	}
+	
+	setTimeout(getTypeAndQuery(), 10);
+	</script>
+ 
+ </body>
+</html>

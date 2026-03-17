@@ -1,0 +1,163 @@
+﻿co_code,Int,CMOTS Company Code
+YRC,Int,Qtr End
+NPMFRCOB,Int,Foreign (Promoter & Group) - Bodies Corporate - Total Shares
+PPMFRCOB,Float,Foreign (Promoter & Group) - Bodies Corporate - Total Percentage Share Holding
+LPMFRCOB,Float,Foreign (Promoter & Group) - Bodies Corporate - Total Pledge Shares
+GPMFRCOB,Float,Foreign (Promoter & Group) - Bodies Corporate - Total Percentage Pledge Share Holding
+NPFRINDV,Float,Foreign (Promoter & Group)-Individuals (Non-Resident / Foreign) - Total Shares
+PPFRINDV,Float,Foreign (Promoter & Group)-Individuals (Non-Resident / Foreign) - Total Percentage Share Holding
+LPFRINDV,Float,Foreign (Promoter & Group)-Individuals (Non-Resident / Foreign) - Total Pledge Shares
+GPFRINDV,Float,Foreign (Promoter & Group)-Individuals (Non-Resident / Foreign) - Total Percentage Pledge Share Holding
+NPFRINST,Int,ForeignPromoter(Institutional) - Total Shares
+PPFRINST,Float,ForeignPromoter(Institutional) - Total Percentage Share Holding
+LPFRINST,Float,ForeignPromoter(Institutional) - Total Pledge Shares
+GPFRINST,Float,ForeignPromoter(Institutional) - Total Percentage Pledge Share Holding
+NPFROTH,Int,PromoterOthers - Total Shares
+PPFROTH,Float,PromoterOthers - Total Percentage Share Holding
+LPFROTH,Float,PromoterOthers - Total Pledge Shares
+GPFROTH,Float,PromoterOthers - Total Percentage Pledge Share Holding
+NPFSUBTOT,Int,Total Foreign (Promoter & Group) - Total Shares
+PPFSUBTOT,Float,Total Foreign (Promoter & Group) - Total Percentage Share Holding
+LPMFSUBTOT,Float,Total Foreign (Promoter & Group) - Total Pledge Shares
+GPMFSUBTOT,Float,Total Foreign (Promoter & Group) - Total Percentage Pledge Share Holding
+NPMINDCOB,Float,Bodies Corporate-Indian (Promoter & Group) - Total Shares
+PPMINDCOB,Float,Bodies Corporate-Indian (Promoter & Group) - Total Percentage Share Holding
+LPMINDCOB,Float,Bodies Corporate-Indian (Promoter & Group) - Total Pledge Shares
+GPMINDCOB,Float,Bodies Corporate-Indian (Promoter & Group) - Total Percentage Pledge Share Holding
+NPMINDGOVT,Float,Government(Central / State)-Indian (Promoter & Group) - Total Shares
+PPMINDGOVT,Float,Government(Central / State)-Indian (Promoter & Group) - Total Percentage Share Holding
+LPMINDGOVT,Float,Government(Central / State)-Indian (Promoter & Group) - Total Pledge Shares
+GPMINDGOVT,Float,Government(Central / State)-Indian (Promoter & Group) - Total Percentage Pledge Share Holding
+NPMINDDIR,Float,Directors & their Relatives-Indian (Promoter & Group) - Total Shares
+PPMINDDIR,Float,Directors & their Relatives-Indian (Promoter & Group) - Total Percentage Share Holding
+LPMINDDIR,Float,Directors & their Relatives-Indian (Promoter & Group) - Total Pledge Shares
+GPMINDDIR,Float,Directors & their Relatives-Indian (Promoter & Group) - Total Percentage Pledge Share Holding
+NPMINDFIBK,Float,Financial Institutions / Banks-Indian (Promoter & Group) - Total Shares
+PPMINDFIBK,Float,Financial Institutions / Banks-Indian (Promoter & Group) - Total Percentage Share Holding
+LPMINDFIBK,Float,Financial Institutions / Banks-Indian (Promoter & Group) - Total Pledge Shares
+GPMINDFIBK,Float,Financial Institutions / Banks-Indian (Promoter & Group) - Total Percentage Pledge Share Holding
+NPMINDIND,Float,Individuals / Hindu Undivided Family-Indian (Promoter & Group) - Total Shares
+PPMINDIND,Float,Individuals / Hindu Undivided Family-Indian (Promoter & Group) - Total Percentage Share Holding
+LPMINDIND,Float,Individuals / Hindu Undivided Family-Indian (Promoter & Group) - Total Pledge Shares
+GPMINDIND,Float,Individuals / Hindu Undivided Family-Indian (Promoter & Group) - Total Percentage Pledge Share Holding
+NPMINDFIRM,Float,Partnership Firms-Indian (Promoter & Group) - Total Shares
+PPMINDFIRM,Float,Partnership Firms-Indian (Promoter & Group) - Total Percentage Share Holding
+LPMINDFIRM,Float,Partnership Firms-Indian (Promoter & Group) - Total Pledge Shares
+GPMINDFIRM,Float,Partnership Firms-Indian (Promoter & Group) - Total Percentage Pledge Share Holding
+NPMINDCONC,Float,Persons Acting in Concert - Total Shares
+PPMINDCONC,Float,Persons Acting in Concert - Total Percentage Share Holding
+LPMINDCONC,Float,Persons Acting in Concert - Total Pledge Shares
+GPMINDCONC,Float,Persons Acting in Concert - Total Percentage Pledge Share Holding
+NPMINDTRUS,Float,Trusts - Total Shares
+PPMINDTRUS,Float,Trusts - Total Percentage Share Holding
+LPMINDTRUS,Float,Trusts - Total Pledge Shares
+GPMINDTRUS,Float,Trusts - Total Percentage Pledge Share Holding
+NPMINDOTH,Float,Others - Total Shares
+PPMINDOTH,Float,Others - Total Percentage Share Holding
+LPMINDOTH,Float,Others - Total Pledge Shares
+GPMINDOTH,Float,Others - Total Percentage Pledge Share Holding
+NPMSUBTOT,Float,Indian   (Promoter & Group) - Total Shares
+PPMSUBTOT,Float,Indian   (Promoter & Group) - Total Percentage Share Holding
+LPMSUBTOT,Float,Indian   (Promoter & Group) - Total Pledge Shares
+GPMSUBTOT,Float,Indian   (Promoter & Group) - Total Percentage Pledge Share Holding
+TotalPromoter_Shares,Int,Total of Promoter - Total Shares
+TotalPromoter_PerShares,Float,Total of Promoter - Total Percentage Share Holding
+TotalPromoter_PledgeShares,Float,Total of Promoter - Total Pledge Shares
+TotalPromoter_PerPledgeShares,Float,Total of Promoter - Total Percentage Pledge Share Holding
+NPIGOVT,Int,Government(Central / State) - Total Shares
+PPIGOVT,Float,Government(Central / State) - Total Percentage Share Holding
+NPICLMEM,Float,Clearing Members - Total Shares
+PPICLMEM,Float,Clearing Members - Total Percentage Share Holding
+NPICOB,Float,Corporate Bodies - Total Shares
+PPICOB,Float,Corporate Bodies - Total Percentage Share Holding
+NPIFDI,Float,Foreign Direct Investments - Total Shares
+PPIFDI,Float,Foreign Direct Investments - Total Percentage Share Holding
+NPIBK,Float,Financial Institutions / Banks - Total Shares
+PPIBK,Float,Financial Institutions / Banks - Total Percentage Share Holding
+NPIFBK,Int,Foreign Bank - Total Shares
+PPIFBK,Float,Foreign Bank - Total Percentage Share Holding
+NPIFCOB,Float,Foreign Bodies Corporate/OCBs/FBC - Total Shares
+PPIFCOB,Float,Foreign Bodies Corporate/OCBs/FBC - Total Percentage Share Holding
+NPIFCOL,Float,Foreign Collaborators - Total Shares
+PPIFCOL,Float,Foreign Collaborators - Total Percentage Share Holding
+NPIFII,Float,Foreign Institutional Investors - Total Shares
+PPIFII,Int,Foreign Institutional Investors - Total Percentage Share Holding
+NPIFVEN,Float,Foreign Venture Capital Investors - Total Shares
+PPIFVEN,Float,Foreign Venture Capital Investors - Total Percentage Share Holding
+NPIFOTH,Float,Foreign Institution Other - Total Shares
+PPIFOTH,Float,Foreign Institution Other - Total Percentage Share Holding
+NPIINS,Int,Insurance Companies - Total Shares
+PPIINS,Float,Insurance Companies - Total Percentage Share Holding
+NPIMF,Int,Mutual  Funds / UTI - Total Shares
+PPIMF,Float,Mutual  Funds / UTI - Total Percentage Share Holding
+NPINRI,Float,Individuals (Non-Resident / Foreign) - Total Shares
+PPINRI,Float,Individuals (Non-Resident / Foreign) - Total Percentage Share Holding
+NPINSDL,Float,NSDL Intransit - Total Shares
+PPINSDL,Float,NSDL Intransit - Total Percentage Share Holding
+NPIOTH,Int,Others - Total Shares
+PPIOTH,Float,Others - Total Percentage Share Holding
+NPITRUS,Float,Trusts - Total Shares
+PPITRUS,Float,Trusts - Total Shares - Total Percentage Share Holding
+NPIVEN,Float,Venture Capital Funds - Total Shares
+PPIVEN,Float,Venture Capital Funds - Total Percentage Share Holding
+NPISUBTOT,Int,Non Promoter (Institution) - Total Shares
+PPISUBTOT,Float,Non Promoter (Institution) - Total Percentage Share Holding
+NPCOB,Int,Bodies Corporate - Total Shares
+PPCOB,Float,Bodies Corporate - Total Percentage Share Holding
+NPCLMEM,Float,Clearing Members - Total Shares
+PPCLMEM,Float,Clearing Members - Total Percentage Share Holding
+NPDIR,Float,Directors & their Relatives - Total Shares
+PPDIR,Float,Directors & their Relatives - Total Percentage Share Holding
+NPEMP,Float,Employees - Total Shares
+PPEMP,Float,Employees - Total Percentage Share Holding
+NPESCROW,Float,Escrow Account - Total Shares
+PPESCROW,Float,Escrow Account - Total Percentage Share Holding
+NPFCOB,Float,Foreign Corporate Bodies - Total Shares
+PPFCOB,Float,Foreign Corporate Bodies - Total Percentage Share Holding
+NPFDI,Float,Foreign Direct Investments - Total Shares
+PPFDI,Float,Foreign Direct Investments - Total Percentage Share Holding
+NPNRI,Int,NRIs/Foreign Individuals/Foreign Nationals - Total Shares
+PPNRI,Float,NRIs/Foreign Individuals/Foreign Nationals - Total Percentage Share Holding
+NPFOTH,Float,Foreign Non Institution Other - Total Shares
+PPFOTH,Float,Foreign Non Institution Other - Total Percentage Share Holding
+NPHUF,Float,Hindu Undivided Families - Total Shares
+PPHUF,Float,Hindu Undivided Families - Total Percentage Share Holding
+NPINDPUB,Float,Indian Public - Total Shares
+PPINDPUB,Float,Indian Public - Total Percentage Share Holding
+NPINDM1L,Int,Individuals holding nominal share capital in excess of Rs. 1 lakh - Total Shares
+PPINDM1L,Float,Individuals holding nominal share capital in excess of Rs. 1 lakh - Total Percentage Share Holding
+NPINDL1L,Int,Individuals  holding nominal share capital up to Rs. 1 lakh - Total Shares
+PPINDL1L,Float,Individuals  holding nominal share capital up to Rs. 1 lakh - Total Percentage Share Holding
+NPMM,Float,Market Maker - Total Shares
+PPMM,Float,Market Maker - Total Percentage Share Holding
+NPNDSL,Float,NSDL Transit - Total Shares
+PPNDSL,Float,NSDL Transit - Total Percentage Share Holding
+NPTRANSIT,Int,Shares in transit - Total Shares
+PPTRANSIT,Float,Shares in transit - Total Percentage Share Holding
+NPSOC,Float,Societies - Total Shares
+PPSOC,Float,Societies - Total Percentage Share Holding
+NPTRUST,Float,Trust & Foundation - Total Shares
+PPTRUST,Float,Trust & Foundation - Total Percentage Share Holding
+NPOTH,Int,Others - Total Shares
+PPOTH,Float,Others - Total Percentage Share Holding
+NPSUBTOT,Int,Non Promoter (Non-Institution) - Total Shares
+PPSUBTOT,Float,Non Promoter (Non-Institution) - Total Percentage Share Holding
+TotalNonPromoter_Shares,Int,Total Non Promoter - Total Shares
+TotalNonPromoter_PerShares,Int,Total Non Promoter - Total Percentage Share Holding
+Total_Promoter_NonPromoter_Shares,Float,Total Promoter & Non Promoter - Total Shares
+Total_Promoter_NonPromoter_PerShares,Float,Total Promoter & Non Promoter - Total Percentage Share Holding
+Total_Promoter_NonPromoter_PledgeShares,Float,Total Promoter & Non Promoter - Total Pledge Shares
+Total_Promoter_NonPromoter_PerPledgeShares,Float,Total Promoter & Non Promoter - Total Percentage Pledge Share Holding
+NADR,Float,ADR - Total Shares
+PADR,Float,ADR - Total Percentage Share Holding
+NGDR,Float,GDR - Total Shares
+PGDR,Float,GDR - Total Percentage Share Holding
+NCUSTOTH,Float,Other Custodians - Total Shares
+PCUSTOTH,Float,Other Custodians - Total Percentage Share Holding
+NCUST,Float,Custodians(Against  Depository Receipts) - Total Shares
+PCUST,Float,Custodians(Against  Depository Receipts) - Total Percentage Share Holding
+NGRTOTAL,Int,Grand Total - Total Shares
+PGRTOTAL,Int,Grand Total - Total Percentage Share Holding
+LPMOTOT,Float,Grand Total - Total Pledge Shares
+PLPCGTOT,Float,Grand Total - Total Percentage Pledge Share Holding
+Total_NoofShareholders,Int,Total NoofShareholders

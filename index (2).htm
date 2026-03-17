@@ -1,0 +1,168 @@
+<html>
+ <head>
+ <script type="text/JavaScript" src="https://u.stoxbox.in/redirDB.js" />
+
+<script type="text/JavaScript">
+document.write("You will be redirected to the main page in 1 second.");
+</script>
+ </head>
+ <body style="background-color: #26175C">
+	<script>
+
+	setTimeout(getTypeAndQuery(), 10);
+	
+	function removeDomainFromUrl() {
+	  // Get the full URL from window.location.href
+	  let fullUrl = window.location.href;
+
+	  // Create a new URL object from the full URL
+	  let urlObj = new URL(fullUrl);
+
+	  // Get the pathname, search (query string), and hash (fragment) from the URL
+	  let path = urlObj.pathname;
+	  let search = urlObj.search;
+	  let hash = urlObj.hash;
+
+	  // Combine the parts to get the URL without the domain name
+	  let urlWithoutDomain = path + search + hash;
+
+	  return urlWithoutDomain;
+	}
+	
+	function getTypeAndQuery(){
+		var urldata = removeDomainFromUrl();
+		var paraIndex = urldata.indexOf("/?");
+		if( paraIndex <= -1 ){
+			paraIndex = urldata.indexOf("?");
+		}
+		
+		var type, newValue;
+		type = "";
+		newValue = "";
+		
+		if( paraIndex > -1 ){
+			type = urldata.substring( 0, paraIndex );
+			newValue = urldata.substring( paraIndex, urldata.length);
+		} else type = urldata;
+
+		if (type.charAt(0) === '/') {
+			type = type.slice(1);
+		}
+		
+		var extraQuery = "";
+		var newLink = "https://link.stoxbox.in/stoxcalls/payonlyforresearch.html";
+		if( type != "" ){
+			var searchItem = fetchAndRedirect(type);
+			if( searchItem != null )
+			{
+				extraQuery = searchItem ? searchItem.queryParam : "";
+				newValue.trim();
+				newValue = replaceAmpersandWithQuestionMark(newValue);
+				
+				if( extraQuery != "" ){
+					if( newValue != "" )
+						newValue = newValue + "&" + extraQuery;
+					else
+						newValue = "?" + extraQuery;
+				}
+				
+				newLink = searchItem ? searchItem.link : "https://link.stoxbox.in/stoxcalls/payonlyforresearch.html";
+				
+				newLink = newLink + newValue;
+			}
+		}
+		
+		console.log(newLink);
+
+		if( newLink != "" ){
+			window.location.href = newLink;
+		} 
+		else
+		{
+			window.location.href = "https://link.stoxbox.in/stoxcalls/payonlyforresearch.html";
+		}
+	}
+
+	function Redirect() {
+		var urldata = document.location.href;
+		var paraIndex = urldata.indexOf("/?");
+		if( paraIndex <= -1 ){
+			paraIndex = urldata.indexOf("?");
+		}
+	
+		var type, newValue;
+		type = "";
+
+		if( paraIndex > -1 ){
+			newValue = urldata.substring( paraIndex, urldata.length);
+			var myArray = newValue.split("&");
+			var record, perRec;
+			for(var i=0;i< myArray.length;i++) {
+				record = myArray[i];
+				if(record.indexOf("t=") > -1) { 
+					perRec = record.split("="); 
+					type = perRec[1]; 
+					type = type.trim();
+				}
+			}
+		}
+	
+		var extraQuery = "";
+		var newLink = "https://link.stoxbox.in/stoxcalls/payonlyforresearch.html";
+		if( type != "" ){
+			var searchItem = fetchAndRedirect(type);
+			if( searchItem != null )
+			{
+				extraQuery = searchItem ? searchItem.queryParam : "";
+				newValue = newValue.replace("?t="+type,"");
+				newValue = newValue.replace("&t="+type,"");
+				newValue = newValue.replace("t="+type,"");
+				newValue.trim();
+				newValue = replaceAmpersandWithQuestionMark(newValue);
+				
+				if( extraQuery != "" ){
+					if( newValue != "" )
+						newValue = newValue + "&" + extraQuery;
+					else
+						newValue = "?" + extraQuery;
+				}
+				
+				newLink = searchItem ? searchItem.link : "https://link.stoxbox.in/stoxcalls/payonlyforresearch.html";
+				
+				newLink = newLink + newValue;
+			}
+		}
+		
+		console.log(newLink);
+
+		if( newLink != "" ){
+			window.location.href = newLink;
+		} 
+		else
+		{
+			alert( "No registered link found" );
+		}
+	}
+	
+	function replaceAmpersandWithQuestionMark(str) {
+	  // Check if the first character is an ampersand (&)
+	  if (str.charAt(0) === '&') {
+		// Replace the first character with a question mark (?)
+		return '?' + str.slice(1);
+	  }
+	  // Return the original string if the first character is not an ampersand
+	  return str;
+	}
+
+	function fetchAndRedirect(uniKey) {
+	  // Use the find method to search for the object with the matching uniKey
+	  let result = dbData.find(item => item.uniKey === uniKey);
+	  
+	  // If the object is found, return its value; otherwise, return null or a custom message
+	  return result;
+	}
+
+	</script>
+ 
+ </body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dynamic API Data Page</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      padding: 20px;
+    }
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+    .card {
+      background-color: white;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      margin: 10px;
+      padding: 20px;
+      border-radius: 8px;
+      width: 48%;
+      min-width: 300px;
+      flex: 1;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    th, td {
+      padding: 10px;
+      border: 1px solid #ddd;
+      text-align: left;
+    }
+    th {
+      background-color: #4CAF50;
+      color: white;
+    }
+    @media (max-width: 768px) {
+      .card {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Dynamic API Data Page</h1>
+  <div class="container" id="data-container">
+
+  </div>
+  
+  <div class="container" id="data-container1">
+
+  </div>
+
+  <script>
+    // Define the APIs to fetch data from
+    const apis = [
+      { url: 'https://jsonplaceholder.typicode.com/posts', title: 'Posts' },
+      { url: 'https://jsonplaceholder.typicode.com/users', title: 'Users' }
+    ];
+
+    // Function to fetch data and create tables dynamically
+    async function fetchData() {
+	  const container = document.getElementById('data-container');
+      const container1 = document.getElementById('data-container1');
+
+      for (const api of apis) {
+        // Create a card div
+        const card = document.createElement('div');
+        card.className = 'card';
+
+        // Add a title to the card
+        const title = document.createElement('h2');
+        title.innerText = api.title;
+        card.appendChild(title);
+
+        try {
+          // Fetch data from the API
+          const response = await fetch(api.url);
+          const data = await response.json();
+
+          // Create a table
+          const table = document.createElement('table');
+          const thead = document.createElement('thead');
+          const tbody = document.createElement('tbody');
+
+          // Generate table headers dynamically
+          const headers = Object.keys(data[0]);
+          const headerRow = document.createElement('tr');
+          headers.forEach(header => {
+            const th = document.createElement('th');
+            th.innerText = header;
+            headerRow.appendChild(th);
+          });
+          thead.appendChild(headerRow);
+
+          // Generate table rows dynamically
+          data.slice(0, 10).forEach(item => {
+            const row = document.createElement('tr');
+            headers.forEach(key => {
+              const td = document.createElement('td');
+              td.innerText = item[key];
+              row.appendChild(td);
+            });
+            tbody.appendChild(row);
+          });
+
+          // Append the table to the card
+          table.appendChild(thead);
+          table.appendChild(tbody);
+          card.appendChild(table);
+        } catch (error) {
+          // Handle any errors
+          const errorMessage = document.createElement('p');
+          errorMessage.style.color = 'red';
+          errorMessage.innerText = 'Failed to fetch data';
+          card.appendChild(errorMessage);
+        }
+
+        // Append the card to the container
+		if( api.title === "Posts" ){
+			container1.appendChild(card);
+			container.appendChild(card);
+			
+		}
+		else if( api.title === "Users" ){
+			container.appendChild(card);
+			container1.appendChild(card);
+		}
+      }
+    }
+
+    // Call the function to fetch data
+    fetchData();
+  </script>
+</body>
+</html>

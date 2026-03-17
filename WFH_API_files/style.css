@@ -1,0 +1,100 @@
+:root {
+  --font-family-bold:"PoppinsBold";
+  --font-family-semibold: "PoppinsSemiBold";
+  --font-family-medium: "PoppinsMedium";
+  --font-family-regular: "PoppinsRegular";
+
+}
+
+
+/*Webkit Scrollbar css starts here*/
+::-webkit-scrollbar { width:5px; height:5px;}
+::-webkit-scrollbar-track { background:#ccc; border-radius:10px;}
+::-webkit-scrollbar-thumb { background:#0e6fb6; border-radius:10px;}
+::-webkit-scrollbar-thumb:hover { background:#0e6fb6;}
+::-webkit-scrollbar-corner { background:#0e6fb6;}
+/*Webkit Scrollbar css starts here*/
+
+textarea:focus { outline:0;}
+
+*{
+  padding: 0;
+  margin: 0;
+}
+.head-bg {
+  background-color: #F2F5FF;
+  opacity: 1;
+}
+.api-heading {
+  font-family: var(--font-family-semibold);
+  font-size: 36px;
+  color: #303030;
+  padding: 10px 0;
+}
+.api-doc {
+  font-family: var(--font-family-medium);
+  font-size: 20px;
+  color: #303030;
+}
+.email-url {
+  font-family: var(--font-family-medium);
+  font-size: 16px;
+  color: #303030;
+}
+.api-desc1 {
+  font-family: var(--font-family-medium);
+  font-size: 18px;
+  color: #303030;
+}
+.api-desc2 {
+  font-family: var(--font-family-medium);
+  font-size: 18px;
+  color: #303030;
+}
+.api-desc3 {
+  font-family: var(--font-family-medium);
+  font-size: 18px;
+  color: #303030;
+}
+.mode-sec{
+  font-family: var(--font-family-regular);
+  font-size: 14px;
+  color: #303030;
+}
+.mode {
+  padding: 15px;
+  border-radius: 5px;
+}
+
+.card-header { min-height:50px;}
+
+.card-header span{
+  font-family: var(--font-family-semibold);
+  font-size: 16px;
+  color: #303030 !important;
+}
+.output-card-height {
+  height: 250px;
+  min-height: 250px; border:1px solid #ced4da;
+}
+.msg-box {
+  overflow: scroll;
+}
+
+a{
+  text-decoration: none !important;
+  color: #385dee !important;
+}
+
+.btn { font-family:var(--font-family-medium); font-size:14px;}
+
+.btn-success{
+  color: #ffffff !important;
+}
+.btn-success :hover{
+  color: #ffffff !important;
+}
+.btn-danger{
+  background-color: #DD2626 !important;
+}
+

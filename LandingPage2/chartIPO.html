@@ -1,0 +1,101 @@
+<html>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-datalabels/0.7.0/chartjs-plugin-datalabels.min.js"></script>
+
+<div style="text-align:right">*All values are in Rs. Cr</div>
+<!-- Wrapper div with white background and border radius -->
+<div id="chart-containerPro" style="background-color: white; border-radius: 20px; padding: 20px;">
+  <!-- Ensure the canvas has a fixed height -->
+  <canvas id="profitchart" height="200"></canvas>
+</div>
+
+<style>
+  #chart-containerPro {
+    max-width: 600px;
+    margin: auto; /* Center the chart */
+  }
+
+  #profitchart {
+    width: 100%;
+    height: 350px; /* Fixed height */
+  }
+</style>
+
+<script>
+
+const xValuesPro = ["2022", "2023", "2024"];
+const yValuesPro = [20.8, 6.1, 23.1];
+const barColorsPro = ["#26175C", "#26175C", "#26175C"];
+
+let chartInstancePro;
+
+function createChartPro() {
+  chartInstancePro = new Chart("profitchart", {
+    type: "bar",
+    data: {
+      labels: xValuesPro,
+      datasets: [{
+        backgroundColor: barColorsPro,
+        data: yValuesPro,
+        barThickness: 40,  // Set bar width to 40px
+        borderRadius: [10, 10, 0, 0]  // Apply border radius to top-left and top-right corners
+      }]
+    },
+    options: {
+      legend: { display: false },
+      title: {
+        display: false,
+        text: "",
+        padding: 10,
+        lineHeight: 5,
+        fontSize: 18
+      },
+      scales: {
+        yAxes: [{
+          ticks: {
+            beginAtZero: true,
+            max: 45,
+            stepSize: 45
+          }
+        }],
+        xAxes: [{
+          ticks: {
+            fontSize: 15  // Increase x-axis label size to 15px
+          }
+        }]
+      },
+      plugins: {
+        datalabels: {
+          anchor: 'end',
+          align: 'top',
+          font: {
+            weight: 'bold'
+          },
+          color: '#000',
+          backgroundColor: '#fff',  // Add background color for the label
+          borderRadius: 6,  // Apply border radius to the label
+          borderWidth: 2,  // Add a 2px border
+          borderColor: '#000',  // Set border color to black
+          padding: 6  // Add padding inside the label
+        }
+      }
+    }
+  });
+}
+
+function isInViewportPro(element) {
+  const rect = element.getBoundingClientRect();
+  return rect.top >= 0 && rect.bottom <= window.innerHeight;
+}
+
+function animateChartOnScrollPro() {
+  const chartCanvas = document.getElementById("profitchart");
+  if (isInViewportPro(chartCanvas) && !chartInstancePro) {
+    createChartPro();
+  }
+}
+
+window.addEventListener("scroll", animateChartOnScrollPro);
+createChartPro();
+</script>
+</html>

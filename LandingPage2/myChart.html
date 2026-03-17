@@ -1,0 +1,106 @@
+
+<style>
+  /* Style the navigator buttons (1M, 3M, etc.) */
+  .canvasjs-stockchart-navigator-range-selector button {
+    background-color: #007bff;  /* Change button background color */
+    color: white;               /* Change text color */
+    border: none;               /* Remove border */
+    border-radius: 5px;         /* Rounded corners */
+    padding: 5px 10px;          /* Adjust padding */
+    margin: 2px;                /* Adjust spacing between buttons */
+    cursor: pointer;
+  }
+
+  /* Change button hover effect */
+  .canvasjs-stockchart-navigator-range-selector button:hover {
+    background-color: #0056b3;  /* Darker blue on hover */
+  }
+
+  /* Style the active button (selected range) */
+  .canvasjs-stockchart-navigator-range-selector button.active {
+    background-color: #28a745;  /* Green for active button */
+    color: white;
+  }
+
+  /* Style the date picker inputs */
+  .canvasjs-stockchart-navigator-range-selector input {
+    background-color: #f8f9fa;  /* Light gray background */
+    border: 1px solid #ced4da;   /* Border color */
+    border-radius: 5px;          /* Rounded corners */
+    padding: 5px;
+    color: #495057;              /* Text color */
+  }
+</style>
+<script type="text/javascript" src="https://canvasjs.com/assets/script/jquery-1.11.1.min.js"></script>
+<script type="text/javascript" src="https://cdn.canvasjs.com/canvasjs.stock.min.js"></script>
+
+<div id="chartContainer" style="height: 500px; width: 100%;"></div>
+
+<script type="text/javascript">
+
+
+window.onload = function () {
+  var dataPoints1 = [], dataPoints2 = [];
+
+  var stockChart = new CanvasJS.StockChart("chartContainer", {
+    theme: "light2",
+    charts: [{
+      title: {
+        text: ""
+      },
+      axisY: {
+        prefix: "₹"
+      },
+      data: [{
+        type: "candlestick",
+        yValueFormatString: "#,###.##",
+		risingColor: "green",   // Green for positive movement
+        fallingColor: "red",    // Red for negative movement
+        dataPoints: dataPoints1
+      }]
+    },
+    {
+      title: {
+        text: "Volume"
+      },
+      data: [{
+        dataPoints: dataPoints2
+      }]
+    }],
+    navigator: {
+      data: [{
+        dataPoints: dataPoints2
+      }],
+      slider: {
+        minimum: new Date(2018, 05, 01),
+        maximum: new Date(2018, 09, 01)
+      }
+    }
+  });
+
+  // Fetch data and apply color logic
+  $.getJSON("https://canvasjs.com/data/docs/btcusd2018.json", function(data) {
+    for (var i = 0; i < data.length; i++) {
+      var open = Number(data[i].open);
+      var close = Number(data[i].close);
+
+      // Determine color based on open and close values
+      var color = close > open ? "green" : "red";
+
+      dataPoints1.push({
+        x: new Date(data[i].date),
+        y: [open, Number(data[i].high), Number(data[i].low), close],
+        color: color // Add color property
+      });
+
+      dataPoints2.push({
+        x: new Date(data[i].date),
+        y: Number(data[i].volume_btc),
+		color: color // Add color property
+      });
+    }
+
+    stockChart.render();
+  });
+}
+</script>

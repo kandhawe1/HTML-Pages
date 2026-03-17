@@ -1,0 +1,22 @@
+<!DOCTYPE html> 
+<html> 
+<head>
+	<script>
+	function redirect() 
+	{ 
+		var newValue = "https://link.stoxbox.in/stoxcalls/index.html";
+		var urldata = document.location.href;
+		var paraIndex = urldata.indexOf("/?");
+		if( paraIndex <= -1 ){
+			paraIndex = urldata.indexOf("?");
+		}
+		if( paraIndex > -1 ){
+			newValue = newValue + urldata.substring( paraIndex, urldata.length);
+		}
+		window.location.href = newValue; 
+	} 
+	</script>
+</head>  
+<body onload="redirect()"> 
+</body> 
+</html>

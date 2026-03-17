@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Query String Data</title>
+    <script type="text/javascript">
+        // Function to get query string parameters
+        function getQueryStringValue(key) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(key);
+        }
+
+        // Function to display the query string data on the page
+        function displayData() {
+            const userName = getQueryStringValue('name') || 'User'; // Default to 'User' if no 'name' parameter
+            const userData = getQueryStringValue('data') || 'No data'; // Default if no 'data' parameter
+
+            document.getElementById('userName').innerText = userName;
+            document.getElementById('userData').innerText = userData;
+        }
+
+        // Function to redirect after 2 seconds
+        function redirectAfterDelay() {
+            setTimeout(function () {
+                window.location.href = "https://wa.me/917045576472?text=kycprocess"; // Redirect to the new domain
+            }, 2000); // 2 seconds delay
+        }
+
+        // Initialize on page load
+        window.onload = function () {
+            displayData(); // Show the data
+            redirectAfterDelay(); // Redirect after 2 seconds
+        }
+    </script>
+</head>
+<body>
+    <h1>Welcome, <span id="userName"></span>!</h1>
+    <p>Your data: <span id="userData"></span></p>
+    <p>You will be redirected in 2 seconds...</p>
+</body>
+</html>

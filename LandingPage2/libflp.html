@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StoxBox - ProTips</title>
+	<link rel="icon" href="assets/images/stoxbox.svg">
+    <link rel="stylesheet" href="assets/css/stylesheet.css" />
+    <link rel="stylesheet" href="assets/css/responsive.css" />
+	
+	<!-- Meta Pixel Code -->
+	<script>
+	!function(f,b,e,v,n,t,s)
+	{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+	n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+	if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+	n.queue=[];t=b.createElement(e);t.async=!0;
+	t.src=v;s=b.getElementsByTagName(e)[0];
+	s.parentNode.insertBefore(t,s)}(window, document,'script',
+	'https://connect.facebook.net/en_US/fbevents.js');
+	fbq('init', '794881611575278');
+	fbq('track', 'PageView');
+	</script>
+	<noscript><img height="1" width="1" style="display:none"
+	src="https://www.facebook.com/tr?id=794881611575278&ev=PageView&noscript=1"
+	/></noscript>
+	<!-- End Meta Pixel Code -->
+
+	<!-- Google Tag Manager -->
+	<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+	new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+	j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+	'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+	})(window,document,'script','dataLayer','GTM-WCMCP6R');</script>
+	<!-- End Google Tag Manager -->
+
+  </head>
+  <body>
+	<!-- Google Tag Manager (noscript) -->
+	<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WCMCP6R"
+	height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+	<!-- End Google Tag Manager (noscript) -->
+
+    <!-- Header Start -->
+    <header>
+      <div class="container">
+        <div class="logo-section">
+          <img
+            src="assets/images/stoxbox-newlogo.webp"
+            height="100%"
+            width="100%"
+            alt="stoxbox_logo"
+          />
+        </div>
+      </div>
+    </header>
+    <!-- Header End -->
+
+    <!-- Banner Starts -->
+    <section class="banner-section">
+      <div class="banner-img">
+        <img
+          src="./assets/images/main-banner.webp"
+          alt=""
+          width="100%"
+          height="100%"
+        />
+      </div>
+      <div class="container">
+        <div class="banner-content-wrap">
+          <div class="banner-hdn-box">
+            <h1 class="banner-hdn">Pay for your <span>Success.</span></h1>
+            <h2 class="banner-small-hdn">Not For brokerage.</h2>
+            <div class="banner-para">
+              <p>Join the ProTips Community of successful traders today!</p>
+            </div>
+          </div>
+          <div class="form-wrap">
+            <form name="frmregister" id="frmregister" method="post">
+              <div class="title">
+                Get instant access to ProTips!
+              </div>
+
+              <div class="form-group">
+                <input
+                  class="form-control form-control-lg usericon"
+                  type="text"
+                  placeholder="Your Name*"
+                  aria-label=".form-control-lg example"
+                  required  name="fname"  id="fname"        
+                />
+              </div>
+                
+              <div class="form-group">
+                <input
+                  class="form-control form-control-lg mailicon"
+                  type="email"
+                  placeholder="Your Email id*"
+                  aria-label=".form-control-lg example"
+                 required     
+                    name="email"     
+                    id="email"         
+                />
+              </div>    
+                
+                <div class="form-group">
+                <input
+                  class="form-control form-control-lg callicon"
+                  type="text"
+                  placeholder="Your mobile number*"
+                  aria-label=".form-control-lg example"
+                   required     
+                 name="phone"     
+                 id="phone"    
+                 maxlength="10"     
+                 onblur="generateotp(this.value);"           
+                />
+              </div>
+
+              <div class="radio-form">
+                <input
+                  type="radio"
+                  id="paymentplan1"
+                  name="paymentplan"
+                  value="ProTips Annual Plan ₹4,499"
+                  checked       
+                />
+                <label class="radio-form label" for="annual">Annual Plan ₹4,499 </label>
+              </div>
+			  <div class="radio-form">
+                <input
+                  class="mt-3"
+                  type="radio"
+                  id="paymentplan3"       
+                  name="paymentplan"
+                  value="ProTips First 2 Months for ₹699, then Monthly ₹499"
+                />
+                <label for="monthly">First 2 Months ₹699, then Monthly ₹499 </label>
+              </div>
+              <div class="radio-form">
+                <input
+                  class="mt-3"
+                  type="radio"
+                  id="paymentplan2"       
+                  name="paymentplan"
+                  value="ProTips Monthly Plan ₹499"
+                />
+                <label for="monthly">Monthly Plan ₹499 </label>
+              </div>
+                <!------ replace from here --->
+              <div class="form-group mt-3 mb-3">
+                  <span style="color:green; display:none;" id="otpmessage" > <strong>6 digit OTP has been sent to your phone</strong></span>
+                <input
+                  class="form-control form-control-lg szcls"
+                  type="text"
+                  placeholder="Enter OTP sent on your phone no.*"
+                  aria-label=".form-control-lg example"
+                name="otp"
+                    id="otp"  maxlength="6"
+                     required   
+                    
+                />
+              </div>
+                
+                <!------ replace till here --->
+
+              <div class="checboxcls">
+                <input
+                  type="checkbox"
+                 id="terms"
+                  name="terms"
+                 value="Yes" checked
+                />
+                <label for="check" class="checboxcls label">
+                  I agree to all <a href="https://stoxbox.in/stoxbox-terms-conditions" target="_blank" class="hyperlinkterm">Terms & Conditions</a> & by providing 
+these details, I am okay to receive a call and the 
+product details.</label>
+              </div>
+              <button type="button" href="javascript:void(0)" id="ctaBtnProtipsSubscribeNow" class="blue-btn" onclick="verifyotp()">SUBSCRIBE NOW</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Banner Ends -->
+
+    <!-- ProTip Starts -->
+    <section class="comm-space">
+      <div class="body-container">
+        <h3 class="comm-section-hdn mb0">ProTips Pricing</h3>
+
+        <div class="pro-tip-wrap">
+          <div class="pro-box-wrap">
+            <div class="pro-box">
+              <h4 class="pro-hdn">
+                ProTips <br />
+                Annual Subscription
+              </h4>
+              <div class="pro-pricing-wrap">
+                <del>₹9600</del>
+                <h5>₹4,499</h5>
+                <span> save<br />53% </span>
+              </div>
+              <p><b>Turnover Limit:</b> ₹12 Cr. per year</p>
+              <a href="#frmregister"
+                ><button class="blue-btn btm_spc" type="button">
+                  SUBSCRIBE NOW
+                </button></a
+              >
+            </div>
+            <div class="pro-box">
+              <h4 class="pro-hdn">
+                ProTips Monthly <br />
+                Subscription
+              </h4>
+              <div class="pro-pricing-wrap">
+                <del>₹799</del>
+                <h5>₹499</h5>
+                <span> save<br />37% </span>
+              </div>
+              <p><b>Turnover Limit:</b> ₹1 Cr. per month</p>
+              <a href="#frmregister"
+                ><button class="blue-btn btm_spc" type="button">
+                  SUBSCRIBE NOW
+                </button></a
+              >
+            </div>
+               <div class="pro-box bgnone">
+            <img
+              src="./assets/images/zero-brokerage-graphics.webp"
+              alt=""
+              
+            />
+          </div>
+          </div>
+       
+        </div>
+        <div class="pro-tip-detail">
+          <h4>For transaction platform:</h4>
+          <p>
+            ProTips subscribers pay zero brokerage; all others pay ₹10 per order.
+          </p>
+        </div>
+      </div>
+    </section>
+    <!-- ProTip Ends -->
+
+    <!-- Alerts Starts -->
+    <section class="comm-space alert-section pt-4">
+      <div class="body-container">
+        <div class="succeed-wrap">
+          <div class="succeed-img">
+            <img
+              src="./assets/images/app-bg-image.webp"
+              alt=""
+              width="100%"
+              height="100%"
+            />
+            <img
+              src="./assets/images/protips-app-image.webp"
+              alt=""
+              width="100%"
+              height="100%"
+            />
+          </div>
+          <div class="succeed-info">
+            <h3 class="comm-section-hdn sky-blue">
+              When you subscribe to ProTips, you get on-time alerts for
+            </h3>
+
+            <div class="alert-pointer">
+              <ul>
+                <li>What STOCK or OPTION strategy to enter</li>
+                <li>At what PRICE should you accept the trade</li>
+                <li>An Indicative TARGET and Stop-Loss price</li>
+              </ul>
+            </div>
+            <div class="trade-box">
+              <p>
+                <strong>Most Important:</strong> You will get instant updates to EXIT the trade when the momentum is over.
+              </p>
+              <a href="#frmregister"
+                ><button class="blue-btn" type="button">
+                  Subscribe Now
+                </button></a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Alerts Ends -->
+
+    <!-- Rule Starts -->
+    <section class="comm-space md_4">
+      <div class="body-container">
+        <div class="rule-wrap">
+          <div class="rule-info">
+            <h3 class="comm-section-hdn">
+              At StoxBox,<br>We have a rule.
+            </h3>
+            <div class="rule-para">
+              <p>
+                <i>Rest assured; we exclusively recommend trading only when we are confident that it's a golden opportunity. We don't push unnecessary trades. Our primary goal is to empower our customers to succeed financially through genuine and transparent recommendation. At our core, we operate on a commitment to honesty and integrity. Clients pay only for our invaluable research services, such as ProTips. And here's the cherry on top – trading on our platform is free for our valued subscribers.</i>
+              </p>
+            </div>
+            <div class="featured-wrap">
+              <p>Featured On</p>
+              <div class="featured-box">
+                <div class="featured-img">
+                  <img
+                    src="./assets/images/et-logo.webp"
+                    alt=""
+                    width="100%"
+                    height="100%"
+                  />
+                </div>
+
+                <p>
+                  Economic <br />
+                  Times
+                </p>
+              </div>
+              <div class="featured-box">
+                <div class="featured-img">
+                  <img
+                    src="./assets/images/cnbc-bajar-logo.webp"
+                    alt=""
+                    width="100%"
+                    height="100%"
+                  />
+                </div>
+
+                <p>
+                  CNBC <br />
+                  Bajar
+                </p>
+              </div>
+            </div>
+            <div class="subscribe-box">
+              <p>
+                We want to give you the best recommendation<br />
+                and help you succeed financially.
+              </p>
+              <a href="#frmregister"
+                ><button class="blue-btn bottom_spc" type="button">
+                  SUBSCRIBE NOW
+                </button></a
+              >
+            </div>
+          </div>
+          <div class="rule-img">
+            <img
+              src="./assets/images/swapnil-shah-image.webp"
+              alt=""
+              width="100%"
+              height="100%"
+            />
+          </div>
+        </div>
+        <div class="shadow-seperator">
+          <img
+            src="assets/images/shadow-seperator.webp"
+            alt="shadow-seperator"
+            width="100%"
+            height="100%"
+          />
+        </div>
+      </div>
+    </section>
+    <!-- Rule Ends -->
+
+    <!-- Analysts Starts -->
+    <section class="comm-space">
+      <div class="body-container">
+        <h3 class="comm-section-hdn">
+          ProTips are delivered directly from our Professional Analysts
+        </h3>
+        <p class="text_center" style="font-size:25px; padding-bottom: 25px">
+          You can trade your style in,
+        </p>
+        <div style="overflow-x: auto">
+          <table>
+            <tr>
+              <th><b>Trading Style</b></th>
+              <th><b>Product</b></th>
+              <th><b>Holding Time</b></th>
+              <th><b>Ideal Capital</b></th>
+            </tr>
+            <tr>
+              <td><b>Intraday</b></td>
+              <td>Stocks <br />Naked Options</td>
+              <td>Max 6 hours<br />Max 6 hours</td>
+              <td>
+                10-15% of the intraday Capital for each trade<br />10-15% of the
+                intraday Capital for each trade
+              </td>
+            </tr>
+            <tr>
+              <td><b>Short term</b></td>
+              <td>
+                Rapid Movers<br />Buy-Today-Sell Tomorrow(BTST)<br />Weekly
+                Expiry<br />Buy-Today-Sell Tomorrow(BTST)
+              </td>
+              <td>7-10days<br />Overnight<br />5-7days<br />5-7days</td>
+              <td>
+                15-25% of your Swing Capital for each trade<br />15-25% of your
+                Swing Capital for each trade<br />2 Lots<br />2 Lots
+              </td>
+            </tr>
+            <tr>
+              <td><b>Long Term</b></td>
+              <td>Stock idea</td>
+              <td>6-12 months</td>
+              <td>
+                Lumpsum of 10-20k in each stock and keep<br />accumulating Via
+                SIP
+              </td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="separate-para">
+          <p>
+              We recommend our subscribers to keep separate trading capital for <b>day trading</b>, <b>swing trading</b>, and <b>long-term investing</b>. In our live sessions, we show you how to handle your funds wisely for each type of trading.
+          </p>
+        </div>
+        <a href="#frmregister" class="text_decoration_none"
+            ><button class="blue-btn center" type="button">
+              SUBSCRIBE NOW
+            </button></a
+          >
+      </div>
+    </section>
+    <!-- Analysts Ends -->
+
+    <!-- Succeed Starts -->
+    <section class="comm-space pt_4">
+      <div class="body-container">
+        <div class="succeed-wrap">
+          <div class="succeed-img">
+            <img
+              src="./assets/images/bear-bull-image.webp"
+              alt=""
+              width="100%"
+              height="100%"
+            />
+          </div>
+          <div class="succeed-info">
+            <h3 class="comm-section-hdn sky-blue">
+              Why do so many traders find it difficult to succeed?
+            </h3>
+
+            <div class="comm-para">
+              <p>
+                Many traders enter a trade without an exit plan. ProTips provides you with early exit signals to help you steer clear of substantial losses,ensuring a more successful trading experience!
+              </p>
+            </div>
+
+            <div class="trade-box">
+              <p>
+                StoxBox believes in the principles of proactive risk management to avoid big losses in every trade.
+              </p>
+              <a href="#frmregister"
+                ><button class="blue-btn" type="button">
+                  SUBSCRIBE NOW
+                </button></a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Succeed Ends -->
+
+    <!-- Subscribe Starts -->
+    <section class="comm-space2 pt_5">
+      <div class="body-container">
+        <h3 class="comm-section-hdn">Why Subscribe to ProTips</h3>
+        <div class="subscribe-wrap">
+          <div class="subscribe-img">
+            <img
+              src="./assets/images/why-subscribe-image.webp"
+              alt=""
+              width="100%"
+              height="100%"
+            />
+          </div>
+          <div class="acc-container">
+            <div class="acc-item">
+              <div class="accordion">Unbiased</div>
+              <div class="panel">
+                <p>
+                  
+
+a. Our unique business model is inherently designed to provide you with truly impartial research.
+
+
+
+                </p>
+                <p>
+                  b. ProTips subscribers enjoy zero brokerage, which means we won't pressure you into unnecessary trades with free calls. Our focus is solely on your success, not on generating brokerage fees.
+                </p>
+              </div>
+            </div>
+            <div class="acc-item">
+              <div class="accordion">No-Trade-Policy</div>
+              <div class="panel">
+                <p>
+                 
+
+a. When there's no viable trading opportunity, ProTips won't bombard you with unnecessary alerts or recommendations. We prioritise your financial well-being over excessive trading.
+
+
+
+                </p>
+                <p>
+                 b. While many traders fall into the trap of over-trading, driven by brokers offering free trading calls to boost their own profits, we remain committed to your long-term success.
+                </p>
+              </div>
+            </div>
+            <div class="acc-item">
+              <div class="accordion">Quality:</div>
+              <div class="panel">
+                <p>
+                 
+
+a. Our well-researched trading calls are meticulously handled by a team of qualified SEBI-registered experts.
+
+
+
+                </p>
+                <p>
+                  b. We combine cutting-edge technology with years of market experience to identify lucrative opportunities, ensuring you receive uninterrupted service through omni-channel access.
+                </p>
+              </div>
+            </div>
+            <div class="acc-item">
+              <div class="accordion">Benevolent Business Model</div>
+              <div class="panel">
+                <p>
+                 
+
+a. Our primary objective is to empower you in wealth creation.
+
+
+
+                </p>
+                <p>
+                  b. To achieve this, we charge only for what truly matters, our top-notch research at ProTips.
+                </p>
+              </div>
+            </div>
+            <div class="acc-item">
+              <div class="accordion">Peace of Mind</div>
+              <div class="panel">
+                <p>
+                
+
+a. Executing ProTips trades is as easy as 1-2-3, providing you with a seamless and stress-free trading experience.
+
+
+
+                </p>
+                <p>
+                  b. Rest assured, each call is accompanied by a well-defined stop-loss and target price, with one cancelling the other when triggered. Your peace of mind is our priority.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Subscribe Ends -->
+
+    <!-- Brockerage Starts -->
+    <section class="comm-space brockerage-section">
+      <div class="body-container">
+        <div class="brockerage-info">
+          <h3 class="comm-section-hdn">
+            Say No to Brokerage when you
+Subscribe to ProTips!
+          </h3>
+          <div class="brockerage-para">
+            <p>
+              Invest smarter and save on brokerage –
+ <br />
+              That’s the StoxBox ProTips advantage for your financial success.
+            </p>
+          </div>
+          <a href="#frmregister"
+            ><button class="blue-btn center" type="button">
+              SUBSCRIBE NOW
+            </button></a
+          >
+        </div>
+      </div>
+    </section>
+    <!-- Brockerage Ends -->
+
+    <!-- FAQ Starts -->
+    <section class="comm-space comm-space2 mt_4">
+      <div class="body-container">
+        <h3 class="comm-section-hdn">ProTips by StoxBox - FAQs</h3>
+
+        <div class="faq-acc-container">
+          <div class="acc-faq">
+            <div class="accordion">Q1. What is ProTips by StoxBox?</div>
+            <div class="panel">
+              <p>
+                ProTips by StoxBox is a subscription-based trading advisory service designed to provide expert insights and real-time
+updates to traders and investors. It offers timely entry andexit recommendations, stop-loss guidance, and critical market
+updates to help subscribers make informed trading decisions.
+              </p>
+            </div>
+          </div>
+          <div class="acc-faq">
+            <div class="accordion">
+              Q2. Is ProTips suitable for both beginner and experienced traders?
+            </div>
+            <div class="panel">
+              <p>
+                Yes, ProTips caters to both beginners and experienced traders by
+                providing trading recommendations and insights across various
+                timeframes.
+              </p>
+            </div>
+          </div>
+          <div class="acc-faq">
+            <div class="accordion">
+             Q3. What are the key benefits of subscribing to ProTips?
+            </div>
+            <div class="panel">
+              <p>
+                Subscribing to ProTips provides several benefits,including real-time market updates,expert trading recommendations,and the ability to make well-informed trading decisions to potentially secure profits.
+              </p>
+            </div>
+          </div>
+          <div class="acc-faq">
+            <div class="accordion">
+              Q4. Can you simplify what "pay no brokerage" means in the subscription plan?
+            </div>
+            <div class="panel">
+              <p>
+                When you subscribe to ProTips and take an annual subscription, there will be zero brokerage charged for turnovers of INR 12 crores. For the monthly subscription, zero brokerage will becharged for a turnover of INR 1 crore.
+              </p>
+            </div>
+          </div>
+          <div class="acc-faq">
+            <div class="accordion">
+              Q5. How can I subscribe to ProTips,and what payment methods are
+              accepted?
+            </div>
+            <div class="panel">
+              <p>
+                You can subscribe to ProTips through the StoxBox website or app,
+                and we accept payments through net banking, UPI and debit card .
+              </p>
+            </div>
+          </div>
+          <div class="acc-faq">
+            <div class="accordion">
+       Q6. How do I contact customer support if I have questions or issues with ProTips?
+            </div>
+            <div class="panel">
+              <p>
+                You can reach our dedicated customer support team by emailing
+                  <a href="mailto:support@stoxbox.com"><span style="color:#ffffff">support@stoxbox.com</span></a>. We are here to assist you with any
+                questions or concerns you may have. You may also reach us at <a href="tel:+91
+                9152928550"><span style="color:#ffffff">+91
+                  9152928550</span></a> (08:30am to 6:00pm Mon-Fri)
+              </p>
+            </div>
+          </div>
+          <div class="acc-faq">
+            <div class="accordion">
+              Q7. I want to create a secondary income from ProTips. Is that
+              possible?
+            </div>
+            <div class="panel">
+              <p>
+                Absolutely yes! You need to follow the simple steps below, and you are all set.<br>1. Download and register for the StoxBox app.<a href="https://apps.apple.com/us/app/stoxbox/id1597988143" target="_blank"><span style="color:#ffffff"> Appstore</span></a> | <a href="https://play.google.com/store/apps/details?id=com.bpwealth.stoxbox&hl=en_IN&gl=US&pli=1" target="_blank"><span style="color:#ffffff">Playstore</span></a> <br>2. Subscribe to ProTips<br>3. Get instant notifications.
+Intraday, Short-Term, Options, and Long-Term ProTips<br>4. Trade
+Invest with zero brokerage<br>5. Take trades with recommended
+Stop losses while diversifying your capital across trades<br>6.
+Close the trades once you get exit notifications<br>7. Move your
+Profits to Mutual Funds and Bank FDs from time to time<br>8. Attend
+Live TradingRoom and MentorBox courses regularly
+              </p>
+            </div>
+          </div>
+          <div class="acc-faq">
+            <div class="accordion">
+              Q8. How does ProTips help me make informed trading decisions?
+            </div>
+            <div class="panel">
+              <p>
+                ProTips equips subscribers with expert insights, target price
+                alerts, and stop-loss recommendations, empowering them to make
+                informed trading decisions based on real-time market data.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- FAQ Ends -->
+
+    <!-- Stoxbox Detail Starts -->
+    <section class="comm-space stoxbox-detail-section">
+      <div class="body-container">
+        <div class="detail-img">
+          <img src="assets/images/stoxbox_logo.webp" alt="" />
+        </div>
+        <div class="content-detail">
+          <p>© 2023 BP Group All Rights Reserved</p>
+
+          <p>
+            *All subscription pricing plans mentioned across the website are
+            exclusive of 18% GST
+          </p>
+
+          <p>
+            By signing up, you agree to receive transactional messages on WhatsApp. You may also receive a call from a BP Wealth representative to help you with the account opening process.
+          </p>
+
+          <p>
+            Disclosures and Disclaimers: Investments in securities markets aresubject to market risks; please read all the related documents carefully before investing. The securities quoted are exemplary andare not recommendatory. Past performance is not indicative of the future result. Details provided in the above newsletter are for educational purposes and should not be construed as an investment advice by BP Equities Pvt. Ltd. Investors should consult their investment advisor before making any investment decision. BP Equities Pvt. Ltd., SEBI Regn No.: INZ000176539 (BSE/NSE)
+IN-DP-CDSL-183-2002 (CDSL), INH000000974 (Research Analyst), CIN:U45200MH1994PTC081564. Please ensure you carefully read the Risk Disclosure Document as Prescribed by SEBI | ICF
+          </p>
+
+          <p>Attention Investors</p>
+
+          <ol>
+            <li>
+              Stock Brokers can accept securities as margin from clients only by
+              way of pledge in the depository system w.e.f. September 1, 2020.
+            </li>
+
+            <li>
+              Update your mobile number &amp; email Id with your stock
+              broker/depository participant and receive OTP directly from
+              depository on your email id and/or mobile number to create pledge.
+            </li>
+
+            <li>
+              Pay 20% upfront margin of the transaction value to trade in cash
+              market segment.
+            </li>
+
+            <li>
+              Investors may please refer to the Exchange’s Frequently Asked
+              Questions (FAQs) issued vide circular reference NSE/INSP/45191
+              dated July 31, 2020 and NSE/INSP/45534 dated August 31, 2020 and
+              other guidelines issued from time to time in this regard.
+            </li>
+
+            <li>
+              Check your Securities /MF/ Bonds in the consolidated account
+              statement issued by NSDL/CDSL every month. Issued in the interest
+              of Investors Communications: When You use the Website or send
+              emails or other data, information or communication to us, You
+              agree and understand that You are communicating with Us through
+              electronic records and You consent to receive communications via
+              electronic records from Us periodically and as and when required.
+              We may communicate with you by email or by such other mode of
+              communication, electronic or otherwise.
+            </li>
+          </ol>
+
+          <p>Investor Alert:</p>
+
+          <ol>
+            <li>
+              Prevent Unauthorised Transactions in your demat account –&gt;
+              Update your Mobile Number with your Depository Participant.
+              Receive alerts on your Registered Mobile for all debit and other
+              important transactions in your demat account directly from CDSL on
+              the same day………………….issued in the interest of investors.
+            </li>
+
+            <li>
+              KYC is one time exercise while dealing in securities markets –
+              once KYC is done through a SEBI registered intermediary (broker,
+              DP, Mutual Fund etc.), you need not undergo the same process again
+              when you approach another intermediary.
+            </li>
+
+            <li>
+              No need to issue cheques by investors while subscribing to IPO.
+              Just write the bank account number and sign in the application
+              form to authorise your bank to make payment in case of allotment.
+              No worries for refund as the money remains in investor’s account.
+            </li>
+          </ol>
+
+          <p>
+            
+              BP Equities Pvt Ltd – SEBI Regn No: INZ000176539 (BSE/NSE),
+              INZ000030431 (MCX/NCDEX), IN-DP-CDSL-183-2002 (CDSL), INH000000974
+              (Research Analyst)
+            
+          </p>
+
+          <p> CIN: U45200MH1994PTC081564</p>
+
+          <p>
+           
+              BP Comtrade Pvt Ltd – SEBI Regn No: INZ000030431 CIN:
+              U45200MH1994PTC081564
+            
+          </p>
+
+          <p>For complaints, send email on investor@bpwealth.com</p>
+
+          <p>Copyrights © 2023 BP Group All Rights Reserved</p>
+        </div>
+      </div>
+    </section>
+    <!-- Stoxbox Detail Enss  -->
+
+    <!-- Disclosure Starts-->
+    <section class="disclosure-sec">
+      <div class="container">
+        <p>
+          <a href="https://stoxbox.in/stoxbox-terms-conditions" target="_blank" class="font_14"
+            >Terms, Conditions & Policies</a
+          >
+          |
+          <a href="https://stoxbox.in/stoxbox-disclosures" target="_blank" class="font_14"
+            >Disclosures</a
+          >
+        </p>
+      </div>
+    </section>
+    <!-- Disclosure Ends -->
+
+    <!-- API CODING STARTS HERE  -->
+<input type="hidden" name="token"  id="token"  />      
+<input type="hidden" name="clientCode"  id="clientCode"  /> 
+<input type="hidden" name="mailId"  id="mailId"  /> 
+<input type="hidden" name="name"  id="name"  />
+<input type="hidden" name=""  id="utm_source"  /> 
+<input type="hidden" name=""  id="targetLink"  />
+<script>
+/* ==== GET TRACKER INFO FROM QUERYSTRING ==== */
+function generateUTMLinkWeb( urldata ){
+	var extraParaIndex = urldata.indexOf("/?");
+	if( extraParaIndex == -1 )
+	{
+		extraParaIndex = urldata.indexOf("?");
+	}
+	var utm_source, utm_medium, utm_campaign, utm_id, utm_term, utm_content, utm_adgroup, utm_adset, utm_ads, commSource;
+	utm_source = utm_medium = utm_campaign = utm_id = utm_term = utm_content = utm_adgroup = utm_adset = utm_ads = commSource = "";
+	var newUTMData;
+
+	newUTMData = "";
+	if( extraParaIndex > -1 ){
+		newValue = urldata.substring( extraParaIndex, urldata.length);
+		if(urldata.indexOf("utm_campaign") > -1 && urldata.indexOf("utm_source") > -1) {
+			var myArray = newValue.split("&");
+			var record, perRec;
+			for(var i=0;i<myArray.length;i++) {
+				record = myArray[i];
+				if(record.indexOf("utm_source") > -1){ perRec = record.split("="); utm_source = perRec[1]; }
+				else if(record.indexOf("utm_medium") > -1){ perRec = record.split("="); utm_medium = perRec[1]; }
+				else if(record.indexOf("utm_campaign") > -1){ perRec = record.split("="); utm_campaign = perRec[1]; }
+				else if(record.indexOf("utm_id") > -1){ perRec = record.split("="); utm_id = perRec[1]; }
+				else if(record.indexOf("utm_term") > -1){ perRec = record.split("="); utm_term = perRec[1]; }
+				else if(record.indexOf("utm_content") > -1){ perRec = record.split("="); utm_content = perRec[1]; }
+				else if(record.indexOf("utm_adgroup") > -1){ perRec = record.split("="); utm_adgroup = perRec[1]; }
+				else if(record.indexOf("utm_adset") > -1){ perRec = record.split("="); utm_adset = perRec[1]; }
+				else if(record.indexOf("utm_ads") > -1){ perRec = record.split("="); utm_ads = perRec[1]; }
+				else if(record.indexOf("commSource") > -1){ perRec = record.split("="); commSource = perRec[1]; }
+			}
+		}
+
+
+		if( utm_source != "" ){ newUTMData = newUTMData + "&utm_source=" + utm_source; }
+		if( utm_medium != "" ){ newUTMData = newUTMData + "&utm_medium=" + utm_medium; }
+		if( utm_campaign != "" ){ newUTMData = newUTMData + "&utm_campaign=" + utm_campaign; }
+		if( utm_id != "" ){ newUTMData = newUTMData + "&utm_id=" + utm_id; }
+		if( utm_term != "" ){ newUTMData = newUTMData + "&utm_term=" + utm_term; }
+		if( utm_content != "" ){ newUTMData = newUTMData + "&utm_content=" + utm_content; }
+		if( utm_adgroup != "" ){ newUTMData = newUTMData + "&utm_adgroup=" + utm_adgroup; }
+		if( utm_adset != "" ){ newUTMData = newUTMData + "&utm_adset=" + utm_adset; }
+		if( utm_ads != "" ){ newUTMData = newUTMData + "&utm_ads=" + utm_ads; }
+		if( commSource != "" ){ newUTMData = newUTMData + "&commSource=" + commSource; }
+	}
+	
+	return newUTMData;
+}
+
+
+function openAccountActivityWeb(){
+	var openLink = "https://pg.stoxbox.in:9008/paytm?clientCode=<<CLIENTCODE>>&mobile=<<MOBILENUMBER>>&mailId=<<MAILID>>&planCode=<<PLANCODE>>&paymentMethod=subscription&formattype=custom&first_name=<<NAME>>";
+	var currLink = document.location.href;
+	var newUTMData = generateUTMLinkWeb(currLink);
+	if( newUTMData.length == 0 ){
+		newUTMData = "&utm_source=sbwebsite&utm_medium=campaign_landingpage&utm_campaign=protips&utm_adgroup=organic";
+	}
+	var newUrl = openLink + newUTMData;
+	return newUrl;
+	//window.open(newUrl, "_blank");
+}
+
+
+
+/* ==== GENERATE OTP==== */        
+function generateotp( phoneno ){
+    var phonePattern = /^\d{10}$/; // Assumes a 10-digit phone number format
+    // Validation checks
+  var isValid = true;
+
+if (!phonePattern.test(phoneno)) {
+    alert("Invalid Phone Number (must be 10 digits)");
+    isValid = false;
+ }     
+    
+if (isValid) {    
+        var myHeaders = new Headers();
+        myHeaders.append("Content-Type", "application/json");
+
+        var raw = JSON.stringify({
+          "username": "bpdashboard",
+          "password": "YTMG3-N6DKC-DKB77-7M9GH-8HVX7"
+        });
+
+        var requestOptions = {
+          method: 'POST',
+          headers: myHeaders,
+          body: raw,
+          redirect: 'follow'
+        };  
+
+        fetch("https://activity1.stoxbox.in:9015/api/authorizereq", requestOptions)
+          .then(response => response.json())
+          .then(dataAuth => {
+            if (dataAuth.id_token) {
+               // alert(dataAuth.id_token);
+				document.getElementById("token").value = dataAuth.id_token;
+				//console.log("id_token:", dataAuth.id_token);
+			  
+				verifyUser(dataAuth.id_token, phoneno);
+				
+				//var clientCode = document.getElementById("clientCode").value;
+			    //alert(clientCode);
+				
+                /* SEND OTP  function call*/
+				sendotp(dataAuth.id_token, phoneno, "");
+				document.getElementById("otpmessage").style.display="block";
+            } else {
+              console.log("Error: id_token not found in response");
+            }
+          })
+          .catch(error => console.error('Error:', error));
+    }
+}   
+
+/* ====== VERIFY USER ====== */
+function verifyUser(token, phoneno){
+
+// If mobilenumber is preregistered, then pass prefilled info and direct MakePayment should be visible
+	var myHeaders = new Headers();
+	myHeaders.append("Authorization", "Bearer "+token);
+	myHeaders.append("Content-Type", "application/json");
+
+	var raw = JSON.stringify({
+	  "taskcode": "101",
+	  "entitycode": "502",
+	  "body": {
+		"mob": phoneno,
+		"ucc": ""
+	  }
+	});
+
+	var requestOptions = {
+	  method: 'POST',
+	  headers: myHeaders,
+	  body: raw,
+	  redirect: 'follow'
+	};
+
+	fetch("https://activity1.stoxbox.in:9010/stxauth/authentication", requestOptions)
+		.then(response => response.json())
+		.then(data => {
+			console.log(data);
+			if (data == null || data == undefined)
+			{
+				// Do Nothing
+				alert("No Data Found");
+			}
+			else{
+				if( Array.isArray(data) )
+				{
+					if( data.length > 0 ){
+						var userData = data[0];
+						
+						console.log( userData );
+						
+						document.getElementById("clientCode").value = userData.code;
+						document.getElementById("mailId").value = userData.emailId;
+						document.getElementById("name").value = userData.name;
+					}
+				}
+				else
+				{
+					if( data.status < 0 )
+					{
+						//alert("New User");
+					}
+				}
+			}
+		})
+	  .catch(error => console.log('error', error));  
+}
+    
+/* ====== SEND OTP ======*/    
+function sendotp(token, phoneno){
+        var myHeaders = new Headers();
+            myHeaders.append("Authorization", "Bearer "+token);
+            myHeaders.append("Content-Type", "application/json");
+
+            var raw = JSON.stringify({
+              "taskcode": "100",
+              "entitycode": "554",
+              "body": {
+                "mob": phoneno,
+                "ucc": "",
+                "email": "",
+                "otpMode": ""
+              }
+            });
+
+            var requestOptions = {
+              method: 'POST',
+              headers: myHeaders,
+              body: raw,
+              redirect: 'follow'
+            };
+
+            fetch("https://activity1.stoxbox.in:9010/stxauth/authentication", requestOptions)
+              .then(response => response.text())
+              .then(result => console.log(result))
+              .catch(error => console.log('error', error));
+}    
+
+
+function delay(milliseconds){
+    return new Promise(resolve => {
+        setTimeout(resolve, milliseconds);
+    });
+}
+
+async function init(){
+    //console.log("Executed now");
+    await delay(300);
+    //console.log("Executed after 1 second wait");
+    //await delay(1000);
+    //console.log("Executed after 2 seconds wait");
+	var openLink = document.getElementById("targetLink").value;
+				
+	//alert(openLink);
+	document.location = openLink;
+}    
+
+/* ==== VARIFY OTP ==== */    
+function verifyotp(){
+    
+// Get form field values
+	var fname = document.getElementById("fname").value;
+	var email = document.getElementById("email").value;
+	var phone = document.getElementById("phone").value;
+	var termsCheckbox = document.getElementById("terms");
+
+	// Regular expressions for validation
+	var emailPattern = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/;
+	var phonePattern = /^\d{10}$/; // Assumes a 10-digit phone number format
+
+	// Validation checks
+	var isValid = true;
+
+	if (fname.trim() === "") {
+		alert("Please enter name.");
+		isValid = false;
+	} 
+
+	if (!emailPattern.test(email)) {
+		alert("Invalid Email Address");
+		isValid = false;
+	}    
+
+	if (!phonePattern.test(phone)) {
+		alert("Invalid Phone Number (must be 10 digits)");
+		isValid = false;
+	}    
+
+	if (!termsCheckbox.checked) {
+	  // Show an alert message
+	  alert("Please check the terms and conditions checkbox.");
+	  // Prevent the form from submitting
+	   isValid = false;
+	}    
+    
+	if (isValid) {
+    
+        var token=document.getElementById("token").value;     
+        var otp=document.getElementById("otp").value;   
+      
+        var myHeaders = new Headers();
+        myHeaders.append("Authorization", "Bearer "+token);
+        myHeaders.append("Content-Type", "application/json");
+
+        var raw = JSON.stringify({
+          "taskcode": "100",
+          "entitycode": "555",
+          "body": {
+            "mob": phone,
+            "otp": otp,
+            "email": "",
+            "otpMode": "",
+            "ucc": "",
+            "password": "",
+            "UDID": "",
+            "plainpwd": ""
+          }
+        });
+
+        var requestOptions = {
+          method: 'POST',
+          headers: myHeaders,
+          body: raw,
+          redirect: 'follow'
+        };
+        
+		fetch("https://activity1.stoxbox.in:9010/stxauth/authentication", requestOptions)
+		  .then(response => response.json())
+		  .then(data => {
+			//console.log( data );
+			if (data.isOTPVerified == true) {
+				console.log("OTP verified successfully!");
+				//var blockObj = document.getElementById("otpmessage");
+				//if( blockObj ){
+				//	blockObj.innerHTML = "OTP verified successfully! \nRedirecting to checkout page in 1 second...";
+				//	document.getElementById("otpmessage").style.display="block";
+				//}
+			   
+				var clientCode = document.getElementById("clientCode").value;
+				var mailId = document.getElementById("mailId").value;
+				var name = document.getElementById("name").value;
+				
+				if( name.length == 0 ){
+					name = fname;
+				}
+				
+				if( mailId.length == 0 ){
+					mailId = email;
+				}
+				
+				document.getElementById("clientCode").value = '';
+				document.getElementById("mailId").value = '';
+				document.getElementById("name").value = '';	
+				document.getElementById("token").value ='';
+				document.getElementById("fname").value ='';
+				document.getElementById("email").value ='';
+				document.getElementById("phone").value ='';
+				document.getElementById("otp").value ='';
+				//document.getElementById("otpmessage").style.display="none";
+
+				var openLink = openAccountActivityWeb();
+				openLink = openLink.replace("<<CLIENTCODE>>",clientCode);
+				openLink = openLink.replace("<<MOBILENUMBER>>",phone);
+				openLink = openLink.replace("<<MAILID>>",mailId);
+				openLink = openLink.replace("<<NAME>>",name);
+				
+				var planCodeStr = "PROTIPS_YEARLY_PLAN_SECRET4499";
+				if(document.getElementById("paymentplan2").checked){
+					planCodeStr = "PROTIPS_MONTHLY_PLAN";
+				}
+				else if(document.getElementById("paymentplan3").checked){
+					planCodeStr = "PROTIPS_MONTHLY_PARTNER_CAMPAIGN_PLAN";
+				}
+				else
+				{
+				
+				}
+				openLink = openLink.replace("<<PLANCODE>>",planCodeStr);
+
+				//document.getElementById("clientCode").value = '';
+				//document.getElementById("mailId").value = '';	
+				//document.getElementById("name").value = '';		
+
+				//document.getElementById("token").value ='';    
+				//document.getElementById("fname").value =''; 
+				//document.getElementById("email").value =''; 
+				//document.getElementById("phone").value ='';     
+				//document.getElementById("otp").value ='';   
+				document.getElementById("otpmessage").style.display="none";
+				
+				document.getElementById("targetLink").value = openLink;
+				
+				//alert(openLink);
+				
+				try{
+					init();
+				}
+				catch(err) {
+					document.location = openLink;
+				}
+				
+				//alert(openLink);
+				//document.location = openLink;
+				
+			} else {
+				if( data.status == -11 ){
+					alert(data.body);
+				}
+				else {
+					alert("Invalid OTP. Please enter correct six digit otp received on your phone.");
+				}
+			}
+		  })
+		  .catch(error => console.error('Error:', error));
+    }    
+}    
+
+</script>
+<!-- API CODING ENDS  HERE  -->
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> 
+    <script src="assets/js/index.js"></script>
+	
+  </body>
+</html>

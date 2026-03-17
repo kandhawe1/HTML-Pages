@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Select a Contact</title>
+</head>
+<body>
+  <h1>Select a Contact</h1>
+  <button onclick="getContact()">Choose Contact</button>
+
+  <div id="contactDetails"></div>
+
+  <script>
+    async function getContact() {
+      if (!("contacts" in navigator && "select" in navigator.contacts)) {
+        alert("Contacts API not supported on this device/browser.");
+        return;
+      }
+
+      try {
+        const props = ['name', 'tel'];
+        const opts = { multiple: false };
+
+        const contacts = await navigator.contacts.select(props, opts);
+
+        if (contacts.length === 0) {
+          document.getElementById('contactDetails').innerText = 'No contact selected.';
+          return;
+        }
+
+        const contact = contacts[0];
+        const name = contact.name ? contact.name[0] : "Unnamed";
+        const phone = contact.tel ? contact.tel[0] : "No phone";
+
+        document.getElementById('contactDetails').innerHTML = `
+          <p><strong>Name:</strong> ${name}</p>
+          <p><strong>Phone:</strong> ${phone}</p>
+        `;
+      } catch (error) {
+        console.error("Error fetching contact:", error);
+        alert("Failed to get contact. User may have cancelled or blocked access.");
+      }
+    }
+  </script>
+</body>
+</html>

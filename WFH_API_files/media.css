@@ -1,0 +1,61 @@
+@media (max-width: 425px) {
+
+    .api-heading{     
+        font-size: 20px;
+        text-align: center;
+    } 
+    
+    .api-doc {
+    font-size: 16px;
+    text-align: center;
+    margin-bottom:10px;
+    }
+    .email-url {
+    font-size: 11px;
+    }
+    .user-details{
+    padding: 15px;
+    }
+    .api-desc1 {
+    font-family: var(--font-family-regular);
+    font-size: 16px;
+    color: #333333;
+    }
+    .api-desc2 {
+    font-family: var(--font-family-medium);
+    font-size: 16px;
+    color: #333333;
+    }
+    .api-desc3 {
+    font-family: var(--font-family-regular);
+    font-size: 16px;
+    color: #333333;
+    }
+    .mode {
+    padding: 15px;
+    border-radius: 5px;
+    }
+    .card-header {
+    font-family: var(--font-family-regular);
+    font-size: 18px;
+    color: #333333 !important;
+    }
+    .output-card-height {
+    height: 260px;
+    }
+    .msg-box {
+    overflow: scroll;
+    }
+    .output-card-height-user{
+    height:auto;
+    }    
+    .card-header span {
+    font-size: 12px;
+    font-family: var(--font-family-medium);
+    }   
+    .text-center-mobile {
+        text-align: center;
+    }    
+    .btn { font-size:11px;}
+    .view-connect-btn { width: 100%;}
+}

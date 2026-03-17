@@ -1,0 +1,4973 @@
+
+
+<script type="text/javascript" src="https://canvasjs.com/assets/script/jquery-1.11.1.min.js"></script>
+<script type="text/javascript" src="https://cdn.canvasjs.com/canvasjs.stock.min.js"></script>
+<style>
+	.stoxbotai {
+		display: block !important;
+		max-width: 100% !important;
+		width: 728px !important;
+		margin: 0 auto !important;
+	  }
+
+	  .stoxbotai img {
+		width: 100% !important;
+		height: auto !important;
+	  }
+
+	.containerSI {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		line-height:normal;
+	}
+
+	.stockInfo-card {
+		background-color: white;
+		margin: 3px;
+		padding: 15px;
+		border-radius: 8px;
+		width: 50%;
+		min-width: 300px;
+		min-height: 150px;
+		max-height: 550px;
+		flex: 1;
+		line-height:normal;
+	}
+
+	.stockInfo-card::-webkit-scrollbar {
+		width: 4px;
+		color: #a1a1a1bd;
+	}
+
+	.tableSI {
+		width: 100%;
+		border-collapse: collapse;
+	}
+
+	.tdSI {
+		padding: 8px;
+		border: 1px solid #ddd;
+	}
+
+	.thSI {
+		padding: 10px;
+		border: 1px solid #ddd;
+		font-weight: bold;
+	}
+
+	@media (max-width: 768px) {
+		.stockInfo-card {
+			width: 100%;
+		}
+		
+		.stoxbotai {
+		  width: 100% !important;
+		}
+		
+		.tableSI {
+			zoom: 80%
+		}
+	}
+</style>
+<style>
+	/* Styling the form */
+	.search-form {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		max-width: 400px;
+		margin: 20px auto;
+		background-color: #f9f9f9;
+		border-radius: 25px;
+		box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+		padding: 5px;
+		position: relative;
+	}
+
+	/* Styling the input box */
+	.search-input {
+		flex: 1;
+		border: none;
+		border-radius: 25px 25px 25px 25px !important;
+		padding: 10px 15px;
+		font-size: 16px;
+		outline: none;
+		background-color: #ffffff;
+		box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+	}
+
+	.search-input::placeholder {
+		color: #b3b3b3;
+		font-style: italic;
+	}
+
+	.search-button {
+		border: none;
+		background-color: #007bff;
+		color: #ffffff;
+		padding: 10px 20px;
+		border-radius: 0 25px 25px 0;
+		cursor: pointer;
+		font-size: 18px;
+		font-weight: bold;
+		transition: background-color 0.3s ease;
+	}
+
+	.search-button:hover {
+		background-color: #0056b3;
+	}
+
+	.suggestion-list {
+		position: absolute;
+		top: 50px;
+		left: 0;
+		right: 0;
+		background-color: #ffffff;
+		border-radius: 0 0 10px 10px;
+		box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+		max-height: 200px;
+		overflow-y: auto;
+		z-index: 10;
+		line-height:normal;
+	}
+
+	.suggestion-item {
+		padding: 5px 10px;
+		cursor: pointer;
+		border-bottom: 1px solid #f0f0f0;
+		font-size: 14px;
+	}
+
+	.suggestion-item:last-child {
+		border-bottom: none;
+	}
+
+	.suggestion-item:hover {
+		background-color: #f0f8ff;
+	}
+
+	.data-title {
+		text-transform: uppercase;
+		font-size: 16px;
+		font-weight: 700;
+		padding-bottom: 5px;
+	}
+
+	.smn-news-list {
+		max-height: 375px !important;
+		overflow-y: auto;
+	}
+
+	/* .smn-news-list {
+		overflow-y: auto;
+		padding: 10px;
+	} */
+
+	.smn-news-header {
+		margin-bottom: 10px;
+		word-wrap: break-word;
+	}
+
+	.smn-news-item {
+		margin-bottom: 5px;
+		padding: 5px;
+		border-bottom: 1px solid #757373;
+	}
+
+	.smn-news-title {
+		text-align: justify;
+		font-size: 14px;
+		font-weight: 600;
+		color: #333;
+	}
+
+	.smn-news-type {
+		margin-left: 2px;
+		padding: 1px 5px;
+		font-size: 10px; 
+		border: 1px solid #007bff;
+		background-color: #007bff;
+		color: white;
+		border-radius: 12px;
+		text-transform: uppercase;
+		letter-spacing: 1px;
+		white-space: nowrap;
+	}
+
+
+	.smn-news-caption {
+		font-size: 13px;
+		color: #555;
+		margin: 0;
+		text-align: justify !important;
+		/* padding-top: 5px; */
+		padding-bottom: 5px !important;
+		line-height: 1.5;
+	}
+
+	.smn-news-footer {
+		display: flex;
+		justify-content: space-between;
+	}
+
+	.smn-news-rm-button {
+		padding: 2px !important;
+		background-color: #ffffff !important;
+		color: #563eec !important;
+		border: none !important;
+		height: 20px !important;
+		border-radius: 4px !important;
+		cursor: pointer !important;
+		font-size: 12px !important;
+	}
+
+	.smn-news-type-green {
+		background-color: #28a745; /* Green */
+		color: white;
+		border: 1px solid #28a745;
+	}
+
+	.smn-news-type-blue {
+		background-color: #007bff; /* Blue */
+		color: white;
+		border: 1px solid #007bff;
+	}
+
+	.smn-news-type-yellow {
+		background-color: #ffc107; /* Yellow */
+		color: black;
+		border: 1px solid #ffc107;
+	}
+
+	.smn-news-type-red {
+		background-color: #dc3545; /* Red */
+		color: white;
+		border: 1px solid #dc3545;
+	}
+
+	.smn-news-type-default {
+		background-color: #6c757d; /* Gray for unknown types */
+		color: white;
+		border: 1px solid #6c757d;
+	}
+
+	/* Scrollbar styling */
+	.smn-news-list::-webkit-scrollbar {
+		width: 4px;
+	}
+
+	.smn-news-list::-webkit-scrollbar-thumb {
+		background-color: rgba(0, 0, 0, 0.6);
+		border-radius: 4px;
+	}
+
+	.smn-news-list::-webkit-scrollbar-thumb:hover {
+		background-color: rgba(0, 0, 0, 0.6);
+	}
+
+	::-webkit-scrollbar-thumb {
+		background-color: rgba(0, 0, 0, 0.6);
+		border-radius: 4px;
+	}
+
+	/* Responsive Styles */
+	@media (max-width: 480px) {
+		.smn-news-list-container {
+			max-width: 80%;
+		}
+
+		.smn-news-title {
+			font-size: 14px;
+		}
+
+		.smn-news-caption {
+			font-size: 14px;
+		}
+	}
+
+	/* .pivot-table-container {
+		width: 100%;
+		padding: 10px;
+		background-color: #f9f9f9;
+		border-radius: 12px;
+		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+	} */
+
+	/* Table styling */
+	.pivot-table {
+		width: 100%;
+		border-spacing: 0; /* Allows border radius to work */
+		table-layout: fixed;
+		text-align: center;
+		/* font-family: Arial, sans-serif; */
+		font-size: 14px;
+		color: #333;
+		margin-top: 0;
+	}
+
+	/* Header styling */
+	.pivot-table-header th {
+		background-color: #563eec;
+		color: white;
+		font-weight: bold;
+		padding: 2px;
+		text-transform: uppercase;
+	}
+
+	.pivot-table-body td {
+		padding: 2px;
+		border: 1px solid #ddd;
+	}
+
+	.pivot-table-merged-row {
+		vertical-align: middle;
+		font-weight: bold;
+	}
+
+	.checkbox-container {
+		display: flex;
+		flex-direction: row;
+		gap: 10px; /* Adjust gap between checkbox items */
+	}
+
+	.checkbox-item {
+		display: flex;
+		align-items: center;
+		gap: 5px; /* Reduced gap between checkbox and label */
+	}
+
+	input[type="checkbox"] {
+		width: 20px; /* Increased size of checkbox */
+		height: 20px;
+		cursor: pointer;
+	}
+
+	checkbox-label {
+		cursor: pointer;
+		font-size: 16px;
+	}
+
+	.financial-sheet-container {
+		max-width: 1200px;
+		margin: 20px auto;
+		padding: 20px;
+		background-color: #fff;
+		border-radius: 8px;
+		box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+	}
+
+	.financial-header {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-start;
+		padding-bottom: 10px;
+	}
+
+	@media (max-width: 768px) {
+		.financial-header {
+			flex-direction: column;
+			gap: 10px;
+			margin-bottom: 10px;
+			/* align-items: center; */
+		}
+	}
+
+	.option-tabs {
+		display: flex;
+		justify-content: space-between;
+		margin-bottom: 20px;
+		border-bottom: 2px solid #ccc;
+	}
+
+	.tab {
+		flex: 1;
+		padding: 10px;
+		text-align: center;
+		cursor: pointer;
+		border: none !important;
+		background-color: #e9ecef !important;
+		font-weight: bold !important;
+		color: #333 !important;
+	}
+	.tab.active {
+		background-color: #fff !important;
+		border-bottom: 2px solid #563eec !important;
+		color: #563eec !important;
+	}
+	.content {
+		display: none;
+	}
+	.content.active {
+		display: block;
+	}
+
+	.financial-table-container {
+		max-width: 100%;
+		max-height: 370px;
+		margin: 0 auto;
+		background-color: #fff;
+		border-radius: 8px;
+		overflow-x: auto;
+	}
+
+	.financial-table-container::-webkit-scrollbar {
+		width: 4px;
+		height: 4px;
+		border-radius: 4px;
+	}
+
+	.financial-table-header {
+		background-color: #26175C;
+		color: white;
+		position: sticky;
+		top: 0;
+		z-index: 1;
+	}
+
+	.year-selector-mobile {
+		display: none;
+		margin: 5px;
+		padding: 5px;
+		margin-bottom: 20px;
+	}
+
+	@media (max-width: 768px) {
+		.year-selector-mobile {
+			margin: 5px;
+			padding: 5px;
+			display: block;
+		}
+
+		.financial-table .financial-table-header th,
+		.financial-table .financial-table-body td {
+			display: none;
+		}
+
+		.financial-table .financial-table-header th:first-child,
+		.financial-table .financial-table-body td:first-child,
+		.financial-table .financial-table-header th:nth-child(2),
+		.financial-table .financial-table-body td:nth-child(2),
+		.financial-table .financial-table-header th:nth-child(3),
+		.financial-table .financial-table-body td:nth-child(3) {
+			display: table-cell;
+		}
+	}
+
+	.stock-card {
+		background-color: white;
+		/* display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: 40px; */
+	}
+
+	.stock-header {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-end;
+		/* margin-top: 10px; */
+		margin-bottom: 10px;
+	}
+
+	.stock-details {
+		display: flex;
+		flex-direction: column;
+		gap: 5px;
+	}
+
+	.symbol-name {
+		font-size: 16px;
+		font-weight: 500;
+	}
+
+	.stock-name {
+		font-size: 20px;
+		font-weight: 300;
+		word-wrap: break-word;
+	}
+
+	.stock-sector-cap {
+		/* font-size: 16px; */
+		font-weight: 400;
+		display: flex;
+		gap: 5px;
+		flex-direction: column;
+	}
+
+	.stock-exchange-container {
+		display: flex;
+		gap: 5px;
+		flex-direction: column;
+	}
+
+	.stock-exchange-box {
+		background-color: #e9e5ff;
+		color: #563eec;
+		padding: 5px 10px;
+		border-radius: 15px;
+		border: 1px solid #563eec;
+		font-size: 12px;
+		font-weight: bold;
+	}
+
+	.stock-exchange-box.active{
+		background-color: #563eec;
+		color: #ffffff;
+		padding: 5px 10px;
+		border-radius: 15px;
+		border: 1px solid #563eec;
+		font-size: 12px;
+		font-weight: bold;
+	}
+
+	.stock-price-section {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		margin-bottom: 10px;
+	}
+
+	.stock-ltp {
+		font-size: 24px;
+		font-weight: bold;
+		color: #333;
+	}
+
+	.stock-change {
+		display: flex;
+		align-items: center;
+		gap: 5px;
+		font-size: 16px;
+		font-weight: bold;
+	}
+
+	.stock-change span {
+		display: inline-block;
+	}
+
+	.stock-arrow {
+		display: none;
+		width: 16px;
+		height: 16px;
+	}
+
+	.stock-date {
+		font-size: 14px;
+		font-weight: 300;
+	}
+
+	.dpr-container {
+		/* margin-top: 10px; */
+		display: flex;
+		flex-direction: column;
+		gap: 15px;
+	}
+
+	.range-section {
+		margin-bottom: 20px;
+	}
+
+	.range-label {
+		font-weight: bold;
+		margin-bottom: 10px;
+	}
+
+	.price-label {
+		display: flex;
+		justify-content: space-between;
+	}
+
+	.range-progress-bar {
+		position: relative;
+		height: 5px;  /* Progress bar height */
+		background-color: #e0e0e0;
+		border-radius: 5px;
+		margin: 10px 0;
+	}
+
+	.range-progress {
+		height: 100%;
+		border-radius: 5px;
+		text-align: right;
+		line-height: 5px;
+		color: #fff;
+		font-size: 12px;
+		padding-right: 5px;
+		box-sizing: border-box;
+	}
+
+	.range-progress-day {
+		background: linear-gradient(90deg, rgba(255, 5, 5, 1) 0%, rgba(255, 131, 0, 1) 25%, rgba(255, 245, 0, 1) 75%, rgba(7, 255, 0, 1) 100%);
+	}
+
+	.range-progress-year {
+		background: linear-gradient(90deg, rgba(255, 5, 5, 1) 0%, rgba(255, 131, 0, 1) 25%, rgba(255, 245, 0, 1) 75%, rgba(7, 255, 0, 1) 100%);
+	}
+
+	.progress-dot {
+		/* position: absolute;
+		width: 20px;
+		height: 20px;
+		background-color: #ff5722;
+		border-radius: 50%;
+		top: -7px; Center the dot vertically */
+
+		position: absolute;
+		width: 0;
+		height: 0;
+		border-left: 10px solid transparent;
+		border-right: 10px solid transparent;
+		border-bottom: 10px solid #000000;
+		margin: 5px;
+		top: -3px;
+	}
+
+	.range-price {
+		text-align: center;
+		font-size: 24px;
+		font-weight: bold;
+		margin-top: 20px;
+	}
+
+	.marquee-container {
+		width: 100%;
+		overflow: hidden;
+		background-color: #26175C;
+		padding: 2px 0;
+		position: relative;
+		white-space: nowrap;
+		margin: 0px;
+		padding: 0px;
+		margin-bottom: 5px;
+	}
+
+	.marquee {
+		display: inline-flex;
+		align-items: center;
+	}
+
+	.marquee span {
+		color: white; /* White text */
+		font-size: 16px;
+		display: inline-block;
+		margin-right: 50px;
+	}
+
+	@keyframes scroll {
+		from {
+			transform: translateX(0);
+		}
+		to {
+			transform: translateX(-50%);
+		}
+	}
+
+	.marquee-button {
+		background-color: transparent;
+		color: white;
+		padding: 0px;
+		border: none;
+		font-size: 16px;
+	}
+	
+	.technical-container {
+		display: flex;
+		/* gap: 10px; */
+		justify-content: space-between;
+	}
+
+	.technical-card {
+		padding-left: 8px;
+		padding-right: 8px;
+		padding-top: 5px;
+		padding-bottom: 5px;
+		/* min-width: 100px;
+		max-width: 200px; */
+		width:max-content;
+		border: 1px solid #ccc;
+		border-radius: 10px;
+		display: flex;
+		gap: 20px;
+		justify-content: space-between;
+		align-items: center;
+	}
+
+	.technical-card-data {
+		display: flex;
+		flex-direction: column;
+		/* gap: 5px; */
+	}
+
+	.technical-header {
+		font-size: 12px;
+	}
+
+	.technical-value {
+		font-size: 14px;
+		font-weight: 700;
+	}
+
+	.technical-card-container {
+		flex: 1;
+		display: flex;
+		gap: 10px;
+		flex-wrap: wrap;
+		padding: 5px;
+	}
+
+	@media (max-width: 900px) {
+		.technical-container {
+			flex-direction: column;
+			/* max-height: 350px;
+			overflow-y: auto; */
+		}
+
+		.technical-container::-webkit-scrollbar {
+			width: 4px;
+			border-radius: 4px;
+		}
+	}
+
+	@media (max-width: 450px) {
+		.technical-card {
+			width: 100%;
+			gap: 30px;
+			margin-left: auto;
+			margin-right: auto;
+		}			
+	}
+
+	.gauge-technical-image {
+		padding: 5px;
+		margin-top: auto;
+		margin-bottom: auto;
+		zoom: 75%;
+	}
+
+	.gauge-technical-container{
+		display: flex;
+		justify-content: center; /* Center horizontally */
+		align-items: center;    /* Center vertically */
+	}
+
+	.corporate-action-list {
+		max-height: 350px !important;
+		overflow-y: auto;
+		margin-top: 10px;
+	}
+
+	/* .corporate-action-item {
+		margin-bottom: 5px;
+		padding: 5px;
+		border-bottom: 1px solid #757373;
+	} */
+
+	.buy-sell-container {
+		display: flex;
+		gap: 10px;
+	}
+
+	.best-buy-table .best-sell-table {
+		flex: 1;
+	}
+
+	.best-buy-table td {
+		padding: 5px;
+	}
+
+	.best-sell-table td{
+		padding: 5px;
+	}
+
+	.tags-header {
+		font-size: 16px;
+		font-weight: 550;
+		margin-bottom: 10px;
+	}
+
+	.tags-body {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		/* padding: 10px; */
+	}
+
+	/* Individual tag styles */
+	.tagstockinfo {
+		display: inline-flex;
+		align-items: center;
+		padding: 3px 5px;
+		border: 1px solid #26175C !important;
+		border-radius: 10px;
+		background-color: #e7f1ff !important;
+		color: #26175C !important;
+		font-size: 12px;
+		flex-direction: column;
+	}
+
+	.tagstockinfo.active {
+		background-color: #26175C !important;
+		color: #ffffff !important;
+	}
+
+	.corporate-action-container {
+		/*margin: 20px auto;*/
+		/* max-width: 600px; */
+		display: flex;
+		flex-direction: column;
+		/*gap: 15px;*/
+	}
+
+	.corporate-action-header {
+		display: flex;
+		justify-content: center;
+		padding: 5px;
+		font-weight: 500;
+		border-top: 1px solid #757373;
+		border-bottom: 1px solid #757373;
+	}
+
+	.corporate-action-item {
+		margin-bottom: 5px;
+		padding: 5px;
+		border-bottom: 1px solid #757373;
+		background-color: white;
+		gap: 10px;
+		display: flex;
+		justify-content:space-between;
+	}
+
+	.corporate-action-item:last-child {
+		border-bottom: none; /* Disable border-bottom for the last child */
+	}
+
+	.corporate-action-list::-webkit-scrollbar {
+		width: 4px;
+		border-radius: 4px;
+	}
+
+	@media (max-width: 380px) {
+		.corporate-action-item {
+			flex-direction: column;
+			gap: 5px;
+		}
+	}
+
+	.tags-container {
+		display: flex;
+		gap: 10px;
+		overflow-x: scroll;
+		padding-bottom: 5px;
+	}
+
+	.tags-container::-webkit-scrollbar {
+		padding: 5px;
+		height: 4px;
+		/* color: #a1a1a1bd; */
+		display: none;
+	}
+
+	.dividend-column {
+		/* flex: 1; */
+		display: flex;
+		flex-direction: column;
+		gap: 5px;
+	}
+
+	.dividend-column p {
+		margin: 0;
+		font-size: 13px;
+		font-weight: 400;
+		color: #555;
+	}
+
+	.dividend-label {
+		font-weight: bold;
+		color: #333;
+		/* font-size: 14px; */
+	}
+
+	.board-container {
+		padding: 20px;
+	}
+
+	.director-list {
+		max-height: 400px !important;
+		overflow-y: auto;
+	}
+
+	.director-list::-webkit-scrollbar {
+		width: 4px;
+		/* background-color: rgba(0, 0, 0, 0.6); */
+		border-radius: 4px;
+	}
+
+	.director {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		padding: 5px 10px;
+		border-bottom: 1px solid #eaeaea;
+		transition: background-color 0.3s ease, transform 0.3s ease;
+	}
+
+	.director:last-child {
+		border-bottom: none;
+	}
+
+	.director:hover {
+		background-color: #f1f7fd;
+		transform: translateY(-3px);
+	}
+
+	.director-info {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.director-name {
+		font-weight: bold;
+		font-size: 14px;
+		color: #2c3e50;
+	}
+
+	.director-designation {
+		color: #7f8c8d;
+		font-size: 12px;
+	}
+
+	.director-year {
+		font-size: 14px;
+		color: #26175C;
+		font-weight: bold;
+	}
+
+	.updated-time {
+		text-align: center;
+		margin-top: 20px;
+		font-size: 14px;
+		color: #95a5a6;
+		font-style: italic;
+	}
+
+	.fundamental-container {
+		max-height: 400px;
+		overflow-y: auto;
+	}
+
+	.fundamental-container::-webkit-scrollbar {
+		width: 4px;
+		/* background-color: rgba(0, 0, 0, 0.6); */
+		border-radius: 4px;
+	}
+
+	.fundamental-value-body td {
+		border: 0;
+		padding: 10px;
+		border-bottom: 1px solid #ddd;
+	}
+
+	.fundamental-ratio-body td {
+		border: 0;
+		padding: 5px;
+		border-bottom: 1px solid #ddd;
+	}
+
+	@media (max-width: 1218px) {
+		/* .fundamental-ratio-body tr {
+			padding: 10px;
+		} */
+	}
+
+	.fundamental-title {
+		font-weight: bold;
+		/*color: #26175c;*/
+	}
+	.chart-container-SHP {
+		display: flex;
+		flex-wrap: wrap;
+		/* gap: 10px; */
+		justify-content: space-between; /* Adds spacing between divs */
+	}
+
+	.chart-container-SHP::-webkit-scrollbar {
+		width: 4px;
+		height: 4px;
+		/* background-color: rgba(0, 0, 0, 0.6); */
+		border-radius: 4px;
+	}
+
+	@media (max-width: 768px) {
+		.chart {
+			flex-basis: 100%; /* Stacks the divs vertically on small screens */
+			margin: 0 0 20px 0; /* Adds bottom margin for stacked divs */
+		}
+
+		.chartA-SHP {
+			zoom: 80%;
+		}
+
+		.chartB-SHP {
+			zoom: 80%;
+		}
+	}
+
+	.chartA-SHP {
+		flex: 1; /* Ensures equal width for the divs */
+		min-width: 300px; /* Minimum width for each div */
+		margin: 10px; /* Adds spacing around the charts */
+		height: 370px; /* Set a consistent height for charts */
+	}
+	.chartB-SHP {
+		flex: 1; /* Ensures equal width for the divs */
+		min-width: 300px; /* Minimum width for each div */
+		margin: 10px; /* Adds spacing around the charts */
+		height: 370px; /* Set a consistent height for charts */
+	}
+	.metric-column-SHP {
+		background-color: #2980b9;
+		color: #fff;
+		font-weight: bold;
+	}
+	.trSHP:nth-child(even) td {
+		height: 80px;
+		text-align: center;
+	}
+
+	.trSHP:nth-child(odd) td {
+		height: 80px;
+		text-align: center;
+	}
+	/* Ensures responsiveness on smaller screens */
+	@media (max-width: 768px) {
+		.chart-SHP {
+			flex-basis: 100%; /* Stacks the divs vertically on small screens */
+			margin: 0 0 20px 0; /* Adds bottom margin for stacked divs */
+		}
+	}
+
+	.caption-MF {
+		font-size: 16px;
+		font-weight: bold;
+		text-align: center;
+		margin-bottom: 5px;
+	}
+
+	.mutual-fund-container {
+		max-height: 360px !important;
+		overflow-y: auto;
+		padding-left: 10px;
+		padding-right: 10px;
+	}
+
+	.mutual-fund-container::-webkit-scrollbar {
+		width: 4px;
+		/* background-color: rgba(0, 0, 0, 0.6); */
+		border-radius: 4px;
+	}
+
+	.cta-button-container {
+		display: flex;
+		justify-content: center;
+		gap: 15px;
+		padding-top: 10px;
+		padding-bottom: 10px;
+		/* flex-wrap: wrap; */
+	}
+
+	@media (max-width: 450px) {
+		.cta-button-container {
+			/* flex: wrap; */
+			/* flex-direction: column; */
+			align-items: center;
+			width: 100%;
+			gap: 5px;
+		}
+	}
+	
+	.cta-button-container-top {
+		display: flex;
+		justify-content: center;
+		gap: 15px;
+		padding-top: 10px;
+		padding-bottom: 10px;
+		/* flex-wrap: wrap; */
+	}
+
+	@media (max-width: 768px) {
+		.cta-button-container-top {
+			/* flex: wrap; */
+			/* flex-direction: column; */
+			background-color: #DB9657;
+			align-items: center;
+			width: 100%;
+			gap: 5px;
+		}
+	}
+
+	.cta-button {
+		padding: 8px;
+		border: none;
+		border-radius: 10px;
+		background-color: #26175C;
+		color: #fff;
+		font-size: 12px;
+		cursor: pointer;
+		text-decoration: none;
+		transition: background-color 0.3s ease;
+		text-align: center;
+		line-height: normal;
+	}
+
+	.cta-button:visited {
+		padding: 8px;
+		border: none;
+		border-radius: 10px;
+		background-color: #26175C;
+		color: #fff;
+		font-size: 12px;
+		cursor: pointer;
+		text-decoration: none;
+		transition: background-color 0.3s ease;
+		text-align: center;
+		line-height: normal;
+	}
+	
+	.cta-button:hover {
+		padding: 8px;
+		border: none;
+		border-radius: 10px;
+		background-color: #26175C;
+		color: #fff;
+		font-size: 12px;
+		cursor: pointer;
+		text-decoration: none;
+		transition: background-color 0.3s ease;
+		text-align: center;
+		line-height: normal;
+	}
+
+	.navstockinfo {
+		display: inline-flex;
+		align-items: center;
+		padding: 3px 5px;
+		border: 2px solid #26175C !important;
+		border-radius: 5px;
+		/* background-color: #e7f1ff !important; */
+		color: #26175C !important;
+		font-size: 12px;
+		flex-direction: column;
+		cursor: pointer;
+		text-decoration: none;
+		font-weight: 600;
+	}
+	
+	.navstockinfo:hover {
+		display: inline-flex;
+		align-items: center;
+		padding: 3px 5px;
+		border: 2px solid #26175C !important;
+		border-radius: 5px;
+		/* background-color: #e7f1ff !important; */
+		color: #26175C !important;
+		font-size: 12px;
+		flex-direction: column;
+		cursor: pointer;
+		text-decoration: none;
+		font-weight: 600;
+	}
+
+	.navbarcontainer {
+		display: flex;
+		justify-content: center;
+		flex-wrap: wrap;
+		gap: 10px;
+	}
+
+	.toc-container {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+		gap: 10px;
+		padding: 10px;
+		/* max-width: 800px; */
+		/* margin: auto; */
+	}
+	.toc-item {
+		border-radius: 5px;
+		text-decoration: none;
+		color: #2e63cc;
+		font-weight: bold;
+		text-align: left !important;
+		font-size: small !important;
+		text-decoration: underline !important;
+	}
+	.toc-item:hover {
+		/* background: #ddd; */
+		background-color: rgba(232, 232, 232, 0.525);
+	}
+
+	.delayed-info {
+		font-size: 12px;
+		font-style: italic;
+		color: #95a5a6;
+	}
+
+	.company-info-container{
+		display: flex;
+		padding: 10px;
+		padding-left: 20px;
+		padding-right: 20px;
+		justify-content: space-between;
+		gap: 10px;
+	}
+
+
+	.company-info-address{
+		display: flex;
+		flex-direction: column;
+		gap: 5px;
+		margin-bottom: 15px;
+		margin-top: 5px;
+	}
+
+	.company-info-contact{
+		display: flex;
+		/* flex-direction: column; */
+		gap: 10px;
+		/* margin-top: 10px; */
+		flex-wrap: wrap;
+	}
+
+	@media (max-width: 770px) {
+		.company-info-container {
+			flex-direction: column;
+			gap: 15px;
+		}
+
+		.company-info-contact {
+			flex-direction: column;
+			gap: 8px;
+		}
+	}
+
+	.place-container-line-center {
+		display: flex;
+		align-items: center;
+	}
+
+	.no-data-text {
+		font-weight: 400;
+	}
+
+</style>
+
+<div id="hiddendata" style="display: none">
+	<input type="hidden" id="tradenowlink"></input>
+	<input type="hidden" id="selectedexchange"></input>
+</div>
+<div id="top"></div>
+<div id="tickerContainer">
+	<div class="marquee-container">
+		<div class="marquee" id="marquee">
+			<span><img src="/wp-content/uploads/2025/01/stoxboxlogo.png" height="16" width="16" /></span> 
+		</div>
+	</div>
+	<!-- <div class="marquee-container">
+		<div class="marquee" id="marquee-indices">
+		</div>
+	</div> -->
+</div>
+<form action="" method="post" class="search-form" id="search-script-form">
+	<input type="hidden" name="a" value="">
+	<input type="text" name="query" placeholder="Search for Scrips.. type more than 3 letters" class="search-input" id="search-input">
+	<div class="suggestion-list" id="suggestion-list"></div>
+</form>
+<div class="cta-button-container-top" id="stock-dpr-ratio">
+	<a class="cta-button" href="https://ekyc.stoxbox.in/?utm_source=sbwebsite&utm_campaign=scripdetail" target="_blank"><svg height='12px' width='12px' viewBox="-2.4 -2.4 28.80 28.80" id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" fill="#000000" transform="rotate(0)"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><defs><style>.cls-1{fill:none;stroke:#ffffff;stroke-miterlimit:10;stroke-width:3px;}</style></defs><circle class="cls-1" cx="12" cy="7.25" r="5.73"></circle><path class="cls-1" d="M1.5,23.48l.37-2.05A10.3,10.3,0,0,1,12,13h0a10.3,10.3,0,0,1,10.13,8.45l.37,2.05"></path></g></svg>&nbsp;Open Demat</a>
+	<a class="cta-button" href="https://campaign.stoxbox.in/redirect.html" target="_blank">Download App</a>
+	<a onclick="resetData()" target="_blank" id="stockinforesetbtn" style="cursor: pointer"><img src='https://stoxbox.in/wp-content/uploads/2025/02/lens.png' alt='src icon' style="height:32px !important; width:32px !important"></img></a>
+</div>
+<div>
+	<a href="https://wa.me/917045576472?text=Hi" class="stoxbotai" target="_blank">
+	  <img src="https://stoxbox.in/wp-content/uploads/2025/02/banner_stoxbot_728x90.jpg" alt="StoxBot">
+	</a>
+</div>
+<div id="scrip-specific-data">
+	<div class="containerSI">
+		<div id="nseExchangeId"></div>
+		<div id="bseExchangeId"></div>
+		<div class="stockInfo-card" id="stockpricecard">
+		</div>
+		<div class="stockInfo-card" id="dprcard">
+		</div>
+		<div class="stockInfo-card">
+			<div class="data-title">fundamental ratio</div>
+			<div id="fundamentalsratiodata"></div>
+		</div>
+	</div>
+	
+	<div class="containerSI">
+		<div class="stockInfo-card navtagscontainer" id="navtagscontainer"  style="min-height: max-content; padding: 10px;">
+			<div class="data-title">Table of contents</div>
+			<div class="toc-container">
+				<a href="#stock-dpr-ratio" class="toc-item">Company Ratio</a>
+				<a href="#partofindicesdata" class="toc-item">Part of Indices</a>
+				<a href="#technicalsignaldata" class="toc-item">Technical Signals</a>
+				<a href="#value-news-pivot" class="toc-item">Fundamental Values</a>
+				<a href="#stock-dpr-ratio" class="toc-item">News</a>
+				<a href="#value-news-pivot" class="toc-item">Pivot Point</a>
+				<a href="#chart-data-table" class="toc-item">Charts</a>
+				<a href="#financial-data-table" class="toc-item">Balance Sheet</a>
+				<a href="#financial-data-table" class="toc-item">PNL Statement</a>
+				<a href="#financial-data-table" class="toc-item">Income Statement</a>
+				<a href="#share-holding-pattern" class="toc-item">Holding Pattern</a>
+				<a href="#bod-corporateaction-mfholding" class="toc-item">BOD</a>
+				<a href="#bod-corporateaction-mfholding" class="toc-item">Corporate Actions</a>
+				<a href="#bod-corporateaction-mfholding" class="toc-item">Mutual Fund Holding</a>
+				<a href="#company-information" class="toc-item">Company Information</a>
+			</div>
+			<div>
+				<a href="https://wa.me/917045576472?text=Hi" class="stoxbotai" target="_blank">
+				  <img src="https://stoxbox.in/wp-content/uploads/2025/02/banner_stoxbot_728x90.jpg" alt="StoxBot">
+				</a>
+			</div>
+		</div>
+		<div class="stockInfo-card">
+			<div class="data-title">News</div>
+			<div id="newsdata"></div>
+		</div>
+	</div>
+	<div class="containerSI">
+		<div class="stockInfo-card"style="min-height: max-content;">
+			<!-- <div class="data-title">Part of</div> -->
+			<div id="partofindicesdata"></div>
+
+		</div>
+	</div>
+	<div class="containerSI">
+		<div class="stockInfo-card" style="max-height: max-content;">
+			<div class="data-title">Technical Signals</div>
+			<div id="technicalsignaldata"></div>
+		</div>
+	</div>
+	<div class="cta-button-container" id="value-news-pivot">
+		<a class="cta-button" href="https://ekyc.stoxbox.in/?utm_source=sbwebsite&utm_campaign=scripdetail" target="_blank">Open Demat Account</a>
+		<a class="cta-button" href="https://campaign.stoxbox.in/redirect.html" target="_blank">Download App</a>
+		<a class="cta-button" href="#top">
+			<svg class="w-[14px] h-[14px] text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24">
+			<path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v13m0-13 4 4m-4-4-4 4"/>
+		  </svg>&nbsp;Top
+		</a>
+	</div>
+	<div>
+		<a href="https://wa.me/917045576472?text=Hi" class="stoxbotai" target="_blank">
+		  <img src="https://stoxbox.in/wp-content/uploads/2025/02/banner_stoxbot_728x90.jpg" alt="StoxBot">
+		</a>
+	</div>
+	<div class="containerSI">
+		<div class="stockInfo-card">
+			<div class="data-title">fundamental value</div>
+			<div id="fundamentalsvaluedata"></div>
+			<!-- <div id="piechart" style="min-height:350px;"></div> -->
+		</div>
+		
+		<div class="stockInfo-card">
+			<div class="data-title">Pivot Point</div>
+			<div style="display: flex; flex-direction: column; gap: 10px; justify-content: space-around; height: 350px;">
+				<div>
+					<div class="data-title">fibonacci</div>
+					<div id="rsifibonaccidata"></div>
+				</div>
+				<div>
+					<div class="data-title">classic</div>
+					<div id="rsiclassicdata"></div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="cta-button-container" id="chart-data-table">
+		<a class="cta-button" href="https://ekyc.stoxbox.in/?utm_source=sbwebsite&utm_campaign=scripdetail" target="_blank">Open Demat Account</a>
+		<a class="cta-button" href="https://campaign.stoxbox.in/redirect.html" target="_blank">Download App</a>
+		<a class="cta-button" href="#top">
+			<svg class="w-[14px] h-[14px] text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24">
+			<path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v13m0-13 4 4m-4-4-4 4"/>
+		  </svg>&nbsp;Top
+		</a>
+	</div>
+	<div>
+		<a href="https://wa.me/917045576472?text=Hi" class="stoxbotai" target="_blank">
+		  <img src="https://stoxbox.in/wp-content/uploads/2025/02/banner_stoxbot_728x90.jpg" alt="StoxBot">
+		</a>
+	</div>
+	<!-- Chart Data -->
+	<div class="containerSI">
+		<div class="stockInfo-card">
+			<div id="chartdata" style="min-height: 400px; max-height: max-content;"></div>
+		</div>
+	</div>
+	<div class="cta-button-container" id="financial-data-table">
+		<a class="cta-button" href="https://ekyc.stoxbox.in/?utm_source=sbwebsite&utm_campaign=scripdetail" target="_blank">Open Demat Account</a>
+		<a class="cta-button" href="https://campaign.stoxbox.in/redirect.html" target="_blank">Download App</a>
+		<a class="cta-button" href="#top">
+			<svg class="w-[14px] h-[14px] text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24">
+			<path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v13m0-13 4 4m-4-4-4 4"/>
+		  </svg>&nbsp;Top
+		</a>
+	</div>
+	<!-- financial table -->
+	<div class="containerSI">
+		<div class="stockInfo-card">
+			<div class="financial-header">
+				<div class="data-title">Financial table</div>
+				<div class="checkbox-container">
+					<div class="checkbox-item">
+						<input type="checkbox" id="S" name="single-select" value="S">
+						<label class="checkbox-label" for="S">Standalone</label>
+					</div>
+					<div class="checkbox-item">
+						<input type="checkbox" id="C" name="single-select" value="C" checked>
+						<label class="checkbox-label" for="C">Consolidated</label>
+					</div>
+				</div>
+			</div>
+			<!-- <div class="data-title">Financial Tables</div> -->
+			<div id="financial-tables">
+				<!-- Tabs for desktop view -->
+				<div class="option-tabs">
+					<button class="tab active" data-target="balancesheet">Balance Sheet</button>
+					<button class="tab" data-target="plstatement">P&L Statement</button>
+					<button class="tab" data-target="incomestatement">Income Statement</button>
+				</div>
+				<script>
+					// Function to show the correct content
+					function showContentBalanceData(targetId) {
+						const contents = document.querySelectorAll('.content');
+						contents.forEach(content => content.classList.remove('active'));
+			
+						document.getElementById(targetId).classList.add('active');
+					}
+			
+					// Tabs functionality for desktop view
+					const tabs = document.querySelectorAll('.tab');
+					tabs.forEach(tab => {
+						tab.addEventListener('click', () => {
+							tabs.forEach(t => t.classList.remove('active'));
+							tab.classList.add('active');
+							showContentBalanceData(tab.dataset.target);
+						});
+					});
+			
+					// Accordion functionality for mobile view
+					const accordionItems = document.querySelectorAll('.accordion-item');
+					accordionItems.forEach(item => {
+						item.addEventListener('click', () => {
+							showContentBalanceData(item.dataset.target);
+						});
+					});
+				</script>
+			
+		
+				<!-- Shared content sections -->
+				<div id="balancesheet" class="content active">
+					<div class="financial-table-container">
+						<!-- Dropdown for Mobile View -->
+						<div class="year-selector-mobile">
+							<select id="yearDropdownBalanceSheet" class="dropdownfinance"></select>
+						</div>
+		
+						<!-- Table Structure -->
+						<table class="financial-table tableSI" id="balanceSheetTable">
+							<thead class="financial-table-header" id="tableHeaderBalanceSheet"></thead>
+							<tbody class="financial-table-body" id="tableBodyBalanceSheet"></tbody>
+						</table>
+					</div>
+				</div>
+				<div id="plstatement" class="content">
+					<div class="financial-table-container">
+						<!-- Dropdown for Mobile View -->
+						<div class="year-selector-mobile">
+							<select id="yearDropdownPL" class="dropdownfinance"></select>
+						</div>
+		
+						<!-- Table Structure -->
+						<table class="financial-table tableSI" id="tablePL">
+							<thead class="financial-table-header" id="tableHeaderPL"></thead>
+							<tbody class="financial-table-body" id="tableBodyPL"></tbody>
+						</table>
+					</div>
+				</div>
+				<div id="incomestatement" class="content">
+					<div class="financial-table-container">
+						<!-- Dropdown for Mobile View -->
+						<div class="year-selector-mobile">
+							<select id="yearDropdownIncome" class="dropdownfinance"></select>
+						</div>
+		
+						<!-- Table Structure -->
+						<table class="financial-table tableSI" id="tableINCOME">
+							<thead class="financial-table-header" id="tableHeaderIncome"></thead>
+							<tbody class="financial-table-body" id="tableBodyIncome"></tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="cta-button-container" id="share-holding-pattern">
+		<a class="cta-button" href="https://ekyc.stoxbox.in/?utm_source=sbwebsite&utm_campaign=scripdetail" target="_blank">Open Demat Account</a>
+		<a class="cta-button" href="https://campaign.stoxbox.in/redirect.html" target="_blank">Download App</a>
+		<a class="cta-button" href="#top">
+			<svg class="w-[14px] h-[14px] text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24">
+			<path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v13m0-13 4 4m-4-4-4 4"/>
+		  </svg>&nbsp;Top
+		</a>
+	</div>
+	<div>
+		<a href="https://wa.me/917045576472?text=Hi" class="stoxbotai" target="_blank">
+		  <img src="https://stoxbox.in/wp-content/uploads/2025/02/banner_stoxbot_728x90.jpg" alt="StoxBot">
+		</a>
+	</div>
+	<!-- Share Holding Pattern -->
+	<div class="containerSI">
+		<div class="stockInfo-card" style="max-height: max-content;">
+			<div class="data-title">Share Holding Pattern</div>
+			<div class="chart-container-SHP">
+				<div class="chartA-SHP" id="donutChartContainer-SHP"></div>
+		
+				<div class="chartB-SHP">
+					<table id="data-table-SHP" class="tableSI"></table>
+				</div>
+			</div>
+			<script>
+				function calculateFIIPer(data) {
+					return data.PPICOB + data.PPIFDI + data.PPIFBK + data.PPIFCOB + data.PPIFCOL + data.PPIFII + data.PPIFVEN + data.PPIFOTH + data.PPINRI;
+				}
+
+				function calculateDIIPer(data) {
+					return data.PPIGOVT + data.PPICLMEM + data.PPIBK + data.PPIINS + data.PPIMF + data.PPINSDL + data.PPIOTH + data.PPITRUS + data.PPIVEN;
+				}
+				
+				const formatYearLabelSHP = (year) => {
+					const monthMapping = {
+						"01": "Jan",
+						"02": "Feb",
+						"03": "Mar",
+						"04": "Apr",
+						"05": "May",
+						"06": "June",
+						"07": "July",
+						"08": "Aug",
+						"09": "Sept",
+						"10": "Oct",
+						"11": "Nov",
+						"12": "Dec"
+					};
+
+					const yearString = year.toString();
+					const month = yearString.slice(4); // Extract month part (last 2 digits)
+					const yearShort = yearString.slice(2, 4); // Extract last 2 digits of the year
+
+					return `${monthMapping[month]} ${yearShort}`;
+				};
+
+				function prepareChartDataSHP(rawData) {
+					return rawData.map(data => ({
+						year: formatYearLabelSHP(data.YRC),
+						promoter: data.TotalPromoter_PerShares,
+						fii: calculateFIIPer(data),
+						dii: calculateDIIPer(data),
+						public: data.PPSUBTOT
+					}));
+				}
+
+				const computeDataSHP = (data) => {
+					let headers = ['Held By'];
+					let rows = [
+						{ metric: 'Promoter', values: [] },
+						{ metric: 'FII', values: [] },
+						{ metric: 'DII', values: [] },
+						{ metric: 'Public', values: [] },
+					];
+
+					// Calculate for each year
+					data.forEach(entry => {
+						const year = formatYearLabelSHP(entry.YRC);
+						if (!headers.includes(year)) {
+							headers.push(year);
+						}
+						
+						// Calculate Promoter
+						const promoter = entry.TotalPromoter_PerShares;
+						rows[0].values.push(promoter.toFixed(2));
+
+						// Calculate FII
+						const fii = entry.PPICOB + entry.PPIFDI + entry.PPIFBK + entry.PPIFCOB + entry.PPIFCOL + entry.PPIFII + entry.PPIFVEN + entry.PPIFOTH + entry.PPINRI;
+						rows[1].values.push(fii.toFixed(2));
+
+						// Calculate DII
+						const dii = entry.PPIGOVT + entry.PPICLMEM + entry.PPIBK + entry.PPIINS + entry.PPIMF + entry.PPINSDL + entry.PPIOTH + entry.PPITRUS + entry.PPIVEN;
+						rows[2].values.push(dii.toFixed(2));
+
+						// Calculate Public
+						const public = entry.PPSUBTOT;
+						rows[3].values.push(public.toFixed(2));
+					});
+
+					return { headers, rows };
+				};
+
+				const renderTableSHP = (rawData) => {
+					const { headers, rows } = computeDataSHP(rawData);
+					let tableHTML = "<thead><tr>";
+					
+					// Create headers
+					headers.forEach(header => {
+						tableHTML += `<th class="thSI">${header}</th>`;
+					});
+					tableHTML += "</tr></thead><tbody>";
+
+					// Create rows
+					rows.forEach(row => {
+						tableHTML += "<tr class='trSHP'><td class='tdSI'>" + row.metric + "</td>";
+						row.values.forEach(value => {
+							tableHTML += `<td class='tdSI'>${value}</td>`;
+						});
+						tableHTML += "</tr>";
+					});
+
+					tableHTML += "</tbody>";
+					document.getElementById("data-table-SHP").innerHTML = tableHTML;
+				};
+
+
+				
+				
+				function renderDonutAndTableSHP(rawData) {
+					const chartDataSHP = prepareChartDataSHP(rawData);
+					const latestYearDataSHP = chartDataSHP[0];
+					const donutDataPointsSHP = [
+						{ y: latestYearDataSHP.promoter, name: "Promoter" },
+						{ y: latestYearDataSHP.fii, name: "FII" },
+						{ y: latestYearDataSHP.dii, name: "DII" },
+						{ y: latestYearDataSHP.public, name: "Public" }
+					];
+
+					const barDataPointsSHP = chartDataSHP.map(data => ({
+						label: data.year,
+						promoter: data.promoter,
+						fii: data.fii,
+						dii: data.dii,
+						public: data.public
+					}));
+
+					const barSeriesSHP = [
+						{ name: "Promoter", dataPoints: barDataPointsSHP.map(d => ({ label: d.label, y: d.promoter })) },
+						{ name: "FII", dataPoints: barDataPointsSHP.map(d => ({ label: d.label, y: d.fii })) },
+						{ name: "DII", dataPoints: barDataPointsSHP.map(d => ({ label: d.label, y: d.dii })) },
+						{ name: "Public", dataPoints: barDataPointsSHP.map(d => ({ label: d.label, y: d.public })) }
+					];
+
+					// Donut Chart
+					const donutChartSHP = new CanvasJS.Chart("donutChartContainer-SHP", {
+						animationEnabled: true,
+						title: { text: `` },
+						// height: "55%",
+						data: [{
+							type: "doughnut",
+							indexLabel: "{name}: {y}%",
+							yValueFormatString: "#,##0.00\"\"",
+							dataPoints: donutDataPointsSHP
+						}],
+						subtitles: [{
+							verticalAlign: 'center'
+						}
+						]
+					});
+
+					donutChartSHP.options.subtitles[0].text = latestYearDataSHP.year;	
+					donutChartSHP.render();
+
+					renderTableSHP(rawData); // Call the function to render the table
+				}
+
+				function callForHoldingPattern(token) {
+					var myHeaders = new Headers();
+					myHeaders.append("Content-Type", "application/json");
+
+					// Create the JSON string (no need to use JSON.parse if it's already an object)
+					var jsonString = `{"input": {"module": "FUNDAMENTALDATA","submodule": "FUNDAMENTALHOLDINGPATTERN","exchange": "NSE","isincode": "${token}"},"taskName": "CMOTS"}`;
+
+					// You don't need to parse the JSON string if you're using it directly in fetch
+					var requestOptions = {
+						method: 'POST',
+						headers: myHeaders,
+						body: jsonString, // Pass the raw JSON string directly
+						redirect: 'follow'
+					};
+
+					// Make the fetch request
+					fetch("https://activity.stoxbox.in:9016/stxgeneralapi/execute", requestOptions)
+						.then(response => response.json())  // Parse response as JSON
+						.then(data => {
+							console.log("API Response SHP :", data);  // Debug: Check the structure of the response
+
+							var jsonArray = data.data || data;  // If data is not an array, it might be wrapped in 'data'
+
+							renderDonutAndTableSHP(jsonArray);
+						})
+						.catch(error => console.log('Error : ', error));
+				}
+			</script>
+		</div>
+	</div>
+
+	<div class="cta-button-container" id="bod-corporateaction-mfholding">
+		<a class="cta-button" href="https://ekyc.stoxbox.in/?utm_source=sbwebsite&utm_campaign=scripdetail" target="_blank">Open Demat Account</a>
+		<a class="cta-button" href="https://campaign.stoxbox.in/redirect.html" target="_blank">Download App</a>
+		<!-- <a class="cta-button" href="#top">⬆️ Top</a> -->
+		<a class="cta-button" href="#top">
+			<svg class="w-[14px] h-[14px] text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24">
+			<path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v13m0-13 4 4m-4-4-4 4"/>
+		  </svg>&nbsp;Top
+		</a>
+	</div>
+	<div class="containerSI">
+		<div class="stockInfo-card">
+			<div class="data-title">Board Of Directors</div>
+			<div id="boddata"></div>
+		</div>
+		<div class="stockInfo-card">
+			<!-- <div class="data-title">Pie Chart</div>
+				<div id="piechart" style="min-height:350px;">
+			</div> -->
+			<div class="data-title">Corporate action</div>
+			<div id="corporateactionsdata"></div>
+		</div>
+		<div class="stockInfo-card">
+			<!-- <div class="data-title">Mutual Funds</div> -->
+			<div id="mutualFundTableContainer"></div>
+		</div>
+	</div>
+	<div id="company-information"></div>
+	<div class="containerSI">
+		<div class="stockInfo-card">
+			<div class="data-title">Company information</div>
+			<div id="companyinfodata"></div>
+		</div>
+	</div>
+	<div>
+		<a href="https://wa.me/917045576472?text=Hi" class="stoxbotai" target="_blank">
+		  <img src="https://stoxbox.in/wp-content/uploads/2025/02/banner_stoxbot_728x90.jpg" alt="StoxBot">
+		</a>
+	</div>
+	
+	<!-- <script>
+		var chart = new CanvasJS.Chart("piechart", {
+			animationEnabled: true,
+			data: [{
+				type: "doughnut",
+				startAngle: 60,
+				//innerRadius: 60,
+				indexLabelFontSize: 17,
+				indexLabel: "{label} - #percent%",
+				toolTipContent: "<b>{label}:</b> {y} (#percent%)",
+				dataPoints: [
+					{ y: 67, label: "Inbox" },
+					{ y: 28, label: "Archives" },
+					{ y: 10, label: "Labels" },
+					{ y: 7, label: "Drafts" },
+					{ y: 15, label: "Trash" },
+					{ y: 6, label: "Spam" }
+				]
+			}]
+		});
+		chart.render();
+	</script> -->
+</div>
+<div id="generic-data">
+	<!-- NEWS -->
+	<div class="containerSI">
+		<div class="stockInfo-card">
+			<div class="data-title">Session news (* Live)</div>
+		</div>
+		<div class="stockInfo-card">
+			<div class="data-title">Market Beat</div>
+		</div>
+		<div class="stockInfo-card">
+			<div class="data-title">hot persuit</div>
+		</div>
+	</div>
+	<div class="containerSI">
+		<div class="stockInfo-card">
+			<div class="data-title">Economy news</div>
+		</div>
+		<div class="stockInfo-card">
+			<div class="data-title">corporate news</div>
+		</div>
+		<div class="stockInfo-card">
+			<div class="data-title">corporate results</div>
+		</div>
+		<!-- <div class="stockInfo-card">
+			<div class="data-title">stock alert</div>
+		</div> -->
+	</div>
+	<!-- SCREENERS -->
+	<div class="containerSI">
+		<div class="stockInfo-card">
+			<div class="data-title">top gainers / top loosers</div> 
+			<!-- limit to 5 -->
+		</div>
+		<div class="stockInfo-card">
+			<div class="data-title">All high / low</div>
+		</div>
+		<div class="stockInfo-card">
+			<div class="data-title">52 week high/ low</div>
+		</div>
+	</div>
+	<div class="containerSI">
+		<div class="stockInfo-card">
+			<div class="data-title">Advance / decline</div> 
+			<!-- limit to 5 -->
+		</div>
+		<div class="stockInfo-card">
+			<div class="data-title"></div>
+		</div>
+		<div class="stockInfo-card">
+			<div class="data-title">52 week high/ low</div>
+		</div>
+	</div>
+</div>
+
+
+
+
+<!-- <div class="containerSI">
+	<div class="stockInfo-card">
+		<h2>Price Data</h2>
+		<div id="pricedata">Data</div>
+	</div>
+</div> -->
+
+<script>
+
+function toggleReset(){
+	var resetBtn = document.getElementById('stockinforesetbtn');
+	if( resetBtn ){
+		if( isGeneric ){
+			resetBtn.style.display = 'none';
+		} else{
+			resetBtn.style.display = 'inline';
+		}
+	}
+}
+
+var currentPrice = 0;
+var MS = '';
+var T = '';
+var isin = '';
+var S = '';
+var SD = '';
+var stockChartDataPoint1 = [];
+var stockChartDataPoint2 = [];
+var stockChart;
+var isGeneric = true;
+var selectedFinancialOption = "C";
+toggleReset();
+hideTableOfContent();
+
+
+// Mock API for search suggestions
+const mockApiSuggestions = [
+	"confidence",
+	"relaxation",
+	"anxiety relief",
+	"self-esteem",
+	"motivation",
+	"stress management",
+	"public speaking",
+	"relationship advice",
+	"goal setting",
+	"weight loss hypnosis",
+	"mindfulness meditation",
+	"sleep improvement"
+];
+
+function hideTableOfContent() {
+	if (window.innerWidth < 900) {
+		document.getElementById('navtagscontainer').style.display = 'none';
+	}
+	else {
+		document.getElementById('navtagscontainer').style.display = '';
+	}
+}
+
+window.addEventListener('resize', () => {
+	hideTableOfContent();
+})
+
+const searchInput = document.getElementById('search-input');
+const suggestionList = document.getElementById('suggestion-list');
+
+let debounceTimeout;
+
+// Function to filter and display suggestions
+function showSuggestions(query) {
+	if (query.length > 2 || query === "lt" || query === "LT") {
+		fetch(`https://activity.stoxbox.in:9016/stxauthentication/search?&query=${query}%20eq`)
+		.then(response => response.json())
+		.then(filterData => {
+			// const filteredSuggestions = mockApiSuggestions.filter(item =>
+			// item.toLowerCase().includes(query.toLowerCase()));
+			const filteredSuggestions = filterData;
+			suggestionList.innerHTML = '';
+			if (filteredSuggestions.length > 0 && query) {
+				filteredSuggestions.forEach(item => {
+					// if (item.MS === 1 || item.MS === '1'){
+						const div = document.createElement('div');
+						div.classList.add('suggestion-item');
+
+						var exch = '';
+						if( item.MS === 3 || item.MS === '3' || item.MS === 8 || item.MS === '8'){
+							exch = 'BSE';
+						} else if( item.MS === 1 || item.MS === '1'){
+							exch = 'NSE';
+						}
+
+						div.textContent = `${item.SD} (${item.S}) - ${exch}`;
+
+						// Alert the selected suggestion on click
+						div.onclick = () => {
+							searchInput.value = item.SD;
+							S = item.S;
+							SD = item.SD;
+							MS = item.MS;
+							T = item.T;
+							isin = item.IC
+							isGeneric = false;
+							toggleReset();
+				
+							suggestionList.innerHTML = '';
+							var scripSpecific = document.getElementById("scrip-specific-data");
+							scripSpecific.style.display = "";
+							var genericData = document.getElementById("generic-data");
+							genericData.style.display = 'none';
+							var searchForm = document.getElementById("search-script-form");
+							searchForm.style.display = "none";
+							var searchInputObj = document.getElementById("search-input");
+							searchInputObj.value = "";
+							//alert(`You selected: ${item}`);
+							scripSelected(MS,T,S,SD,isin,S,isGeneric);
+							
+							console.log(">>>>showSuggestions");
+						};
+
+						suggestionList.appendChild(div);
+					// }
+				});
+			}
+		})
+	}
+	else {
+		suggestionList.innerHTML = '';
+	}
+}
+
+searchInput.addEventListener('input', (e) => {
+	const query = e.target.value;
+	clearTimeout(debounceTimeout);
+	// Set a new timeout
+	debounceTimeout = setTimeout(() => {
+		showSuggestions(query);
+	}, 100);
+});
+
+// Hide suggestion list on outside click
+document.addEventListener('click', (e) => {
+	if (!e.target.closest('.search-form')) {
+		suggestionList.innerHTML = '';
+	}
+});
+
+function resetData() {
+	if( isGeneric ){
+		window.location.reload();
+	} 
+	else {
+		var absUrl = window.location.href;
+		if( absUrl.indexOf('si=') > -1 ){
+			var urldata = window.location.href;
+			var extraParaIndex = urldata.indexOf("/?");
+			if( extraParaIndex == -1 )
+			{
+				extraParaIndex = urldata.indexOf("?");
+			}
+
+			var hostedLink = "";
+			var newUrlLink = "";
+			if( extraParaIndex > -1 ){
+				var newValue = urldata.substring( extraParaIndex + 1, urldata.length);
+				hostedLink = urldata.substring( 0, extraParaIndex );
+				var myArrayUrl = newValue.split("&");
+				for(var i=0;i< myArrayUrl.length;i++) {
+					record = myArrayUrl[i];
+					if(record.indexOf("si") == -1){ 
+						if( newUrlLink.length == 0 ) newUrlLink = newUrlLink + "?" + record;
+						else newUrlLink = newUrlLink + "&" + record;
+					}
+				}
+				hostedLink = hostedLink + newUrlLink;
+				window.location = hostedLink;
+			}
+		} else{
+			var scripSearched = getQueryParam('si');
+			if( scripSearched !== "" ){
+				window.location = "https://stoxbox.in/stockdata";
+			}
+			else{
+				window.location.reload();
+			}
+		}
+	}
+}
+
+function getNewsTypeClass(tag) {
+	switch (tag) {
+		case "GN":
+			return "smn-news-type-green";
+		case "M":
+			return "smn-news-type-blue";
+		case "R":
+			return "smn-news-type-yellow";
+		case "AN":
+			return "smn-news-type-red";
+		default:
+			return "smn-news-type-default"; // Fallback class
+	}
+}
+
+function handleReadMoreClick (item) {
+
+	var sno = item.parentNode.querySelector("span").innerText;
+
+	
+	var reqBody = `{
+		"input": {
+				"module": "NEWS",
+				"submodule": "NEWSCOMPANYDETAILS",
+				"sno": ${sno},
+			},
+		"taskName": "CMOTS"
+	}`;
+
+	var myHeaders = new Headers();
+	myHeaders.append("Content-Type", "application/json");
+
+	var requestOptions = {
+		method: 'POST',
+		headers: myHeaders,
+		body: reqBody,
+		// redirect: 'follow'
+	};
+
+	fetch("https://activity.stoxbox.in:9016/stxgeneralapi/execute", requestOptions)
+	.then(response => response.json())
+	.then(response => {
+		const detailedContent = document.createElement("p");
+		detailedContent.classList.add("smn-news-caption");
+		detailedContent.innerHTML = response.data[0].memo; // Assume API response has a 'details' field
+
+		item.parentNode.parentNode.parentNode.querySelector(".smn-news-caption").style.display = "inline";
+
+		item.parentNode.parentNode.parentNode.querySelector(".smn-news-caption").appendChild(detailedContent);
+
+		item.parentNode.querySelector(".smn-news-rm-button").remove();
+	})
+	.catch(error => console.error('Error:', error));
+}
+
+function addTable(card, data) {
+
+	// Create a table
+	const table = document.createElement('table');
+	const thead = document.createElement('thead');
+	const tbody = document.createElement('tbody');
+
+	// Generate table headers dynamically
+	const headers = Object.keys(data[0]);
+	const headerRow = document.createElement('tr');
+	headers.forEach(header => {
+		const th = document.createElement('th');
+		th.innerText = header;
+		headerRow.appendChild(th);
+	});
+	thead.appendChild(headerRow);
+
+	// Generate table rows dynamically
+	data.slice(0, 10).forEach(item => {
+		const row = document.createElement('tr');
+		headers.forEach(key => {
+			const td = document.createElement('td');
+			td.innerText = item[key];
+			row.appendChild(td);
+		});
+		tbody.appendChild(row);
+	});
+
+	// Append the table to the card
+	table.appendChild(thead);
+	table.appendChild(tbody);
+	card.appendChild(table);
+
+}
+
+function injectMergedStockSchema(data) {
+	const additionalProps = [
+	  { "@type": "PropertyValue", "name": "Open", "value": data.open },
+	  { "@type": "PropertyValue", "name": "High", "value": data.high },
+	  { "@type": "PropertyValue", "name": "Low", "value": data.low },
+	  { "@type": "PropertyValue", "name": "Previous Close", "value": data.close },
+	  { "@type": "PropertyValue", "name": "Volume", "value": data.volume },
+	  { "@type": "PropertyValue", "name": "Last Updated", "value": data.lastupdate }
+	];
+
+	const graph = [
+	  {
+		"@type": "FinancialProduct",
+		"name": data.name,
+		"tickerSymbol": data.symbol,
+		"exchange": data.exchange,
+		"description": `Live stock data for ${data.name} including today's price, open, high, low, close, RSI, MACD, support, resistance, and trend.`,
+		"mainEntityOfPage": {
+		  "@type": "WebPage",
+		  "@id": window.location.href
+		},
+		"offers": {
+		  "@type": "Offer",
+		  "price": data.price,
+		  "priceCurrency": "INR"
+		},
+		"additionalProperty": additionalProps
+	  },
+	  {
+		"@type": "Product",
+		"name": "Stock",
+		"image": "https://stoxbox.in/wp-content/uploads/2025/01/stoxboxlogo.png",
+		"description": "Stock analysis, latest trends, and performance updates.",
+		"sku": "stk-" + (data.symbol ? data.symbol.toLowerCase() : "unknown"),
+		"brand": {
+		  "@type": "Brand",
+		  "name": data.name
+		},
+		"aggregateRating": {
+		  "@type": "AggregateRating",
+		  "ratingValue": data.ratingValue || "4.9",
+		  "reviewCount": data.reviewCount || "25439"
+		},
+		"review": Array.isArray(data.reviews)
+		  ? data.reviews.map(r => ({
+			  "@type": "Review",
+			  "author": r.author,
+			  "datePublished": r.date,
+			  "reviewBody": r.body,
+			  "reviewRating": {
+				"@type": "Rating",
+				"ratingValue": r.rating
+			  }
+			}))
+		  : []
+	  }
+	];
+
+	const mergedSchema = {
+	  "@context": "https://schema.org",
+	  "@graph": graph
+	};
+
+	const script = document.createElement('script');
+	script.type = 'application/ld+json';
+	script.textContent = JSON.stringify(mergedSchema, null, 2);
+	document.head.appendChild(script);
+}
+
+function createStockCard(S, SD, currentPrice, sector, capType, pc, per_c, exchange, open, high, low, close, volume, updatedAt) {
+	var stockdataupdate = updatedAt;
+	stockdataupdate = stockdataupdate.replace('T', ' ');
+
+	const stockData = {
+		name: SD,
+		symbol: S,
+		exchange: exchange,
+		price: currentPrice,
+		open: open,
+		high: high,
+		low: low,
+		close: close,
+		volume: volume,
+		lastupdate: stockdataupdate,
+		ratingValue: "4.95",
+		reviewCount: "29200",
+		reviews: [
+		  {
+			author: "Stock Analyst",
+			body: "Momentum is strong with healthy volumes.",
+			date: stockdataupdate,
+			rating: "5"
+		  },
+		  {
+			author: "Investor",
+			body: "Reliable for long-term. Steady returns.",
+			date: stockdataupdate,
+			rating: "4.9"
+		  }
+		]
+	  };
+
+	injectMergedStockSchema(stockData);
+	
+	var titledata = document.title;
+	if( titledata ){
+		titledata = titledata + " " + S + " ( " + SD + " )";
+		document.title = titledata;
+	}
+
+	// Create the main stock card container
+	const stockCard = document.createElement("div");
+	stockCard.classList.add("stock-card");
+
+	// Create the stock header
+	const stockHeader = document.createElement("div");
+	stockHeader.classList.add("stock-header");
+
+	// First column: Symbol Name and Stock Name
+	const stockDetails = document.createElement("div");
+	stockDetails.classList.add("stock-details");
+
+	const symbolName = document.createElement("div");
+	symbolName.classList.add("symbol-name");
+	symbolName.innerText = S;
+	stockDetails.appendChild(symbolName);
+
+	const stockName = document.createElement("div");
+	stockName.classList.add("stock-name");
+	stockName.innerText = SD;
+	stockDetails.appendChild(stockName);
+
+	const marketDetails = document.createElement("div");
+	marketDetails.innerHTML = `
+	<div style="display:flex; gap:3px; flex-direction:column; font-size:12px;">
+		<div id="stock-sector" style="display: none;"><strong>Sector</strong> : </div>
+		<div id="stock-market-cap" style="display: none;"><strong>Market CAP</strong> : </div>
+		<div id="market-cap-value" style="display: none;"><strong>Market Capital</strong> : </div>
+	</div>
+	`;
+
+	stockDetails.appendChild(marketDetails);
+
+	stockHeader.appendChild(stockDetails);
+
+	// Second column: Exchange
+	const stockExchangeBox = document.createElement("div");
+	stockExchangeBox.classList.add("stock-exchange-container");
+
+	var nseExchange = document.createElement("div");
+	nseExchange.id = "nseExchange";
+	nseExchange.classList.add("stock-exchange-box");
+	nseExchange.style.display = "none";
+	nseExchange.innerText = "NSE";
+
+	var bseExchange = document.createElement("div");
+	bseExchange.id = "bseExchange";
+	bseExchange.classList.add("stock-exchange-box");
+	bseExchange.style.display = "none";
+	bseExchange.innerText = "BSE";
+
+	stockExchangeBox.appendChild(nseExchange);
+	stockExchangeBox.appendChild(bseExchange);
+
+	stockHeader.appendChild(stockExchangeBox);
+
+	stockCard.appendChild(stockHeader);
+
+	// Stock price section
+	const stockPriceSection = document.createElement("div");
+	stockPriceSection.classList.add("stock-price-section");
+
+	const stockLtp = document.createElement("div");
+	stockLtp.classList.add("stock-ltp");
+	stockLtp.innerText = `₹${Number(currentPrice).toFixed(2)}`;
+	stockPriceSection.appendChild(stockLtp);
+
+	const stockChange = document.createElement("div");
+	stockChange.classList.add("stock-change");
+
+	const stockChangeValue = document.createElement("span");
+	stockChangeValue.innerText = Number(pc).toFixed(2);
+	stockChange.appendChild(stockChangeValue);
+
+	const stockPercentChange = document.createElement("span");
+	stockPercentChange.innerText = `(${Number(per_c).toFixed(2)}%)`;
+	stockChange.appendChild(stockPercentChange);
+
+	const stockArrow = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+	stockArrow.classList.add("stock-arrow");
+	stockArrow.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+	stockArrow.setAttribute("viewBox", "0 0 24 24");
+	stockArrow.style.display = "inline-block"; // Ensure arrow is visible
+
+	const arrowPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+	if (Number(pc) > 0) {
+		stockChangeValue.style.color = "green";
+		stockPercentChange.style.color = "green";
+		stockArrow.setAttribute("fill", "green");
+		arrowPath.setAttribute("d", "M12 4l-7 12h14l-7-12z"); // Up arrow
+	} else {
+		stockChangeValue.style.color = "red";
+		stockPercentChange.style.color = "red";
+		stockArrow.setAttribute("fill", "red");
+		arrowPath.setAttribute("d", "M12 20l7-12H5l7 12z"); // Down arrow
+	}
+	stockArrow.appendChild(arrowPath);
+	stockChange.appendChild(stockArrow);
+
+	stockPriceSection.appendChild(stockChange);
+	stockCard.appendChild(stockPriceSection);
+
+	// Stock update time
+	// const stockUpdateTime = document.createElement("div");
+	// stockUpdateTime.classList.add("stock-date");
+	// stockUpdateTime.innerText = `As on ${asOnDate}`;
+	// stockCard.appendChild(stockUpdateTime);
+
+	const ohlcvData = document.createElement("div");
+	ohlcvData.classList.add("ohlcv-data");
+
+
+	ohlcvData.innerHTML = `
+	<div style="display:flex; gap:3px; flex-direction:column; margin-bottom:10px; font-size:12px;">
+		<div><Strong>O</strong> : ${Number(open).toFixed(2)}  |  <strong>C</strong> : ${Number(close).toFixed(2)}</div>
+		<div><strong>H</strong> : ${Number(high).toFixed(2)}  |  <strong>L</strong> : ${Number(low).toFixed(2)}</div>
+		<div><strong>Volume</strong> : ${Number(volume).toFixed(0)}</div>
+	</div>`;
+
+	stockCard.appendChild(ohlcvData);
+
+	if( stockCard ){
+		var tradebtncontainer = document.createElement('div');
+		tradebtncontainer.style.display = 'flex';
+		tradebtncontainer.style.justifyContent = 'space-between';
+		tradebtncontainer.style.alignItems = 'center';
+
+		var tradebtnstxbx = document.createElement('a');
+		
+		var tradenowlink = document.getElementById('tradenowlink');
+		
+		tradebtnstxbx.href = tradenowlink.value;
+		tradebtnstxbx.target = '_blank';
+		tradebtnstxbx.id = 'trade-now-button';
+		tradebtnstxbx.text = 'Trade Now';
+		tradebtnstxbx.classList.add('cta-button');
+		tradebtnstxbx.style.marginBottom = '0px'; 
+
+		var delayedinfo = document.createElement('span');
+		delayedinfo.classList.add('delayed-info');
+		var displayPrice = '';
+		var delayedPrice = updatedAt.split('T');
+		if (delayedPrice[1] === "00:00:00"){
+			displayPrice = delayedPrice[0];
+		}
+		else{
+			displayPrice = delayedPrice[0] + ' ' + delayedPrice[1];
+		}
+		delayedinfo.innerText = `Updated at ${displayPrice}`;
+		stockCard.appendChild(delayedinfo);
+
+		tradebtncontainer.appendChild(tradebtnstxbx);
+		tradebtncontainer.appendChild(delayedinfo);
+		stockCard.appendChild(tradebtncontainer);
+	}
+
+	// Append the stock card to the body or another container
+	var stockPriceCard = document.getElementById("stockpricecard");
+	stockPriceCard.innerHTML = stockCard.outerHTML;
+}
+
+function updateDotPosition(currentPrice, dayLow, dayHigh, dayOpen, dayClose, yearLow, yearHigh) {
+	// Day Range
+	const dayRangeText = `${dayLow} - ${dayHigh}`;
+	document.getElementById('dayLowPrice').innerText = `L: ₹${dayLow}`;
+	document.getElementById('dayHighPrice').innerText = `H: ₹${dayHigh}`;
+	document.getElementById("dayOpenPrice").innerText = `O: ₹${dayOpen}`;
+	const dayPercentage = ((currentPrice - dayLow) / (dayHigh - dayLow)) * 100;
+	document.getElementById('dayProgress').style.width = `100%`;  // 100% width of the progress bar
+
+	const dayProgressBarWidth = document.getElementById('dayProgress').offsetWidth;
+	const dayLTPPosition = (dayPercentage / 100) * dayProgressBarWidth;
+	document.getElementById('dayLTP').style.left = `${dayLTPPosition - 10}px`; // Adjust for dot's width
+
+	// 52-Week Range
+	const yearRangeText = `${yearLow} - ${yearHigh}`;
+	document.getElementById('yearLowPrice').innerText = `L: ₹${yearLow}`;
+	document.getElementById('yearHighPrice').innerText = `H: ₹${yearHigh}`;
+	const yearPercentage = ((currentPrice - yearLow) / (yearHigh - yearLow)) * 100;
+	document.getElementById('yearProgress').style.width = `100%`;  // 100% width of the progress bar
+
+	const yearProgressBarWidth = document.getElementById('yearProgress').offsetWidth;
+	const yearLTPPosition = (yearPercentage / 100) * yearProgressBarWidth;
+	document.getElementById('yearLTP').style.left = `${yearLTPPosition - 10}px`; // Adjust for dot's width
+}
+
+function createDPRContainer(currentPrice, dayLow, dayHigh, dayOpen, dayClose, yearLow, yearHigh) {
+	// Create main container
+	const dprContainer = document.createElement("div");
+	dprContainer.classList.add("dpr-container");
+
+	// Create Day Range Section
+	const dayRangeSection = document.createElement("div");
+	dayRangeSection.classList.add("range-section");
+
+	const dayRangeLabel = document.createElement("div");
+	dayRangeLabel.classList.add("range-label");
+	dayRangeLabel.innerHTML = `Day Range<span id="dayRangeText"></span>`;
+	dayRangeSection.appendChild(dayRangeLabel);
+
+	const dayPriceLabel1 = document.createElement("div");
+	dayPriceLabel1.classList.add("price-label");
+
+	const dayLowPrice = document.createElement("span");
+	dayLowPrice.setAttribute("id", "dayLowPrice");
+	dayPriceLabel1.appendChild(dayLowPrice);
+
+	const dayHighPrice = document.createElement("span");
+	dayHighPrice.setAttribute("id", "dayHighPrice");
+	dayPriceLabel1.appendChild(dayHighPrice);
+
+	dayRangeSection.appendChild(dayPriceLabel1);
+
+	const dayRangeProgressBar = document.createElement("div");
+	dayRangeProgressBar.classList.add("range-progress-bar");
+
+	const dayRangeProgress = document.createElement("div");
+	dayRangeProgress.classList.add("range-progress", "range-progress-day");
+	dayRangeProgress.setAttribute("id", "dayProgress");
+	dayRangeProgressBar.appendChild(dayRangeProgress);
+
+	const dayLTP = document.createElement("div");
+	dayLTP.setAttribute("id", "dayLTP");
+	dayLTP.classList.add("progress-dot");
+	dayRangeProgressBar.appendChild(dayLTP);
+
+	dayRangeSection.appendChild(dayRangeProgressBar);
+
+	const dayPriceLabel2 = document.createElement("div");
+	dayPriceLabel2.classList.add("price-label");
+
+	const dayOpenPrice = document.createElement("span");
+	dayOpenPrice.setAttribute("id", "dayOpenPrice");
+	dayPriceLabel2.appendChild(dayOpenPrice);
+
+	const dayClosePrice = document.createElement("span");
+	dayClosePrice.setAttribute("id", "dayClosePrice");
+	dayPriceLabel2.appendChild(dayClosePrice);
+
+	dayRangeSection.appendChild(dayPriceLabel2);
+
+	dprContainer.appendChild(dayRangeSection);
+
+	// Create 52-Week Range Section
+	const yearRangeSection = document.createElement("div");
+	yearRangeSection.classList.add("range-section");
+
+	const yearRangeLabel = document.createElement("div");
+	yearRangeLabel.classList.add("range-label");
+	yearRangeLabel.innerHTML = `52-Week Range<span id="yearRangeText"></span>`;
+	yearRangeSection.appendChild(yearRangeLabel);
+
+	const yearPriceLabel = document.createElement("div");
+	yearPriceLabel.classList.add("price-label");
+
+	const yearLowPrice = document.createElement("span");
+	yearLowPrice.setAttribute("id", "yearLowPrice");
+	yearPriceLabel.appendChild(yearLowPrice);
+
+	const yearHighPrice = document.createElement("span");
+	yearHighPrice.setAttribute("id", "yearHighPrice");
+	yearPriceLabel.appendChild(yearHighPrice);
+
+	yearRangeSection.appendChild(yearPriceLabel);
+
+	const yearRangeProgressBar = document.createElement("div");
+	yearRangeProgressBar.classList.add("range-progress-bar");
+
+	const yearRangeProgress = document.createElement("div");
+	yearRangeProgress.classList.add("range-progress", "range-progress-year");
+	yearRangeProgress.setAttribute("id", "yearProgress");
+	yearRangeProgressBar.appendChild(yearRangeProgress);
+
+	const yearLTP = document.createElement("div");
+	yearLTP.setAttribute("id", "yearLTP");
+	yearLTP.classList.add("progress-dot");
+	yearRangeProgressBar.appendChild(yearLTP);
+
+	yearRangeSection.appendChild(yearRangeProgressBar);
+
+	dprContainer.appendChild(yearRangeSection);
+
+	var dprContainerCard = document.getElementById("dprcard");
+	dprContainerCard.innerHTML = dprContainer.outerHTML;
+
+	updateDotPosition(currentPrice, dayLow, dayHigh, dayOpen, dayClose, yearLow, yearHigh);
+
+	window.addEventListener('resize', updateDotPosition(currentPrice, dayLow, dayHigh, dayOpen, dayClose, yearLow, yearHigh));
+}
+
+function createBuySellCard(bfbp1, bfbp2, bfbp3, bfbp4, bfbp5, bfsp1, bfsp2, bfsp3, bfsp4, bfsp5, bfbq1, bfbq2, bfbq3, bfbq4, bfbq5, bfsq1, bfsq2, bfsq3, bfsq4, bfsq5) {
+	var buySellContainer = document.createElement("div");
+	buySellContainer.classList.add("buy-sell-container");
+	buySellContainer.style.display="flex";
+	buySellContainer.style.gap="10px";
+	// buySellContainer.style.justifyContent="space-between";
+
+	var bestBuyContainer = document.createElement("div");
+	bestBuyContainer.style.flex = '1';
+	var bestSellContainer = document.createElement("div");
+	bestSellContainer.style.flex = '1';
+
+	var bestBuyTable = document.createElement("table");
+	bestBuyTable.classList.add("best-buy-table");
+	var bestBuyHead = document.createElement("thead");
+	var bestBuyHeadRow = document.createElement("tr");
+	var bestBuyHeadRowData = document.createElement("td");
+	bestBuyHeadRowData.innerHTML = "Buyers ⬆";
+	bestBuyHeadRowData.colSpan = 2;
+	bestBuyHeadRowData.align = 'center'
+	bestBuyHeadRow.appendChild(bestBuyHeadRowData);
+	bestBuyHead.appendChild(bestBuyHeadRow);
+	
+	var bestBuyBody = document.createElement("tbody");
+
+	var buyBodyRow1 = document.createElement("tr");
+	var buyBodyRow1Data1 = document.createElement("td");
+	buyBodyRow1Data1.innerText = "QTY";
+	var buyBodyRow1Data2 = document.createElement("td");
+	buyBodyRow1Data2.innerText = "BID";
+	buyBodyRow1Data2.align = 'right';
+	buyBodyRow1.appendChild(buyBodyRow1Data1);
+	buyBodyRow1.appendChild(buyBodyRow1Data2);
+	
+	var buyBodyRow2 = document.createElement("tr");
+	var buyBodyRow2Data1 = document.createElement("td");
+	buyBodyRow2Data1.innerText = bfbq1;
+	var buyBodyRow2Data2 = document.createElement("td");
+	buyBodyRow2Data2.innerText = bfbp1;
+	buyBodyRow2Data2.align = 'right';
+	buyBodyRow2.appendChild(buyBodyRow2Data1);
+	buyBodyRow2.appendChild(buyBodyRow2Data2);
+	
+	var buyBodyRow3 = document.createElement("tr");
+	var buyBodyRow3Data1 = document.createElement("td");
+	buyBodyRow3Data1.innerText = bfbq2;
+	var buyBodyRow3Data2 = document.createElement("td");
+	buyBodyRow3Data2.innerText = bfbp2;
+	buyBodyRow3Data2.align = 'right';
+	buyBodyRow3.appendChild(buyBodyRow3Data1);
+	buyBodyRow3.appendChild(buyBodyRow3Data2);
+
+	var buyBodyRow4 = document.createElement("tr");
+	var buyBodyRow4Data1 = document.createElement("td");
+	buyBodyRow4Data1.innerText = bfbq3;
+	var buyBodyRow4Data2 = document.createElement("td");
+	buyBodyRow4Data2.innerText = bfbp3;
+	buyBodyRow4Data2.align = 'right';
+	buyBodyRow4.appendChild(buyBodyRow4Data1);
+	buyBodyRow4.appendChild(buyBodyRow4Data2);
+
+	var buyBodyRow5 = document.createElement("tr");
+	var buyBodyRow5Data1 = document.createElement("td");
+	buyBodyRow5Data1.innerText = bfbq4;
+	var buyBodyRow5Data2 = document.createElement("td");
+	buyBodyRow5Data2.innerText = bfbp4;
+	buyBodyRow5Data2.align = 'right';
+	buyBodyRow5.appendChild(buyBodyRow5Data1);
+	buyBodyRow5.appendChild(buyBodyRow5Data2);
+
+	var buyBodyRow6 = document.createElement("tr");
+	var buyBodyRow6Data1 = document.createElement("td");
+	buyBodyRow6Data1.innerText = bfbq5;
+	var buyBodyRow6Data2 = document.createElement("td");
+	buyBodyRow6Data2.innerText = bfbp5;
+	buyBodyRow6Data2.align = 'right';
+	buyBodyRow6.appendChild(buyBodyRow6Data1);
+	buyBodyRow6.appendChild(buyBodyRow6Data2);
+
+	bestBuyBody.appendChild(buyBodyRow1);
+	bestBuyBody.appendChild(buyBodyRow2);
+	bestBuyBody.appendChild(buyBodyRow3);
+	bestBuyBody.appendChild(buyBodyRow4);
+	bestBuyBody.appendChild(buyBodyRow5);
+	bestBuyBody.appendChild(buyBodyRow6);
+
+	bestBuyTable.appendChild(bestBuyHead);
+	bestBuyTable.appendChild(bestBuyBody);
+
+	bestBuyContainer.appendChild(bestBuyTable);
+	
+	var bestSellTable = document.createElement("table");
+	bestSellTable.classList.add("best-sell-table");
+	var bestSellHead = document.createElement("thead");
+	var bestSellHeadRow = document.createElement("tr");
+	var bestSellHeadRowData = document.createElement("td");
+	bestSellHeadRowData.innerHTML = "Sellers ⬇";
+	bestSellHeadRowData.colSpan = 2;
+	bestSellHeadRowData.align = 'center';
+	bestSellHeadRow.appendChild(bestSellHeadRowData);
+	bestSellHead.appendChild(bestSellHeadRow);
+	
+	var bestSellBody = document.createElement("tbody");
+
+	var sellBodyRow1 = document.createElement("tr");
+	var sellBodyRow1Data1 = document.createElement("td");
+	sellBodyRow1Data1.innerText = "OFFER";
+	var sellBodyRow1Data2 = document.createElement("td");
+	sellBodyRow1Data2.innerText = "QTY";
+	sellBodyRow1Data2.align = 'right';
+	sellBodyRow1.appendChild(sellBodyRow1Data1);
+	sellBodyRow1.appendChild(sellBodyRow1Data2);
+	
+	var sellBodyRow2 = document.createElement("tr");
+	var sellBodyRow2Data1 = document.createElement("td");
+	sellBodyRow2Data1.innerText = bfsp1;
+	var sellBodyRow2Data2 = document.createElement("td");
+	sellBodyRow2Data2.innerText = bfsq1;
+	sellBodyRow2Data2.align = 'right';
+	sellBodyRow2.appendChild(sellBodyRow2Data1);
+	sellBodyRow2.appendChild(sellBodyRow2Data2);
+	
+	var sellBodyRow3 = document.createElement("tr");
+	var sellBodyRow3Data1 = document.createElement("td");
+	sellBodyRow3Data1.innerText = bfsp2;
+	var sellBodyRow3Data2 = document.createElement("td");
+	sellBodyRow3Data2.innerText = bfsq2;
+	sellBodyRow3Data2.align = 'right';
+	sellBodyRow3.appendChild(sellBodyRow3Data1);
+	sellBodyRow3.appendChild(sellBodyRow3Data2);
+
+	var sellBodyRow4 = document.createElement("tr");
+	var sellBodyRow4Data1 = document.createElement("td");
+	sellBodyRow4Data1.innerText = bfsp3;
+	var sellBodyRow4Data2 = document.createElement("td");
+	sellBodyRow4Data2.innerText = bfsq3;
+	sellBodyRow4Data2.align = 'right';
+	sellBodyRow4.appendChild(sellBodyRow4Data1);
+	sellBodyRow4.appendChild(sellBodyRow4Data2);
+
+	var sellBodyRow5 = document.createElement("tr");
+	var sellBodyRow5Data1 = document.createElement("td");
+	sellBodyRow5Data1.innerText = bfsp4;
+	var sellBodyRow5Data2 = document.createElement("td");
+	sellBodyRow5Data2.innerText = bfsq4;
+	sellBodyRow5Data2.align = 'right';
+	sellBodyRow5.appendChild(sellBodyRow5Data1);
+	sellBodyRow5.appendChild(sellBodyRow5Data2);
+
+	var sellBodyRow6 = document.createElement("tr");
+	var sellBodyRow6Data1 = document.createElement("td");
+	sellBodyRow6Data1.innerText = bfsp5;
+	var sellBodyRow6Data2 = document.createElement("td");
+	sellBodyRow6Data2.innerText = bfsq5;
+	sellBodyRow6Data2.align = 'right';
+	sellBodyRow6.appendChild(sellBodyRow6Data1);
+	sellBodyRow6.appendChild(sellBodyRow6Data2);
+
+	bestSellBody.appendChild(sellBodyRow1);
+	bestSellBody.appendChild(sellBodyRow2);
+	bestSellBody.appendChild(sellBodyRow3);
+	bestSellBody.appendChild(sellBodyRow4);
+	bestSellBody.appendChild(sellBodyRow5);
+	bestSellBody.appendChild(sellBodyRow6);
+
+	bestSellTable.appendChild(bestSellHead);
+	bestSellTable.appendChild(bestSellBody);
+
+	bestSellContainer.appendChild(bestSellTable);
+
+	buySellContainer.appendChild(bestBuyContainer);
+	buySellContainer.appendChild(bestSellContainer);
+
+	var buySellCard = document.getElementById("buysellcard");
+	buySellCard.innerHTML = buySellContainer.outerHTML;
+
+}
+
+async function callForPrice(token, isin) {
+	var myHeaders = new Headers();
+	myHeaders.append("Content-Type", "application/json");
+
+	const [MS, T] = token.split("_");
+
+	// Create the JSON string (no need to use JSON.parse if it's already an object)
+	var exch = MS === 3 || MS === '3' || MS === 8 || MS === '8' ? 'BSE' : 'NSE';
+
+	// var currentPrice = 0;
+	var pc = 0;
+	var per_c = 0;
+	var sector = '';
+	var capType = '';
+	var open = 0;
+	var close = 0;
+	var high = 0;
+	var low = 0;
+	var vol = 0;
+	var uptDate = '';
+
+	var priceDelay = `{"input": {"module": "FUNDAMENTALDATA","submodule": "FUNDAMENTALQUOTES","exchange": "${exch}","isincode": "${isin}","count" :"20"},"taskName": "CMOTS"}`;
+
+	var requestOptions = {
+		method: 'POST',
+		headers: myHeaders,
+		body: priceDelay, // Pass the raw JSON string directly
+		redirect: 'follow'
+	};
+
+	await fetch("https://activity.stoxbox.in:9016/stxgeneralapi/execute", requestOptions)
+	.then(response => response.json())
+	.then(delayedData => {
+
+		var delayedPrice = delayedData?.data[0] ?? delayedData;
+		currentPrice = delayedPrice.Price ?? delayedPrice.price ?? 0;
+		pc = delayedPrice.PriceDiff ?? delayedPrice.Pricediff?? 0;
+		per_c = delayedPrice.change ?? 0;
+		// var sector = wkData.sector ?? '';
+		// var capType = wkData.capType ?? '';
+		open = delayedPrice["open_Price"] ?? delayedPrice["Open_Price"] ?? 0;
+		close = delayedPrice.Oldprice ?? delayedPrice.OldPrice ?? 0;
+		high = delayedPrice["High_Price"] ?? 0;
+		low = delayedPrice["Low_Price"] ?? 0;
+		vol = delayedPrice["Volume"] ?? 0;
+		uptDate = delayedPrice["Upd_Time"] ?? 'Delayed Price';	
+
+		open = Number(open).toFixed(2);
+		close = Number(close).toFixed(2);
+		high = Number(high).toFixed(2);
+		low = Number(low).toFixed(2);
+	})
+	.catch(error => console.log('Error:', error));
+
+	// You don't need to parse the JSON string if you're using it directly in fetch
+
+	var jsonString = `{
+		"input": {
+			"MS": "${MS === 3 || MS === '3' ? 8 : MS}",
+			"T": "${T}",
+			"module": "52WEEK",
+			"submodule": "",
+			"exchange": "${exch}",
+			"isincode": "${isin}"
+		},
+		"taskName": "BEST FIVE"
+	}`;
+
+	requestOptions.body = jsonString;
+
+	// Make the fetch request
+	await fetch("https://activity.stoxbox.in:9016/stxgeneralapi/execute", requestOptions)
+		.then(response => response.json())  // Parse response as JSON
+		.then(wkData => {
+			// Initialize an empty string to hold the HTML content
+			var htmlContent = '';
+			const dayLow = Number(wkData.l ?? 0).toFixed(2);
+			const dayHigh = Number(wkData.h ?? 0).toFixed(2);
+			const dayClose = Number(wkData.c ?? 0).toFixed(2);
+			const dayOpen = Number(wkData.o ?? 0).toFixed(2);
+			const yearLow = Number(wkData.L52WK ?? 0).toFixed(2);
+			const yearHigh = Number(wkData.H52WK ?? 0).toFixed(2);
+			console.log("52WK Data:", wkData);
+
+			// var bfbp1, bfbp2, bfbp3, bfbp4, bfbp5, bfsp1, bfsp2, bfsp3, bfsp4, bfsp5;
+			// var bfbq1, bfbq2, bfbq3, bfbq4, bfbq5, bfsq1, bfsq2, bfsq3, bfsq4, bfsq5;
+			// bfbp1 = wkData.bfbp1 ?? 0;
+			// bfbp2 = wkData.bfbp2 ?? 0;
+			// bfbp3 = wkData.bfbp3 ?? 0; 
+			// bfbp4 = wkData.bfbp4 ?? 0; 
+			// bfbp5 = wkData.bfbp5 ?? 0;
+			// bfsp1 = wkData.bfsp1 ?? 0;
+			// bfsp2 = wkData.bfsp2 ?? 0;
+			// bfsp3 = wkData.bfsp3 ?? 0;
+			// bfsp4 = wkData.bfsp4 ?? 0;
+			// bfsp5 = wkData.bfsp5 ?? 0;
+
+			// bfbq1 = wkData.bfbq1 ?? 0;
+			// bfbq2 = wkData.bfbq2 ?? 0;
+			// bfbq3 = wkData.bfbq3 ?? 0;
+			// bfbq4 = wkData.bfbq4 ?? 0;
+			// bfbq5 = wkData.bfbq5 ?? 0;
+			// bfsq1 = wkData.bfsq1 ?? 0;
+			// bfsq2 = wkData.bfsq2 ?? 0;
+			// bfsq3 = wkData.bfsq3 ?? 0;
+			// bfsq4 = wkData.bfsq4 ?? 0;
+			// bfsq5 = wkData.bfsq5 ?? 0;
+
+			createStockCard(S, SD, currentPrice, sector, capType, pc, per_c, exch, open, high, low, close, vol, uptDate);
+
+			createDPRContainer(currentPrice, low, high, open, dayClose, yearLow, yearHigh);
+
+			// createBuySellCard(bfbp1, bfbp2, bfbp3, bfbp4, bfbp5, bfsp1, bfsp2, bfsp3, bfsp4, bfsp5, bfbq1, bfbq2, bfbq3, bfbq4, bfbq5, bfsq1, bfsq2, bfsq3, bfsq4, bfsq5);
+
+			//console.log(dataAuth);  // Log the response data
+		})
+		.catch(error => console.error('Error:', error));
+}
+
+function callForNews(newsCard, token) {
+	var myHeaders = new Headers();
+	myHeaders.append("Content-Type", "application/json");
+
+	if (isGeneric) {
+
+	}
+	else {
+		var jsonString = `
+			{ "input": {
+				"module": "NEWS",
+				"submodule": "NEWSCOMPANY",
+				"sno": "1",
+				"count": "10",
+				"isincode": "${token}"
+			},"taskName": "CMOTS"}`;
+
+
+		// You don't need to parse the JSON string if you're using it directly in fetch
+		var requestOptions = {
+			method: 'POST',
+			headers: myHeaders,
+			body: jsonString, // Pass the raw JSON string directly
+			redirect: 'follow'
+		};
+
+		// Make the fetch request
+		fetch("https://activity.stoxbox.in:9016/stxgeneralapi/execute", requestOptions)
+			.then(response => response.json())  // Parse response as JSON
+			.then(dataAuth => {
+				// Initialize an empty string to hold the HTML content
+				var htmlContent = '';
+				var newsData = dataAuth?.data ?? [];
+				const newsList = document.createElement('div');
+				newsList.classList.add("smn-news-list");
+				
+				if (newsData.length > 0) {
+
+					newsData.forEach(function (item) {	
+						const newsItem = document.createElement('div');
+						newsItem.classList.add("smn-news-item");
+	
+						// News header section
+						const newsHeader = document.createElement("div");
+						newsHeader.classList.add("smn-news-header");
+	
+						// News title
+						const newsTitle = document.createElement("span");
+						newsTitle.classList.add("smn-news-title");
+						newsTitle.textContent = item.caption;
+	
+						// News type (section name)
+						const newsType = document.createElement("span");
+						// newsType.classList.add("smn-news-type");
+						newsType.classList.add("smn-news-type", getNewsTypeClass(item.tag));
+						newsType.textContent = item.type;
+
+						newsTitle.appendChild(newsType);
+	
+						// Append title and type to the header
+						newsHeader.appendChild(newsTitle);
+						// newsHeader.appendChild(newsType);
+	
+						// News caption
+						var newsCaption = document.createElement("p");
+						newsCaption.classList.add("smn-news-caption");
+						newsCaption.style.display = 'none'
+	
+						var newsFooter = document.createElement("div");
+						newsFooter.classList.add("smn-news-footer");
+	
+						var footerTxt = "<div style='display: inline;float: left;'>{{DATE}}</div><div style='display: inline;float: right;'><button class='smn-news-rm-button' onclick='handleReadMoreClick(this)'>Read More</button><span style='display:none'>{{SNO}}</span></div>";
+	
+						footerTxt = footerTxt.replace("{{DATE}}", item.date);
+						footerTxt = footerTxt.replace("{{SNO}}", item.sr_no);
+						newsFooter.innerHTML = footerTxt;
+	
+						// // News date and time
+						// var newsDateTime = document.createElement("p");
+						// newsDateTime.classList.add("smn-news-caption");
+						// newsDateTime.textContent = `${item.date}`;
+	
+						// var readMoreButton = document.createElement("button");
+						// readMoreButton.classList.add("smn-news-rm-button");
+						// readMoreButton.textContent = "Read More";
+	
+						// readMoreButton.addEventListener("click", () => alert(item.sno));
+	
+						// newsFooter.appendChild(newsDateTime);
+						// newsFooter.appendChild(readMoreButton);
+	
+						// Append all elements to the news item
+						newsItem.appendChild(newsHeader);
+						newsItem.appendChild(newsCaption); // Optional line break
+						newsItem.appendChild(newsFooter);
+	
+						// Append the news item to the container
+						newsList.appendChild(newsItem);
+					});
+					newsCard.innerHTML = newsList.outerHTML;
+				}
+				else {
+					newsCard.innerHTML = "No News available at the moment.";
+				}
+			})
+			.catch(error => {
+				console.error('Error:', error);
+				newsCard.innerHTML = "No News available at the moment.";
+			});
+	}
+}
+
+function callForTechnical(card, token, exchange) {
+	var myHeaders = new Headers();
+	myHeaders.append("Content-Type", "application/json");
+
+	// Create the JSON string (no need to use JSON.parse if it's already an object)
+	var jsonString = `{"input": {"module": "TECHNICALDATA","submodule": "","exchange": "${exchange}","isincode": "${token}"},"taskName": "CMOTS"}`;
+
+	// You don't need to parse the JSON string if you're using it directly in fetch
+	var requestOptions = {
+		method: 'POST',
+		headers: myHeaders,
+		body: jsonString, // Pass the raw JSON string directly
+		redirect: 'follow'
+	};
+
+	// Make the fetch request
+	fetch("https://activity.stoxbox.in:9016/stxgeneralapi/execute", requestOptions)
+		.then(response => response.json())  // Parse response as JSON
+		.then(data => {
+			console.log("API Response:", data);  // Debug: Check the structure of the response
+
+			// Check if the expected data is within a property like 'data' or directly the array
+			var jsonArray = data.data || data;  // If data is not an array, it might be wrapped in 'data'
+
+			const outerComponent = document.createElement("div");
+			outerComponent.classList.add("technical-container");
+
+			const technicalCardContainer = document.createElement("div");
+			technicalCardContainer.classList.add("technical-card-container")
+			const indicator = document.createElement("div");
+			indicator.classList.add("gauge-technical-container")
+			let sellCount = 0;
+			jsonArray.forEach((item) => {
+				var technicalCard = document.createElement("div");
+				technicalCard.classList.add("technical-card");
+				var technicalCardData = document.createElement("div");
+				technicalCardData.classList.add("technical-card-data");
+				var technicalHeader = document.createElement("div");
+				technicalHeader.classList.add("technical-header");
+				technicalHeader.innerText = item.disp;
+
+				var technicalValue = document.createElement("div");
+				technicalValue.classList.add("technical-value");
+				technicalValue.innerText = item.val;
+
+				technicalCardData.appendChild(technicalHeader);
+				technicalCardData.appendChild(technicalValue);
+
+				
+				var itemName = item.nm ?? "";
+				if (itemName !== "") {
+					var technicalCardIndicator = document.createElement("div");
+
+					if (itemName.includes("Avg_")) {
+						if (currentPrice > 0) {
+							if (currentPrice > Number(item.val)) {
+								technicalCardIndicator.innerText = "Buy";
+							} else if (currentPrice < Number(item.val)) {
+								sellCount++;
+								technicalCardIndicator.innerText = "Sell";
+							} else {
+							}
+						}
+					} else if (itemName.includes("EMA")) {
+						if (currentPrice > 0) {
+							if (currentPrice > Number(item.val)) {
+								technicalCardIndicator.innerText = "Buy";
+							} else if (currentPrice < Number(item.val)) {
+								sellCount++;
+								technicalCardIndicator.innerText = "Sell";
+							} else {
+								technicalCardIndicator.innerText = '-'
+							}
+						}
+					} else if (itemName.includes("MACD_12_26_9_Days")) {
+						if (currentPrice > 0) {
+							if (Number(item.val) > 0) {
+								technicalCardIndicator.innerText = "Buy";
+							} else if (Number(item.val) < 0) {
+								sellCount++;
+								technicalCardIndicator.innerText = "Sell";
+							}
+							else {
+								technicalCardIndicator.innerText = '-';
+							}
+						}
+					} else if (itemName.includes("MACD_12_26_Days")) {
+						technicalCardIndicator.innerText = '-';
+
+					} else if (itemName.includes("RSI")) {
+						if (Number(item.val) > 40) {
+							technicalCardIndicator.innerText = "Buy";
+						} else if (Number(item.val) > 30) {
+							technicalCardIndicator.innerText = '-'
+						} else {
+							sellCount++;
+							technicalCardIndicator.innerText = "Sell";
+						}
+					}
+					else {}
+
+					if (technicalCardIndicator.innerText === "Buy") {
+						technicalCardIndicator.style.color="green";
+					}
+					else {
+						technicalCardIndicator.style.color="red";
+					}
+					technicalCardIndicator.style.fontWeight='550'
+					technicalCard.appendChild(technicalCardData);
+					technicalCard.appendChild(technicalCardIndicator);
+					technicalCardContainer.appendChild(technicalCard);
+				}
+			});
+
+
+			// technical image
+			var imgGaugeBaseUrl = "https://stoxbox.in/wp-content/uploads/2025/01/{{EVENT}}.png";
+
+			var gaugeTechnical = document.createElement('img');
+			gaugeTechnical.classList.add("gauge-technical-image")
+			
+			var technicalEvent = "neutral";
+			
+			if (sellCount >= 8) {
+				gaugeTechnical.alt="Strong Sell"
+				technicalEvent = "strongSell";
+			}
+			else if (sellCount >= 6 && sellCount < 8) {
+				gaugeTechnical.alt="Sell";
+				technicalEvent = "sell";
+			} else if (sellCount > 4 && sellCount < 6) {
+				gaugeTechnical.alt = "Neutral";
+				technicalEvent = "neutral";
+			} else if (sellCount > 2 && sellCount <= 4) {
+				gaugeTechnical.alt = "Buy";
+				technicalEvent = "buy";
+			} else {
+				gaugeTechnical.alt = "Strong Buy";
+				technicalEvent = "strongBuy";
+			}
+
+			imgGaugeBaseUrl = imgGaugeBaseUrl.replace("{{EVENT}}", technicalEvent);
+
+			gaugeTechnical.src=imgGaugeBaseUrl
+			indicator.appendChild(gaugeTechnical);
+
+			// Append containers to outer component
+			outerComponent.appendChild(indicator);
+			// outerComponent.appendChild(movingAvg);
+			// outerComponent.appendChild(ema);
+			//outerComponent.appendChild(trendOther);
+			outerComponent.appendChild(technicalCardContainer);
+
+			// Render the outer component
+			card.innerHTML = outerComponent.outerHTML;
+
+		})
+		.catch(error => console.error('Error:', error));
+}
+
+function callForRsiClassic(card, token, exchange) {
+	var myHeaders = new Headers();
+	myHeaders.append("Content-Type", "application/json");
+
+	// Create the JSON string (no need to use JSON.parse if it's already an object)
+	var jsonString = `{"input": {"module": "PIVOTSUPPORTRESISTANCE","submodule": "","exchange": "${exchange}","isincode":"${token}"},"taskName": "CMOTS"}`;
+
+
+
+	// You don't need to parse the JSON string if you're using it directly in fetch
+	var requestOptions = {
+		method: 'POST',
+		headers: myHeaders,
+		body: jsonString, // Pass the raw JSON string directly
+		redirect: 'follow'
+	};
+
+	// Make the fetch request
+	fetch("https://activity.stoxbox.in:9016/stxgeneralapi/execute", requestOptions)
+		.then(response => response.json())  // Parse response as JSON
+		.then(data => {
+			var item = data.data || data;  
+
+			var tableContainer = document.createElement('div');
+			tableContainer.classList.add('pivot-table-container');
+
+			// table
+			var classicTable = document.createElement('table');
+			classicTable.classList.add('pivot-table');
+
+			// head
+			// var classicTableHead = document.createElement('thead');
+			// classicTableHead.classList.add("pivot-table-header");
+
+			// body
+			var classicTableBody = document.createElement('tbody');
+			classicTableBody.classList.add("pivot-table-body");
+			// body row1
+			var classicBodyRow1 = document.createElement("tr");
+
+			var classicBodyRow1Cell1 = document.createElement("td");
+			classicBodyRow1Cell1.innerText=`S1: ${item.S1 || 0}`;
+			var classicBodyRow1Cell2 = document.createElement("td");
+			classicBodyRow1Cell2.innerText=`P: ${item.cp || 0}`
+			classicBodyRow1Cell2.rowSpan = 3
+			classicBodyRow1Cell2.classList.add("pivot-table-merged-row")
+			var classicBodyRow1Cell3 = document.createElement("td");
+			classicBodyRow1Cell3.innerText=`R1: ${item.R1 || 0}`
+
+			classicBodyRow1.appendChild(classicBodyRow1Cell1)
+			classicBodyRow1.appendChild(classicBodyRow1Cell2)
+			classicBodyRow1.appendChild(classicBodyRow1Cell3);
+
+			classicTableBody.appendChild(classicBodyRow1);
+
+			// body row 2
+			var classicBodyRow2 = document.createElement("tr");
+
+			var classicBodyRow2Cell1 = document.createElement("td");
+			classicBodyRow2Cell1.innerText=`S2: ${item.S2 || 0}`
+			var classicBodyRow2Cell3 = document.createElement("td");
+			classicBodyRow2Cell3.innerText=`R2: ${item.R2 || 0}`
+
+			classicBodyRow2.appendChild(classicBodyRow2Cell1)
+			classicBodyRow2.appendChild(classicBodyRow2Cell3);
+
+			classicTableBody.appendChild(classicBodyRow2);
+
+			// body row 3
+			var classicBodyRow3 = document.createElement("tr");
+
+			var classicBodyRow3Cell1 = document.createElement("td");
+			classicBodyRow3Cell1.innerText=`S3: ${item.S3 || 0}`
+			var classicBodyRow3Cell3 = document.createElement("td");
+			classicBodyRow3Cell3.innerText=`R3: ${item.R3 || 0}`
+
+			classicBodyRow3.appendChild(classicBodyRow3Cell1)
+			classicBodyRow3.appendChild(classicBodyRow3Cell3)
+
+			classicTableBody.appendChild(classicBodyRow3);
+
+			// classicTable.appendChild(classicTableHead);
+			classicTable.appendChild(classicTableBody);
+
+			tableContainer.appendChild(classicTable)
+			card.innerHTML = tableContainer.outerHTML;
+		})
+		.catch(error => console.error('Error:', error));
+}
+
+function callForRsiFibonacci(card, token, exchange) {
+	var myHeaders = new Headers();
+	myHeaders.append("Content-Type", "application/json");
+
+	// Create the JSON string (no need to use JSON.parse if it's already an object)
+	var jsonString = `{"input": {"module": "PIVOTSUPPORTRESISTANCE","submodule": "FIBONACCI","exchange": "${exchange}","isincode": "${token}"},"taskName": "CMOTS"}`;
+
+
+
+	// You don't need to parse the JSON string if you're using it directly in fetch
+	var requestOptions = {
+		method: 'POST',
+		headers: myHeaders,
+		body: jsonString, // Pass the raw JSON string directly
+		redirect: 'follow'
+	};
+
+	// Make the fetch request
+	fetch("https://activity.stoxbox.in:9016/stxgeneralapi/execute", requestOptions)
+		.then(response => response.json())  // Parse response as JSON
+		.then(data => {
+			console.log("API Response:", data);  
+
+			var item = data.data || data;  // If data is not an array, it might be wrapped in 'data'
+
+			// Initialize an empty string to hold the HTML content
+			var tableContainer = document.createElement('div');
+			tableContainer.classList.add('pivot-table-container');
+
+			// table
+			var classicTable = document.createElement('table');
+			classicTable.classList.add('pivot-table');
+
+			// head
+			// var classicTableHead = document.createElement('thead');
+			// classicTableHead.classList.add("pivot-table-header");
+
+			// body
+			var classicTableBody = document.createElement('tbody');
+			classicTableBody.classList.add("pivot-table-body");
+
+			// body row1
+			var classicBodyRow1 = document.createElement("tr");
+
+			var classicBodyRow1Cell1 = document.createElement("td");
+			classicBodyRow1Cell1.innerText=`S1: ${item.S1 || 0}`
+			var classicBodyRow1Cell2 = document.createElement("td");
+			classicBodyRow1Cell2.innerText=`P: ${item.cp || 0}`
+			classicBodyRow1Cell2.rowSpan = 3
+			classicBodyRow1Cell2.classList.add("pivot-table-merged-row")
+			var classicBodyRow1Cell3 = document.createElement("td");
+			classicBodyRow1Cell3.innerText=`R1: ${item.R1 || 0}`
+
+			classicBodyRow1.appendChild(classicBodyRow1Cell1)
+			classicBodyRow1.appendChild(classicBodyRow1Cell2)
+			classicBodyRow1.appendChild(classicBodyRow1Cell3);
+
+			classicTableBody.appendChild(classicBodyRow1);
+
+			// body row 2
+			var classicBodyRow2 = document.createElement("tr");
+
+			var classicBodyRow2Cell1 = document.createElement("td");
+			classicBodyRow2Cell1.innerText=`S2: ${item.S2 || 0}`
+			var classicBodyRow2Cell3 = document.createElement("td");
+			classicBodyRow2Cell3.innerText=`R2: ${item.R2 || 0}`
+
+			classicBodyRow2.appendChild(classicBodyRow2Cell1)
+			classicBodyRow2.appendChild(classicBodyRow2Cell3);
+
+			classicTableBody.appendChild(classicBodyRow2);
+
+			// body row 3
+			var classicBodyRow3 = document.createElement("tr");
+
+			var classicBodyRow3Cell1 = document.createElement("td");
+			classicBodyRow3Cell1.innerText=`S3: ${item.S3 || 0}`
+			var classicBodyRow3Cell3 = document.createElement("td");
+			classicBodyRow3Cell3.innerText=`R3: ${item.R3 || 0}`
+
+			classicBodyRow3.appendChild(classicBodyRow3Cell1)
+			classicBodyRow3.appendChild(classicBodyRow3Cell3)
+
+			classicTableBody.appendChild(classicBodyRow3);
+
+			// classicTable.appendChild(classicTableHead);
+			classicTable.appendChild(classicTableBody);
+
+			tableContainer.appendChild(classicTable)
+			card.innerHTML = tableContainer.outerHTML;
+		})
+		.catch(error => console.error('Error:', error));
+}
+
+function callForBalanceSheet(token, selectedOption) {
+	let balanceSheet = [];
+	var myHeaders = new Headers();
+	myHeaders.append("Content-Type", "application/json");
+
+	// Create the JSON string (no need to use JSON.parse if it's already an object)
+	var jsonString = `{
+		"input": {
+			"module":"FUNDAMENTALDATA",
+			"submodule":"FUNDAMENTALBALANCESHEET",
+			"exchange":"NSE",
+			"isincode":"${token}",
+			"type":"${selectedOption}",  //Type can be S or C for standalone or consolidated
+			"count":"20"
+		},
+		"taskName": "CMOTS"
+	}`;
+
+	// You don't need to parse the JSON string if you're using it directly in fetch
+	var requestOptions = {
+		method: 'POST',
+		headers: myHeaders,
+		body: jsonString, // Pass the raw JSON string directly
+		redirect: 'follow'
+	};
+	// Make the fetch request
+	fetch("https://activity.stoxbox.in:9016/stxgeneralapi/execute", requestOptions)	
+	.then(response => response.json())
+	.then(sheetData => {
+
+		const balanceSheetData = convertBalanceSheetData(sheetData.data);
+
+		const years = Object.keys(balanceSheetData.years).sort((a, b) => b - a); // Descending order
+		renderTableHeaderBalanceSheet(years, balanceSheetData);
+		renderTableBodyBalanceSheet(years, balanceSheetData);
+		populateYearDropdownBalanceSheet(years, balanceSheetData);
+		handleResponsiveViewBalanceSheet(years, balanceSheetData);
+
+		window.addEventListener("resize", () => handleResponsiveViewBalanceSheet(Object.keys(balanceSheetData.years).sort((a, b) => b - a),balanceSheetData));
+	})
+	.catch(error => console.log("Error:",error));
+}
+
+function convertBalanceSheetData(newData) {
+	const fields = [];
+	const years = {};
+
+	newData.forEach(row => {
+		fields.push(row.COLUMNNAME);
+
+		for (const [key, value] of Object.entries(row)) {
+			if (key.startsWith("Y")) {
+				if (!years[key]) {
+					years[key] = [];
+				}
+				years[key].push(parseFloat(value).toFixed(2));
+			}
+		}
+	});
+
+	return { fields, years };
+}
+
+let currentMobileSelectedYear = "2023"; // Default selected year for mobile
+
+function renderTableHeaderBalanceSheet(years, balanceSheetData) {
+	const tableHeader = document.getElementById("tableHeaderBalanceSheet");
+	tableHeader.innerHTML = ""; // Clear existing headers
+
+	// Create Header Row
+	const headerRow = document.createElement("tr");
+	headerRow.classList.add("financial-table-header")
+
+	// "Fields" column
+	const fieldHeader = document.createElement("th");
+	fieldHeader.innerText = "";
+	headerRow.appendChild(fieldHeader);
+
+	// Year columns
+	years.forEach(year => {
+		const yearHeader = document.createElement("th");
+		yearHeader.classList.add("thSI");
+		yearHeader.innerText = year;
+		headerRow.appendChild(yearHeader);
+	});
+
+	tableHeader.appendChild(headerRow);
+}
+
+function renderTableBodyBalanceSheet(years, balanceSheetData) {
+	
+	const tableBody = document.getElementById("tableBodyBalanceSheet");
+	tableBody.innerHTML = ""; // Clear existing body
+
+	balanceSheetData.fields.forEach((field, index) => {
+		const row = document.createElement("tr");
+
+		// Field Name Cell
+		const fieldCell = document.createElement("td");
+		fieldCell.classList.add("tdSI");
+		fieldCell.innerText = field;
+		row.appendChild(fieldCell);
+
+		// Year Data Cells
+		years.forEach(year => {
+			const valueCell = document.createElement("td");
+			valueCell.classList.add("tdSI");
+			valueCell.innerText = balanceSheetData.years[year][index];
+			row.appendChild(valueCell);
+		});
+
+		tableBody.appendChild(row);
+	});
+}
+
+function populateYearDropdownBalanceSheet(years, balanceSheetData) {
+	const dropdown = document.getElementById("yearDropdownBalanceSheet");
+	dropdown.innerHTML = ""; // Clear existing options
+
+	// Add all years to the dropdown, with "2023" selected by default
+	years.slice(1).forEach(year => {
+		const option = document.createElement("option");
+		option.value = year;
+		option.text = year;
+		dropdown.appendChild(option);
+	});
+
+	currentMobileSelectedYear = years[1];
+	dropdown.value = years[1]; // Default selection is 2023
+	dropdown.addEventListener("change", function () {
+		currentMobileSelectedYear = this.value;
+		updateMobileViewBalanceSheet(years, this.value);
+	});
+}
+
+function updateMobileViewBalanceSheet(years, selectedYear) {
+	const tableHeader = document.getElementById("tableHeaderBalanceSheet");
+	const headerCells = tableHeader.getElementsByTagName("th");
+
+	// Update header cells
+	if (headerCells[2]) {
+		headerCells[2].innerText = selectedYear;
+	}
+
+	const tableBody = document.getElementById("tableBodyBalanceSheet");
+	const rows = tableBody.getElementsByTagName("tr");
+
+	// Update body cells visibility
+	for (let i = 0; i < rows.length; i++) {
+		const cells = rows[i].getElementsByTagName("td");
+
+		for (let j = 1; j < cells.length; j++) {
+			if (j === 1 || j === years.indexOf(selectedYear) + 1) {
+				cells[j].style.display = "table-cell";
+			} else {
+				cells[j].style.display = "none";
+			}
+		}
+	}
+}
+
+function handleResponsiveViewBalanceSheet(years, balanceSheetData) {
+	const isMobileView = window.innerWidth <= 768;
+
+	if (isMobileView) {
+		updateMobileViewBalanceSheet(years, currentMobileSelectedYear);
+	} else {
+		renderTableHeaderBalanceSheet(years, balanceSheetData);
+		renderTableBodyBalanceSheet(years, balanceSheetData);
+	}
+}
+
+function callForPnlStatement(token, selectedOption) {
+	var myHeaders = new Headers();
+	myHeaders.append("Content-Type", "application/json");
+
+	// Create the JSON string (no need to use JSON.parse if it's already an object)
+	var jsonString = `{
+		"input": {
+			"module": "FUNDAMENTALDATA",
+			"submodule": "FUNDAMENTALPLSTATEMENT",
+			"exchange": "NSE",
+			"isincode": "${token}",
+			"type": "${selectedOption}", //Type can be S or C for standalone or consolidated
+			"count": "20"
+		},
+		"taskName": "CMOTS"
+	}`;
+
+	// You don't need to parse the JSON string if you're using it directly in fetch
+	var requestOptions = {
+		method: 'POST',
+		headers: myHeaders,
+		body: jsonString, // Pass the raw JSON string directly
+		redirect: 'follow'
+	};
+	// Make the fetch request
+	fetch("https://activity.stoxbox.in:9016/stxgeneralapi/execute", requestOptions)	
+	.then(response => response.json())
+	.then(pnlData => {
+		const plData = convertPLData(pnlData);
+
+		const years = Object.keys(plData.years).sort((a, b) => b - a); // Descending order
+		renderTableHeaderPL(years);
+		renderTableBodyPL(years, plData);
+		populateYearDropdownPL(years);
+		handleResponsiveViewPL(years, plData);
+
+		window.addEventListener("resize", () => handleResponsiveViewPL(Object.keys(plData.years).sort((a, b) => b - a), plData));
+	})
+	.catch(error => console.log('Error:', error));
+}
+
+let currentMobileSelectedYearPL = "2023"; // Default selected year for mobile
+
+function convertPLData(newData) {
+	const fields = [];
+	const years = {};
+
+	newData.data.forEach(row => {
+		fields.push(row.COLUMNNAME);
+
+		// Iterate over all year keys (e.g., Y202403, Y202303, etc.)
+		for (const [key, value] of Object.entries(row)) {
+			if (key.startsWith("Y")) {
+				if (!years[key]) {
+					years[key] = [];
+				}
+				// Push the value for each year corresponding to the field
+				years[key].push(parseFloat(value).toFixed(2));
+			}
+		}
+	});
+
+	return { fields, years };
+}
+
+function renderTableHeaderPL(years) {
+	const tableHeader = document.getElementById("tableHeaderPL");
+	tableHeader.innerHTML = ""; // Clear existing headers
+
+	// Create Header Row
+	const headerRow = document.createElement("tr");
+
+	// "Fields" column
+	const fieldHeader = document.createElement("th");
+	fieldHeader.classList.add("thSI");
+	fieldHeader.innerText = "";
+	headerRow.appendChild(fieldHeader);
+
+	// Year columns
+	years.forEach(year => {
+		const yearHeader = document.createElement("th");
+		yearHeader.classList.add("thSI");
+		yearHeader.innerText = year;
+		headerRow.appendChild(yearHeader);
+	});
+
+	tableHeader.appendChild(headerRow);
+}
+
+function renderTableBodyPL(years, plData) {
+	const tableBody = document.getElementById("tableBodyPL");
+	tableBody.innerHTML = ""; // Clear existing body
+
+	plData.fields.forEach((field, index) => {
+		const row = document.createElement("tr");
+
+		// Field Name Cell
+		const fieldCell = document.createElement("td");
+		fieldCell.classList.add("tdSI");
+		fieldCell.innerText = field;
+		row.appendChild(fieldCell);
+
+		// Year Data Cells
+		years.forEach(year => {
+			const valueCell = document.createElement("td");
+			valueCell.classList.add("tdSI");
+			valueCell.innerText = plData.years[year][index];
+			row.appendChild(valueCell);
+		});
+
+		tableBody.appendChild(row);
+	});
+}
+
+function populateYearDropdownPL(years) {
+	const dropdown = document.getElementById("yearDropdownPL");
+	dropdown.innerHTML = ""; // Clear existing options
+
+	// Add all years to the dropdown, with "2023" selected by default
+	years.slice(1).forEach(year => {
+		const option = document.createElement("option");
+		option.value = year;
+		option.text = year;
+		dropdown.appendChild(option);
+	});
+
+	currentMobileSelectedYearPL = years[1];
+	dropdown.value = years[1]; // Default selection is 2023
+	dropdown.addEventListener("change", function () {
+		currentMobileSelectedYearPL = this.value;
+		updateMobileViewPL(years, this.value);
+	});
+}
+
+function handleResponsiveViewPL(years, plData) {
+	const isMobileView = window.innerWidth <= 768;
+
+	if (isMobileView) {
+		updateMobileViewPL(years, currentMobileSelectedYearPL);
+	} else {
+		renderTableHeaderPL(years);
+		renderTableBodyPL(years, plData);
+	}
+}
+
+function updateMobileViewPL(years, selectedYear) {
+	const tableHeader = document.getElementById("tableHeaderPL");
+	const headerCells = tableHeader.getElementsByTagName("th");
+
+	// Update header cells
+	if (headerCells[2]) {
+		headerCells[2].innerText = selectedYear;
+	}
+
+	const tableBody = document.getElementById("tableBodyPL");
+	const rows = tableBody.getElementsByTagName("tr");
+
+	// Update body cells visibility
+	for (let i = 0; i < rows.length; i++) {
+		const cells = rows[i].getElementsByTagName("td");
+
+		for (let j = 1; j < cells.length; j++) {
+			if (j === 1 || j === years.indexOf(selectedYear) + 1) {
+				cells[j].style.display = "table-cell";
+			} else {
+				cells[j].style.display = "none";
+			}
+		}
+	}
+}
+
+function callForIncomeStatement(token, selectedOption) {
+	var myHeaders = new Headers();
+	myHeaders.append("Content-Type", "application/json");
+
+	// Create the JSON string (no need to use JSON.parse if it's already an object)
+	var jsonString = `{
+		"input": {
+			"module": "FUNDAMENTALDATA",
+			"submodule": "FUNDAMENTALQTLYRESULTS",
+			"exchange": "NSE",
+			"isincode": "${token}",
+			"type": "${selectedOption}", //Type can be S for stanalone and C for consolidated
+			"count": "20"
+		},
+		"taskName": "CMOTS"
+	}`;
+
+	// You don't need to parse the JSON string if you're using it directly in fetch
+	var requestOptions = {
+		method: 'POST',
+		headers: myHeaders,
+		body: jsonString, // Pass the raw JSON string directly
+		redirect: 'follow'
+	};
+	// Make the fetch request
+	fetch("https://activity.stoxbox.in:9016/stxgeneralapi/execute", requestOptions)	
+	.then(response => response.json())
+	.then(newIncomeData => {
+
+		const incomeData = convertIncomeData(newIncomeData); 
+
+		const years = Object.keys(incomeData.years).sort((a, b) => b - a); // Descending order
+		renderTableHeaderIncome(years);
+		renderTableBodyIncome(years, incomeData);
+		populateYearDropdownIncome(years);
+		handleResponsiveViewIncome(years, incomeData);
+
+		window.addEventListener("resize", () => handleResponsiveViewIncome(Object.keys(incomeData.years).sort((a, b) => b - a), incomeData));
+
+	})
+	.catch(error => console.log('Error:', error));
+}
+
+let currentMobileSelectedYearIncome = "2023";
+
+function convertIncomeData(newIncomeData) {
+	const incomeData = {
+		fields: [],
+		years: {}
+	};
+
+	// Iterate over the rows in the newIncomeData
+	newIncomeData.data.forEach(item => {
+		const columnName = item.COLUMNNAME;
+		
+		// Add the field name (columnName) for each row in 'fields'
+		incomeData.fields.push(columnName);
+		
+		// Iterate over the years (Y202409, Y202406, etc.) and map them to corresponding values
+		Object.keys(item).forEach(key => {
+			if (key.startsWith("Y")) {  // Process only year keys like "Y202409"
+				const year = key.substring(1); // Extract the year part (e.g., "202409" -> "2024")
+				if (!incomeData.years[year]) {
+					incomeData.years[year] = [];
+				}
+				// Add the value to the corresponding year, rounded to 2 decimals
+				incomeData.years[year].push(parseFloat(item[key].toFixed(2)));
+			}
+		});
+	});
+
+	return incomeData;
+}
+
+function renderTableHeaderIncome(years) {
+	const tableHeader = document.getElementById("tableHeaderIncome");
+	tableHeader.innerHTML = ""; // Clear existing headers
+
+	// Create Header Row
+	const headerRow = document.createElement("tr");
+
+	// "Fields" column
+	const fieldHeader = document.createElement("th");
+	fieldHeader.classList.add("thSI");
+	fieldHeader.innerText = "";
+	headerRow.appendChild(fieldHeader);
+
+	// Year columns
+	years.forEach(year => {
+		const yearHeader = document.createElement("th");
+		yearHeader.classList.add("thSI");
+		yearHeader.innerText = year;
+		headerRow.appendChild(yearHeader);
+	});
+
+	tableHeader.appendChild(headerRow);
+}
+
+function renderTableBodyIncome(years, incomeData) {
+	const tableBody = document.getElementById("tableBodyIncome");
+	tableBody.innerHTML = ""; // Clear existing body
+
+	incomeData.fields.forEach((field, index) => {
+		const row = document.createElement("tr");
+
+		// Field Name Cell
+		const fieldCell = document.createElement("td");
+		fieldCell.classList.add("tdSI");
+		fieldCell.innerText = field;
+		row.appendChild(fieldCell);
+
+		// Year Data Cells
+		years.forEach(year => {
+			const valueCell = document.createElement("td");
+			valueCell.classList.add("tdSI");
+			valueCell.innerText = incomeData.years[year][index];
+			row.appendChild(valueCell);
+		});
+
+		tableBody.appendChild(row);
+	});
+}
+
+function populateYearDropdownIncome(years) {
+	const dropdown = document.getElementById("yearDropdownIncome");
+	dropdown.innerHTML = ""; // Clear existing options
+
+	// Add all years to the dropdown, with "2023" selected by default
+	years.slice(1).forEach(year => {
+		const option = document.createElement("option");
+		option.value = year;
+		option.text = year;
+		dropdown.appendChild(option);
+	});
+
+	currentMobileSelectedYearIncome = years[1];
+	dropdown.value = years[1]; // Default selection is 2023
+	
+	dropdown.addEventListener("change", function () {
+		currentMobileSelectedYearIncome = this.value;
+		updateMobileViewIncome(years, this.value);
+	});
+}
+
+function updateMobileViewIncome(years, selectedYear) {
+	const tableHeader = document.getElementById("tableHeaderIncome");
+	const headerCells = tableHeader.getElementsByTagName("th");
+
+	// Update header cells
+	if (headerCells[2]) {
+		headerCells[2].innerText = selectedYear;
+	}
+
+	const tableBody = document.getElementById("tableBodyIncome");
+	const rows = tableBody.getElementsByTagName("tr");
+
+	// Update body cells visibility
+	for (let i = 0; i < rows.length; i++) {
+		const cells = rows[i].getElementsByTagName("td");
+
+		for (let j = 1; j < cells.length; j++) {
+			if (j === 1 || j === years.indexOf(selectedYear) + 1) {
+				cells[j].style.display = "table-cell";
+			} else {
+				cells[j].style.display = "none";
+			}
+		}
+	}
+}
+
+function handleResponsiveViewIncome(years, incomeData) {
+	const isMobileView = window.innerWidth <= 768;
+
+	if (isMobileView) {
+		updateMobileViewIncome(years, currentMobileSelectedYearIncome);
+	} else {
+		renderTableHeaderIncome(years);
+		renderTableBodyIncome(years, incomeData);
+	}
+}
+
+function preprocessCandleStickData(stockData, startDate, endDate) {
+	let processedData = [];
+	let dateMap = new Map();
+
+	// Convert data into a map for quick lookup
+	stockData.forEach(data => {
+		dateMap.set(data.x.toDateString(), data);
+	});
+
+	// Fill missing dates
+	let currentDate = new Date(startDate);
+	while (currentDate <= endDate) {
+		const dateStr = currentDate.toDateString();
+		if (dateMap.has(dateStr)) {
+			processedData.push(dateMap.get(dateStr));
+		} else {
+			processedData.push({
+				x: new Date(currentDate),
+				y: null // No data for this date
+			});
+		}
+		currentDate.setDate(currentDate.getDate() + 1);
+	}
+
+	return processedData;
+}
+
+const formatDate = (date) => {
+	const year = date.getFullYear();
+	const month = String(date.getMonth() + 1).padStart(2, '0');
+	const day = String(date.getDate()).padStart(2, '0');
+	return `${year}-${month}-${day}`;
+};
+
+const endDate = new Date(); // Today's date
+endDate.setDate(endDate.getDate() - 1); // Set to the previous day
+
+const startDate = new Date(endDate); // Clone the end date
+startDate.setMonth(startDate.getMonth() - 3); // Subtract 3 months from the end date
+
+function callForChart(card, token,exchange) {
+	var myHeaders = new Headers();
+	myHeaders.append("Content-Type", "application/json");
+	const [MS, T] = token.split("_");
+	
+	// Create the JSON string (no need to use JSON.parse if it's already an object)
+
+	var jsonString = `{"input": {"MS":"${MS}","EX": "${exchange}_EQ","S":"${S}","T":"${T}","D": "1-DAY","SDT": "${formatDate(startDate)}","EDT": "${formatDate(endDate)}","minute_request":"false"},"taskName": "HISTORICAL CHART"}`;
+
+	// You don't need to parse the JSON string if you're using it directly in fetch
+	var requestOptions = {
+		method: 'POST',
+		headers: myHeaders,
+		body: jsonString, // Pass the raw JSON string directly
+		redirect: 'follow'
+	};
+
+	// Make the fetch request
+	fetch("https://activity.stoxbox.in:9016/stxgeneralapi/execute", requestOptions)
+		.then(response => response.json())  // Parse response as JSON
+		.then(dataAuth => {
+			var jsonArray = JSON.parse(dataAuth.data);
+			pushStockChartData(jsonArray);
+		})
+		.catch(error => console.error('Error:', error));
+}
+
+function pushStockChartData (data) {
+	// stockChartDataPoint1 = [];
+	// stockChartDataPoint2 = [];
+	for (var i = 0; i < data.length; i++) {
+		var open = Number(data[i].O);
+		var close = Number(data[i].C);
+
+		// Determine color based on open and close values
+		var color = close > open ? "green" : "red";
+
+		stockChartDataPoint1.push({
+			
+			label: CanvasJS.formatDate(new Date(data[i].DT), "DDD DD MMM"),
+			y: [open, Number(data[i].H), Number(data[i].L), close],
+			color: color // Add color property
+		});
+
+		stockChartDataPoint2.push({
+			// x: new Date(data[i].DT),
+			label: CanvasJS.formatDate(new Date(data[i].DT), "DDD DD MMM"),
+			y: Number(data[i].V),
+			color: color // Add color property
+		});
+	}
+
+	var lenArray = stockChartDataPoint1.length -1 ;
+
+
+	// var constockChartDataPoint1 = preprocessCandleStickData(stockChartDataPoint1, stockChartDataPoint1[0].x, stockChartDataPoint1[lenArray].x);
+	// var constockChartDataPoint2 = preprocessCandleStickData(stockChartDataPoint2, stockChartDataPoint2[0].x, stockChartDataPoint2[lenArray].x);
+
+	// stockChartDataPoint1 = [];
+	// stockChartDataPoint2 = [];
+
+	//stockChartDataPoint1 = constockChartDataPoint1;
+	//stockChartDataPoint2 = constockChartDataPoint2;
+
+
+	stockChart.render();
+}
+
+function callForMarqueeStoxcalls(card) {
+	var myHeaders = new Headers();
+	myHeaders.append("Content-Type", "application/json");
+
+	var jsonString = `{"input": {"modules":["pastperformance"]},"taskName": "PASTPERFORMANCE"}`;
+
+	var requestOptions = {
+		method: 'POST',
+		headers: myHeaders,
+		body: jsonString,
+		redirect: 'follow'
+	};
+
+	fetch("https://activity.stoxbox.in:9016/stxgeneralapi/execute", requestOptions)
+		.then(response => response.json())
+		.then(respData => {
+			var marqueeData = respData.pastperformance.data;
+
+			card.innerHTML = '';
+			
+			marqueeData.forEach((item) => {
+				var marqueeLine = document.createElement("span");
+				marqueeLine.innerText = `${item.action} ${item.scrip_name} @ ${item.stoxcall_profit_percentage}%`;
+				marqueeLine.style.marginRight = "20px";
+				card.appendChild(marqueeLine);
+				var sperator = document.createElement("span");
+				sperator.innerText = " | ";
+				sperator.style.marginRight = "20px";
+				card.appendChild(sperator);
+			})
+
+			scrollStoxCallsPerformance();
+			
+		})
+		.catch(error => console.error('Error:', error));
+}
+
+async function callForMarqueeIndices(card) {
+	var myHeaders = new Headers();
+	myHeaders.append("Content-Type", "application/json");
+
+	var jsonString = `{}`;
+
+	var requestOptions = {
+		method: 'GET',
+		headers: myHeaders,
+		// body: jsonString,
+		redirect: 'follow'
+	};
+
+	await fetch("http://bpequitiesapi.cmots.com/api/Indices", requestOptions)
+		// .then(response => response.json())
+		.then(respData => {
+			console.log("Indices Data",respData);
+			
+
+	// 	// 	fetch("https://activity.stoxbox.in:9016/stxgeneralapi/execute", requestOptions)
+	// 	// 		.then(response => response.json())
+	// 	// 		.then(respData => {
+	// 	// 			console.log("Indices Data",respData);
+
+	// 	// 			respData.forEach((item) => {
+	// 	// 				var marqueeLine = document.createElement("span");
+	// 	// 				marqueeLine.innerText = `${item.P} ${item.PCSG} (${item.PERCSG} %)`;
+	// 	// 				marqueeLine.style.marginRight = "20px";
+	// 	// 				card.appendChild(marqueeLine);
+	// 	// 				var sperator = document.createElement("span");
+	// 	// 				sperator.innerText = " | ";
+	// 	// 				sperator.style.marginRight = "20px";
+	// 	// 				card.appendChild(sperator);
+	// 	// 			})
+	// 	// 		})
+	// 	// 		.catch(error => console.error('Error:', error));
+
+		})
+	// 	.catch(error => console.error('Error:', error));
+
+	// scrollindicesData();
+}
+
+function callForCorporateActions(card, token) {
+	var myHeaders = new Headers();
+	myHeaders.append("Content-Type", "application/json");
+
+	var inputBody = `{"input": {"module": "CORPORATEACTIONS", "submodule":"ALL","sno": "","pagesize": "20","isincode": "${token}","symbol": ""},"taskName": "CMOTS"}`;
+
+	var requestOptions = {
+		method: 'POST',
+		headers: myHeaders,
+		body: inputBody,
+		redirect: 'follow'
+	};
+
+	fetch("https://activity.stoxbox.in:9016/stxgeneralapi/execute", requestOptions)
+	.then(response => response.json())
+	.then(corporateData => {
+		console.log("Corporate Actions",corporateData.DIVIDEND);
+
+		card.innerHTML = '';
+
+		var corporateContainer = document.createElement("div");
+
+		// Create the tags container
+		const tagsContainer = document.createElement("div");
+		tagsContainer.id = "tags-container";
+		tagsContainer.classList.add("tags-container");
+		
+		// Create the corporate action data container
+		const corporateContainerData = document.createElement("div");
+		corporateContainerData.id = "corporate-container";
+		corporateContainerData.classList.add("corporate-action-container");
+
+		corporateContainer.appendChild(tagsContainer);
+		corporateContainer.appendChild(corporateContainerData);
+		
+		// Populate the tags and add event listeners
+		Object.keys(corporateData).forEach((key, index) => {
+			if (corporateData[key] && corporateData[key].length > 0) {
+				const tag = document.createElement("button");
+				tag.classList.add("tagstockinfo");
+				tag.id = `tag-${key}`;
+				tag.innerText = key;
+				if (index === 0) {
+					tag.classList.add("active");
+					displayCorporateActionData(corporateContainerData, corporateData, key);
+				}
+				
+				// Add event listener to change the content on tag click
+				tag.addEventListener("click", (event) => {
+					const activeTag = document.querySelector(".tagstockinfo.active");
+					if (activeTag) {
+						activeTag.classList.remove("active");
+					}
+					event.target.classList.add("active");
+					const selectedType = event.target.id.split("-")[1];
+					displayCorporateActionData(corporateContainerData, corporateData, selectedType);
+				});
+				tagsContainer.appendChild(tag);
+			}
+		});
+
+		card.appendChild(corporateContainer)
+
+		var tagsCountContainer = document.getElementById('tags-container');
+		var childNodes = tagsCountContainer.childNodes;
+
+		// Count the actual child elements (ignoring text nodes or comment nodes)
+		var childrenCount = Array.from(childNodes).filter(node => node.nodeType === 1).length;
+
+		// If there are fewer than 2 child nodes, reset the display property
+		if (childrenCount < 2) {
+			tagsCountContainer.style.display = "inline";  // Resets the display property to default
+		}
+
+	})
+	.catch(error => console.error('Error:', error));
+}
+
+function displayCorporateActionData(container, data, type) {
+	// Clear the container
+	container.innerHTML = "";
+	// Check if there is data for the selected type
+	var listCard = document.createElement("div");
+	listCard.classList.add("corporate-action-list");
+
+	if (data[type].length === 0) {
+		var listItem = document.createElement("div");
+		listItem.classList.add("corporate-action-item");
+		listItem.innerText = `No data available for ${type}`;
+		listCard.appendChild(listItem);
+	} else {
+	//   listCard.innerHTML = data[type].map(item => `<p>${Object.entries(item).map(([key, value]) => `${key}: ${value}`).join(", ")}</p>`).join("");
+		if (type === "DIVIDEND") {
+			data[type].forEach(item => {
+				var listItem = document.createElement("div");
+				listItem.classList.add("corporate-action-item");
+				listItem.innerHTML = `
+					<div class="dividend-column">
+						<p><span class="dividend-label">Type:</span> ${item.DividendType}</p>
+						<p><span class="dividend-label">Amount:</span> ₹ ${item.DivAmount}</p>
+						<p><span class="dividend-label">Percentage:</span> ${item.DivPer}%</p>
+					</div>
+					<div class="dividend-column">
+						<p><span class="dividend-label">Announce Dt:</span> ${item.AnnouncementDate}</p>
+						<p><span class="dividend-label">Div Date:</span> ${item.DivDate}</p>
+						<p><span class="dividend-label">Rec Date:</span> ${item.RecordDate}</p>
+					</div>
+				`;
+				listCard.appendChild(listItem);
+			})
+		}
+		if (type === "MERGERDEMERGER") {
+			data[type].forEach(item => {
+				var listItem = document.createElement("div");
+				listItem.classList.add("corporate-action-item");
+				listItem.innerHTML = `
+					<div class="dividend-column">
+						<p><span class="dividend-label">Type:</span> ${item.Type}</p>
+						<p><span class="dividend-label">Ratio:</span> ${item.mgrRatio}</p>
+						<p><span class="dividend-label">Into:</span> ${item.MergedIntoName}</p>
+						<p><span class="dividend-label">Announce Dt:</span> ${item.AnnouncementDate}</p>
+						<p><span class="dividend-label">Action Date:</span> ${item.Merger_Demerger_Date}</p>
+						<p><span class="dividend-label">Rec Date:</span> ${item.recorddate}</p>
+					</div>
+				`;
+				listCard.appendChild(listItem);
+			})
+		}
+		if (type === "BONUS") {
+			data[type].forEach(item => {
+				var listItem = document.createElement("div");
+				listItem.classList.add("corporate-action-item");
+				listItem.innerHTML = `
+					<div class="dividend-column">
+						<p><span class="dividend-label">Ratio:</span> ₹ ${item.BonusRatio}</p>
+						<p><span class="dividend-label">Announce Dt:</span> ${item.AnnouncementDate}</p>
+						<p><span class="dividend-label">Bonus Date:</span> ₹ ${item.BonusDate}</p>
+						<p><span class="dividend-label">Record Date:</span> ${item.RecordDate}</p>
+					</div>`
+				listCard.appendChild(listItem);
+			})
+		}
+		if (type === "BOOKCLOSURE") {
+			data[type].forEach(item => {
+				var listItem = document.createElement("div");
+				listItem.classList.add("corporate-action-item");
+				listItem.innerHTML = `
+					<div class="dividend-column">
+						<p><span class="dividend-label">Announce Dt:</span> ${item.AnnouncementDate.split('T')[0]}</p>
+						<p><span class="dividend-label">BC from Date:</span> ${item.BCFromdate.split('T')[0]}</p>
+						<p><span class="dividend-label">BC to Date:</span> ${item.BCToDate.split('T')[0]}</p>
+						<p style="text-align: justify;"><span class="dividend-label">Agenda:</span> ${item.Agenda}</p>
+					</div>`
+				listCard.appendChild(listItem);
+			})
+		}
+	}
+	container.innerHTML = listCard.outerHTML;
+  }
+
+function callForScripDetailsData(indicesCard, fundamentalsCard, fundamentalsratiodata, token) {
+	var myHeaders = new Headers();
+	myHeaders.append("Content-Type", "application/json");
+
+	var jsonString = `{"input": {"module":"ALL", "isincode" : "${token}" },"taskName": "SCRIP DETAILS"}`;
+
+	var requestOptions = {
+		method: 'POST',
+		headers: myHeaders,
+		body: jsonString,
+		redirect: 'follow'
+	};
+
+	fetch("https://activity.stoxbox.in:9016/stxgeneralapi/execute", requestOptions)
+	.then(response => response.json())
+	.then(respData => {
+
+		var sectorUpdate = document.getElementById("stock-sector");
+		sectorUpdate.style.display = '';
+		sectorUpdate.innerHTML = `<strong>Sector</strong> : ${respData.Sector}`;
+
+		var marketCapUpdate = document.getElementById("stock-market-cap");
+		marketCapUpdate.style.display = '';
+		marketCapUpdate.innerHTML = `<strong>Market CAP</strong> : ${respData['MCAP Type']}`;
+
+		var marketValueUpdate = document.getElementById("market-cap-value");
+		marketValueUpdate.style.display = '';
+		marketValueUpdate.innerHTML = `<strong>Market Capital</strong> : ₹ ${respData['Market Cap']}`;
+
+		let indicesData = respData?.IndicesData ?? [];
+		createPartOfIndices(indicesCard, indicesData);
+		createCompanyFundamentalsValue(fundamentalsCard, respData);
+		createCompanyFundamentalsRatio(fundamentalsratiodata, respData);
+		
+	})
+	.catch(error => console.error('Error:', error));
+}
+
+function createPartOfIndices(card, indicesData) {
+	if (indicesData.length > 0) {
+		indicesData = indicesData.sort();
+		var tagsContainer = document.createElement("div");
+
+		var tagCardHeader = document.createElement("div");
+		tagCardHeader.classList.add("tags-header");
+		tagCardHeader.innerText = `This company is a part of ${indicesData.length} Indices`;
+
+		var tagCardBody = document.createElement("div");
+		tagCardBody.id = "indices-tags-container";
+		tagCardBody.classList.add("tags-body");
+
+		indicesData.forEach((tag) => {
+			const tagElement = document.createElement("div");
+			tagElement.className = "tagstockinfo";
+
+			tagElement.style.flex = (indicesData.length % 2 === 0) ? "1 10%" : "1 8%";
+			tagElement.innerText = tag;
+
+			tagCardBody.appendChild(tagElement);
+		})
+
+		tagsContainer.appendChild(tagCardHeader);
+		tagsContainer.appendChild(tagCardBody);
+
+		card.innerHTML = tagsContainer.outerHTML;
+
+		var tagsCountContainer = document.getElementById('indices-tags-container');
+		var childNodes = tagsCountContainer.childNodes;
+
+		// Count the actual child elements (ignoring text nodes or comment nodes)
+		var childrenCount = Array.from(childNodes).filter(node => node.nodeType === 1).length;
+
+		// If there are fewer than 2 child nodes, reset the display property
+		if (childrenCount < 2) {
+			tagsCountContainer.style.display = "inline";  // Resets the display property to default
+		}
+
+	}
+	else {
+		card.parentNode.style.display = 'none';
+		
+	}	
+}
+
+function createCompanyFundamentalsValue (card, compnayData) {
+	var fundamentalContainer = document.createElement("div");
+	fundamentalContainer.classList.add("fundamental-container");
+
+	var fundamentalTable = document.createElement("table");
+	fundamentalTable.classList.add("tableSI");
+
+	var fundamentalTableBody = document.createElement("tbody");
+	fundamentalTableBody.classList.add("fundamental-value-body");
+
+	// <tr>
+	// 		<td class='fundamental-title'>Rolling 1 Year Return</td>
+	// 		<td align="right">${compnayData['R1 Year Ret'] ?? 0}</td>
+	// 	</tr>
+		// <tr>
+		// 	<td class='fundamental-title'>Beta</td>
+		// 	<td align="right">${compnayData['Beta'] ?? "-"}</td>
+		// </tr>
+	// 	<tr>
+	// 		<td class='fundamental-title'>Debt to Equity</td>
+	// 		<td align="right">${compnayData['Debt to equity']}</td>
+	// 	</tr>
+	// 	<tr>
+	// 		<td class='fundamental-title'>Dividend Yield</td>
+	// 		<td align="right">${compnayData['Dividend Yield']}</td>
+	// 	</tr>
+	// 	<tr>
+	// 		<td class='fundamental-title'>EPS</td>
+	// 		<td align="right">${compnayData['EPS']}</td>
+	// 	</tr>
+	// 	<tr>
+	// 		<td class='fundamental-title'>PEG Ratio</td>
+	// 		<td align="right">${compnayData['PEG Ratio']}</td>
+	// 	</tr>
+	// 	<tr>
+	// 		<td class='fundamental-title'>P/E</td>
+	// 		<td align="right">${compnayData['PE']}</td>
+	// 	</tr>
+	// 	<tr>
+	// 		<td class='fundamental-title'>P/B</td>
+	// 		<td align="right">${Number(currentPrice / compnayData['Book Value']).toFixed(2)}</td>
+	// 	</tr>
+	// 	<tr>
+	// 		<td class='fundamental-title'>ROCE</td>
+	// 		<td align="right">${compnayData['ROCE']}</td>
+	// 	</tr>
+	// 	<tr>
+	// 		<td class='fundamental-title'>ROE</td>
+	// 		<td align="right">${compnayData['ROE']}</td>
+	// 	</tr>
+
+	fundamentalTableBody.innerHTML = `
+		<tr>
+			<td class='fundamental-title'>Rolling 1 Year Return</td>
+			<td align="right">${compnayData['R1 Year Ret'] ?? 0}</td>
+		</tr>
+		<tr>
+			<td class='fundamental-title'>Beta</td>
+			<td align="right">${compnayData['Beta'] ?? "-"}</td>
+		</tr>
+		<tr>
+			<td class='fundamental-title'>Avg. Vol</td>
+			<td align="right">${compnayData['Avg. Vol'] ?? '-'}</td>
+		</tr>
+		<tr>
+			<td class='fundamental-title'>Total Value</td>
+			<td align="right">₹${compnayData['Total Value'] ?? '-'}</td>
+		</tr>
+		<tr>
+			<td class='fundamental-title'>Book Value</td>
+			<td align="right">₹${compnayData['Book Value'] ?? '-'}</td>
+		</tr>
+		<tr>
+			<td class='fundamental-title'>Sales Growth</td>
+			<td align="right">${compnayData['Sales Growth'] ?? '-'}</td>
+		</tr>
+		<tr>
+			<td class='fundamental-title'>Revenue</td>
+			<td align="right">${compnayData['Revenue'] ?? '-'}</td>
+		</tr>
+		<tr>
+			<td class='fundamental-title'>Next Earning Date</td>
+			<td align="right">${compnayData['Next Earning Date'] ?? '-'}</td>
+		</tr>
+	`;
+
+	fundamentalTable.appendChild(fundamentalTableBody);
+
+	fundamentalContainer.appendChild(fundamentalTable);
+
+	card.innerHTML = fundamentalContainer.outerHTML;
+}
+
+function createCompanyFundamentalsRatio (card, compnayData) {
+	var fundamentalContainer = document.createElement("div");
+	fundamentalContainer.classList.add("fundamental-container");
+
+	var fundamentalTable = document.createElement("table");
+	fundamentalTable.classList.add("tableSI")
+
+	var fundamentalTableBody = document.createElement("tbody");
+	fundamentalTableBody.classList.add("fundamental-ratio-body");
+
+	fundamentalTableBody.innerHTML = `
+		<tr>
+			<td class='fundamental-title'>P/E</td>
+			<td align="right">${compnayData['PE'] ?? '-'}</td>
+		</tr>
+		<tr>
+			<td class='fundamental-title'>P/B</td>
+			<td align="right">${Number(currentPrice / compnayData['Book Value']).toFixed(2) ?? '-'}</td>
+		</tr>
+		<tr>
+			<td class='fundamental-title'>ROE</td>
+			<td align="right">${compnayData['ROE'] ?? '-'}%</td>
+		</tr>
+		<tr>
+			<td class='fundamental-title'>ROCE</td>
+			<td align="right">${compnayData['ROCE'] ?? '-'}%</td>
+		</tr>
+		<tr>
+			<td class='fundamental-title'>Debt to Equity</td>
+			<td align="right">${compnayData['Debt to equity'] ?? '-'}%</td>
+		</tr>
+		<tr>
+			<td class='fundamental-title'>Dividend Yield</td>
+			<td align="right">${compnayData['Dividend Yield'] ?? '-'}%</td>
+		</tr>
+		<tr>
+			<td class='fundamental-title'>EPS(TTM)</td>
+			<td align="right">${compnayData['EPS'] ?? '-'}</td>
+		</tr>
+		<tr>
+			<td class='fundamental-title'>PEG Ratio</td>
+			<td align="right">${compnayData['PEG Ratio'] ?? '-'}</td>
+		</tr>
+	`;
+
+	fundamentalTable.appendChild(fundamentalTableBody);
+
+	fundamentalContainer.appendChild(fundamentalTable);
+
+	card.innerHTML = fundamentalContainer.outerHTML;
+}
+
+function callForBOD(card, token) {
+	var myHeaders = new Headers();
+	myHeaders.append("Content-Type", "application/json");
+
+	var jsonString = `{"input":{"module":"FUNDAMENTALDATA","submodule":"FUNDAMENTALBOARDDIRECTORS","exchange":"NSE","isincode":"${token}","count":"20"},"taskName":"CMOTS"}`;
+
+	var requestOptions = {
+		method: 'POST',
+		headers: myHeaders,
+		body: jsonString,
+		redirect: 'follow'
+	};
+
+	fetch("https://activity.stoxbox.in:9016/stxgeneralapi/execute", requestOptions)
+	.then(response => response.json())
+	.then(respData => {
+
+		var bodData = respData.data;
+		console.log("BOD Data", bodData);
+
+		var directorContainer = document.createElement("div");
+		// directorContainer.id = "director-container";
+
+		var directorsList = document.createElement("div");
+		// directorsList.id = "directors-list";
+		directorsList.classList.add("director-list");  
+
+		var updatedTime = document.createElement("div");
+		updatedTime.id = "updated-time";
+
+		bodData.forEach((item) => {
+			const directorDiv = document.createElement("div");
+			directorDiv.className = "director";
+
+			const directorInfo = document.createElement("div");
+			directorInfo.className = "director-info";
+
+			const directorName = document.createElement("div");
+			directorName.className = "director-name";
+			directorName.innerText = item.dir_name;
+
+			const directorDesignation = document.createElement("div");
+			directorDesignation.className = "director-designation";
+			directorDesignation.innerText = item.dir_desg;
+
+			const directorYear = document.createElement("div");
+			directorYear.className = "director-year";
+			directorYear.textContent = `${item.year}`;
+
+			directorInfo.appendChild(directorName);
+			directorInfo.appendChild(directorDesignation);
+
+			directorDiv.appendChild(directorInfo);
+			directorDiv.appendChild(directorYear);
+
+			directorsList.appendChild(directorDiv);
+		})
+		directorContainer.appendChild(directorsList);
+
+		card.innerHTML = directorContainer.outerHTML;
+	})
+	.catch(error => {
+		console.error('Error:', error)
+		card.innerHTML = `<div class="no-data-text">No Data Available now..</div>`;
+	});
+}
+
+function formatDateMutualFund(dateString) {
+	const date = new Date(dateString); // Parse the input string to a Date object
+	const day = String(date.getDate()).padStart(2, '0'); // Get day and pad to 2 digits
+	const month = String(date.getMonth() + 1).padStart(2, '0'); // Get month (0-indexed, so +1) and pad to 2 digits
+	const year = date.getFullYear(); // Get the year
+	return `${day}-${month}-${year}`; // Format as DD-MM-YYYY
+}
+
+function callForMutualFund(card, token, exchange) {
+	var myHeaders = new Headers();
+	myHeaders.append("Content-Type", "application/json");
+
+	var jsonString = `{"input":{"module":"FUNDAMENTALDATA","submodule":"MFHOLDING","exchange":"${exchange}","isincode":"${token}","count":"20"},"taskName":"CMOTS"}`;
+
+	var requestOptions = {
+		method: 'POST',
+		headers: myHeaders,
+		body: jsonString,
+		redirect: 'follow'
+	}
+
+	fetch("https://activity.stoxbox.in:9016/stxgeneralapi/execute", requestOptions)
+	.then(response => response.json())
+	.then(mutualFundsRawData => {
+		
+		console.log("MF data", mutualFundsRawData);
+		const mutualFundsData = mutualFundsRawData.data ?? [];
+
+
+		if (mutualFundsData.length === 0) {
+			card.innerHTML = `<div class="data-title">Mutual fund</div><div class="no-data-text">No Investment in Mutual Fund as of now..</div>`;
+		}
+		else {
+
+			const sortedFundsMutualFund = mutualFundsData.sort((a, b) => b.Perc_Hold - a.Perc_Hold);
+
+
+			var topFundsMutualFund;
+			if( sortedFundsMutualFund.length > 10 ){
+				topFundsMutualFund = sortedFundsMutualFund.slice(0, 10);
+			} else {
+				topFundsMutualFund = sortedFundsMutualFund;
+			}
+			
+			var invDateMutualFund = "";
+			try{
+				const firstFundMutualFund = sortedFundsMutualFund.slice(0, 1);
+				invDateMutualFund = formatDateMutualFund(firstFundMutualFund[0].InvDate);
+			} 
+			catch(Exception){ 
+			
+			}
+
+			let table = `
+			<div class="caption-MF">Top Mutual Fund Holding % as on <br>${invDateMutualFund}</div>
+			<div class="mutual-fund-container">
+			<table class='tableSI'>
+				<tbody>`;
+			topFundsMutualFund.forEach(fund => {
+				table += `
+					<tr>
+						<td class="tdSI">${fund.sch_Name}</td>
+						<td class="tdSI" align="center">${fund.Perc_Hold.toFixed(2)}</td>
+					</tr>`;
+			});
+			table += `</tbody></table></div>`;
+
+			card.innerHTML = table;
+		}	
+	})
+	.catch(error => {
+		console.error('Error:', error);
+		card.innerHTML = `<div><div class="data-title">Mutual Fund</div><h5>No investment in Mutual Funds as of now.</h5></div>`;
+	});
+}
+
+function callForCompanyInfo(card, token) {
+	var myHeaders = new Headers();
+	myHeaders.append("Content-Type", "application/json");
+
+	var jsonString = `{"input":{"module":"FUNDAMENTALDATA","submodule":"FUNDAMENTALBACKGROUND","exchange":"NSE","isincode":"${isin}","count":"20"},"taskName":"CMOTS"}`;
+
+	var requestOptions = {
+		method: 'POST',
+		headers: myHeaders,
+		body: jsonString,
+		redirect: 'follow'	
+	}
+
+	fetch("https://activity.stoxbox.in:9016/stxgeneralapi/execute", requestOptions)	
+	.then(response => response.json())
+	.then(data => {
+
+		var companyInfoData = data.data[0] || data;
+
+		console.log("Company Info", companyInfoData);
+		
+
+		var companyInfoContainer = document.createElement("div");
+		companyInfoContainer.classList.add("company-info-container");
+
+		var officeInfo = document.createElement("div");
+
+		officeInfo.innerHTML = `
+		<div class="tagstockinfo">OFFICE</div>
+		<div class="company-info-address">
+			<div><strong>Address</strong></div>
+			<div>${companyInfoData.REGADD1}</div>
+			<div>${companyInfoData.REGADD2}</div>
+			<div>${companyInfoData.REGDIST}</div>
+			<div>${companyInfoData.REGSTATE}</div>
+		</div>
+		<div class="company-info-contact">
+		<div class="place-container-line-center"><svg width="16px" height="16px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M3.51089 2L7.15002 2.13169C7.91653 2.15942 8.59676 2.64346 8.89053 3.3702L9.96656 6.03213C10.217 6.65159 10.1496 7.35837 9.78693 7.91634L8.40831 10.0375C9.22454 11.2096 11.4447 13.9558 13.7955 15.5633L15.5484 14.4845C15.9939 14.2103 16.5273 14.1289 17.0314 14.2581L20.5161 15.1517C21.4429 15.3894 22.0674 16.2782 21.9942 17.2552L21.7705 20.2385C21.6919 21.2854 20.8351 22.1069 19.818 21.9887C6.39245 20.4276 -1.48056 1.99997 3.51089 2Z" stroke="#000000" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>&nbsp;${companyInfoData.TEL1}</div>
+		<div class="place-container-line-center"><svg width="16px" height="16px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <rect width="24" height="24" fill="white"></rect> <path d="M18.75 17H20C20.5523 17 21 16.5523 21 16V8C21 7.44772 20.5523 7 20 7H4C3.44772 7 3 7.44772 3 8V16C3 16.5523 3.44772 17 4 17H5.25" stroke="#000000" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M6 12C6 11.4477 6.44772 11 7 11H17C17.5523 11 18 11.4477 18 12V20C18 20.5523 17.5523 21 17 21H7C6.44772 21 6 20.5523 6 20V12Z" stroke="#000000" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M6 4C6 3.44772 6.44772 3 7 3H17C17.5523 3 18 3.44772 18 4V7H6V4Z" stroke="#000000" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M8.5 13.5H15.5" stroke="#000000" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M8.5 18.5H15.5" stroke="#000000" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M8.5 16H15.5" stroke="#000000" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>&nbsp;${companyInfoData.FAX1}</div>
+		<div class="place-container-line-center"><svg width="16px" height="16px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M3 8L8.44992 11.6333C9.73295 12.4886 10.3745 12.9163 11.0678 13.0825C11.6806 13.2293 12.3194 13.2293 12.9322 13.0825C13.6255 12.9163 14.2671 12.4886 15.5501 11.6333L21 8M6.2 19H17.8C18.9201 19 19.4802 19 19.908 18.782C20.2843 18.5903 20.5903 18.2843 20.782 17.908C21 17.4802 21 16.9201 21 15.8V8.2C21 7.0799 21 6.51984 20.782 6.09202C20.5903 5.71569 20.2843 5.40973 19.908 5.21799C19.4802 5 18.9201 5 17.8 5H6.2C5.0799 5 4.51984 5 4.09202 5.21799C3.71569 5.40973 3.40973 5.71569 3.21799 6.09202C3 6.51984 3 7.07989 3 8.2V15.8C3 16.9201 3 17.4802 3.21799 17.908C3.40973 18.2843 3.71569 18.5903 4.09202 18.782C4.51984 19 5.07989 19 6.2 19Z" stroke="#000000" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>&nbsp;${companyInfoData.EMAIL}</div>
+		</div>
+		`;
+
+		var registrarInfo = document.createElement('div');
+
+		registrarInfo.innerHTML = `
+		<div class="tagstockinfo">REGISTRAR</div>
+		<div class="company-info-address">
+			<div><strong>Address</strong></div>
+			<div>${companyInfoData.REG_ADD1}</div>
+			<div>${companyInfoData.REG_ADD2}</div>
+			<div>${companyInfoData.REG_ADD3}</div>
+			<div>${companyInfoData.REG_ADD4}</div>
+		</div>
+		<div class="company-info-contact">
+		<div class="place-container-line-center"><svg width="16px" height="16px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M3.51089 2L7.15002 2.13169C7.91653 2.15942 8.59676 2.64346 8.89053 3.3702L9.96656 6.03213C10.217 6.65159 10.1496 7.35837 9.78693 7.91634L8.40831 10.0375C9.22454 11.2096 11.4447 13.9558 13.7955 15.5633L15.5484 14.4845C15.9939 14.2103 16.5273 14.1289 17.0314 14.2581L20.5161 15.1517C21.4429 15.3894 22.0674 16.2782 21.9942 17.2552L21.7705 20.2385C21.6919 21.2854 20.8351 22.1069 19.818 21.9887C6.39245 20.4276 -1.48056 1.99997 3.51089 2Z" stroke="#000000" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>&nbsp;${companyInfoData.REG_TEL}</div>
+		<div class="place-container-line-center"><svg width="16px" height="16px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <rect width="24" height="24" fill="white"></rect> <path d="M18.75 17H20C20.5523 17 21 16.5523 21 16V8C21 7.44772 20.5523 7 20 7H4C3.44772 7 3 7.44772 3 8V16C3 16.5523 3.44772 17 4 17H5.25" stroke="#000000" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M6 12C6 11.4477 6.44772 11 7 11H17C17.5523 11 18 11.4477 18 12V20C18 20.5523 17.5523 21 17 21H7C6.44772 21 6 20.5523 6 20V12Z" stroke="#000000" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M6 4C6 3.44772 6.44772 3 7 3H17C17.5523 3 18 3.44772 18 4V7H6V4Z" stroke="#000000" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M8.5 13.5H15.5" stroke="#000000" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M8.5 18.5H15.5" stroke="#000000" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M8.5 16H15.5" stroke="#000000" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>&nbsp;${companyInfoData.REG_FAX}</div>
+		<div class="place-container-line-center"><svg width="16px" height="16px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M3 8L8.44992 11.6333C9.73295 12.4886 10.3745 12.9163 11.0678 13.0825C11.6806 13.2293 12.3194 13.2293 12.9322 13.0825C13.6255 12.9163 14.2671 12.4886 15.5501 11.6333L21 8M6.2 19H17.8C18.9201 19 19.4802 19 19.908 18.782C20.2843 18.5903 20.5903 18.2843 20.782 17.908C21 17.4802 21 16.9201 21 15.8V8.2C21 7.0799 21 6.51984 20.782 6.09202C20.5903 5.71569 20.2843 5.40973 19.908 5.21799C19.4802 5 18.9201 5 17.8 5H6.2C5.0799 5 4.51984 5 4.09202 5.21799C3.71569 5.40973 3.40973 5.71569 3.21799 6.09202C3 6.51984 3 7.07989 3 8.2V15.8C3 16.9201 3 17.4802 3.21799 17.908C3.40973 18.2843 3.71569 18.5903 4.09202 18.782C4.51984 19 5.07989 19 6.2 19Z" stroke="#000000" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>&nbsp;${companyInfoData.REG_EMAIL}</div>
+		</div>`;
+
+		companyInfoContainer.appendChild(officeInfo);
+		companyInfoContainer.appendChild(registrarInfo)
+
+		card.innerHTML = companyInfoContainer.outerHTML;
+		
+	})
+	.catch(error => console.error('Error:', error));
+}
+
+function callForNSEBSE(ms, scrip) {
+	fetch(`https://activity.stoxbox.in:9016/stxauthentication/search?&query=${scrip}%20eq`)
+	.then(response => response.json())
+	.then(data => {
+		var finalScrip = data.filter((item) => item.S === scrip);
+		var scripData = finalScrip[0];
+
+		if (finalScrip.length > 1) {
+			// scripData = finalScrip[0];
+			for (const item of finalScrip) {
+				if (item.MS === 1 || item.MS === '1') {
+					scripData = item;
+					var value = `${item.MS}_${item.T}_${item.IC}_${item.S}_${item.SD}`;
+					var nseExchange = document.getElementById("nseExchangeId");
+					nseExchange.setAttribute("value", value);
+					document.getElementById("nseExchange").style.display = '';
+				}
+				else if (item.MS === 3 || item.MS === '3') {
+					var value = `${item.MS}_${item.T}_${item.IC}_${item.S}_${item.SD}`;
+					var bseExchange = document.getElementById("bseExchangeId");
+					bseExchange.setAttribute("value", value);
+					document.getElementById("bseExchange").style.display = '';
+				}
+			}
+			if (ms === 1 || ms === '1'){
+				// document.getElementById("nseExchange").style.display = '';
+				var nseExchange = document.getElementById("nseExchange");
+				nseExchange.classList.add("active");
+				var bseExchange = document.getElementById("bseExchange");
+				bseExchange.style.cursor = "pointer";
+				bseExchange.addEventListener("click", function() {
+					var bseExchange = document.getElementById("bseExchangeId");
+					var values = bseExchange.getAttribute("value");
+					const [MS,T,isin,S,SD] = values.split("_");
+					stockChartDataPoint1 = [];
+					stockChartDataPoint2 = [];
+					scripSelected(MS,T,S,SD,isin,S,isGeneric);
+					
+					console.log(">>>>callForNSEBSE");
+				})
+			}
+			else {
+				var bseExchange = document.getElementById("bseExchange");
+				bseExchange.classList.add("active");
+				var nseExchange = document.getElementById("nseExchange");
+				nseExchange.style.cursor = 'pointer'; 
+				nseExchange.addEventListener("click", function() {
+					var bseExchange = document.getElementById("nseExchangeId");
+					var values = bseExchange.getAttribute("value");
+					const [MS,T,isin,S,SD] = values.split("_");
+					stockChartDataPoint1 = [];
+					stockChartDataPoint2 = [];
+					scripSelected(MS,T,S,SD,isin,S,isGeneric);
+				})
+				
+				console.log(">>>>callForNSEBSE");
+			}
+		}
+		else {
+			if (scripData.MS === 1 || scripData.MS === '1'){
+				document.getElementById("nseExchange").style.display = '';
+				document.getElementById("nseExchange").classList.add("active");
+			}
+			else {
+				document.getElementById("bseExchange").style.display = '';
+				document.getElementById("bseExchange").classList.add("active");
+			}
+		}
+
+		console.log("Scrip Search Data",scripData);
+		MS = scripData.MS;
+		T = scripData.T;
+		S = scripData.S;
+		SD = scripData.SD;
+		isin = scripData.IC;
+		// scripSelected(MS, T, S, SD, isin, isGeneric);
+	})
+	.catch(error => {console.error('Error:', error)});
+
+}
+async function scripSelected(ms, t, s, sd, isin, scrip, isGeneric) {
+	var token = ms+"_"+t;
+
+	var exchange  = ms === 3 || ms === '3' || ms === 8 || ms === '8' ? 'BSE' : 'NSE';
+
+	var pricecardstxbx = document.getElementById('tradenowlink');
+	if( pricecardstxbx ){
+		pricecardstxbx.value = `https://campaign.stoxbox.in/home.html?data={"page":"scrip-detail","childdata":{"MS":${MS},"T":${T}}}`;
+	}
+
+	// var priceCard = document.getElementById("pricedata");
+	await callForPrice(token, isin, exchange);
+
+	var marqueeStockPerformance = document.getElementById("marquee");
+	await callForMarqueeStoxcalls(marqueeStockPerformance);
+	
+	// var marqueeIndices = document.getElementById("marquee-indices");
+	// callForMarqueeIndices(marqueeIndices);
+	
+	// callFor52WKData(token);
+	var partOfIndices = document.getElementById("partofindicesdata");
+	var fundamentalsCard = document.getElementById("fundamentalsvaluedata");
+	var fundamentalsRatioCard = document.getElementById("fundamentalsratiodata");
+	await callForScripDetailsData(partOfIndices, fundamentalsCard, fundamentalsRatioCard, isin);
+	
+	updateailink(s);
+	
+	var newsCard = document.getElementById("newsdata");
+	await callForNews(newsCard, isin, isGeneric);
+	
+	var chartCard = document.getElementById("chartdata");
+	await callForChart(chartCard, token, exchange);
+
+	var corporateActionCard = document.getElementById("corporateactionsdata");
+	await callForCorporateActions(corporateActionCard, isin);
+	
+	var rsiclassicCard = document.getElementById("rsiclassicdata");
+	await callForRsiClassic(rsiclassicCard, isin, exchange);
+	
+	var rsifibonacciCard = document.getElementById("rsifibonaccidata");
+	await callForRsiFibonacci(rsifibonacciCard, isin, exchange);
+
+	var technicalCard = document.getElementById("technicalsignaldata");
+	await callForTechnical(technicalCard, isin, exchange);
+
+	//  checkbox function for financial tables 
+	const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+	checkboxes.forEach(checkbox => {
+		checkbox.addEventListener('change', async function () {
+
+			if (!this.checked) {
+				this.checked = true; // Re-check if someone tries to uncheck
+				return;
+			}
+
+			// Uncheck all other checkboxes
+			checkboxes.forEach(cb => {
+				if (cb !== this) cb.checked = false;
+			});
+
+			// Update the global variable
+			selectedFinancialOption = this.checked ? this.value : selectedFinancialOption;
+
+			// Trigger the function immediately
+			// console.log(`❌❌Selected value: ${selectedFinancialOption}`);
+			await callForBalanceSheet(isin, selectedFinancialOption);
+	
+			await callForPnlStatement(isin, selectedFinancialOption);
+			
+			await callForIncomeStatement(isin, selectedFinancialOption);
+		});
+	});
+	
+	await callForBalanceSheet(isin, selectedFinancialOption);
+	
+	await callForPnlStatement(isin, selectedFinancialOption);
+	
+	await callForIncomeStatement(isin, selectedFinancialOption);
+
+	var bodCard = document.getElementById("boddata");
+	await callForBOD(bodCard, isin);
+
+	var mfCard = document.getElementById("mutualFundTableContainer");
+	await callForMutualFund(mfCard, isin, exchange);
+
+	await callForHoldingPattern(isin);
+
+	var companyInfoCard = document.getElementById("companyinfodata");
+	await callForCompanyInfo(companyInfoCard, isin);
+	
+	await callForNSEBSE(ms, scrip);
+
+}
+
+function updateailink(scripname){
+	if( typeof scripname !== 'undefined' || scripname.length > 0 ){
+		let links = document.querySelectorAll('a.stoxbotai');
+		var newscripmsg = 'BUY SCRIPNAME';
+		newscripmsg = newscripmsg.replace('SCRIPNAME', scripname);
+		var ailink = `https://wa.me/917045576472?text=${encodeURIComponent(newscripmsg)}`;
+
+		links.forEach(function (link) {
+		  link.href = ailink;
+		  link.target = '_blank';
+		});
+	}
+}
+
+
+function genericSelected() {
+	var newsCard = document.getElementById("newsdata");
+	callForNews(newsCard, isin, isGeneric);
+}
+
+function scrollStoxCallsPerformance() {
+	const marquee = document.getElementById('marquee');
+	const container = document.querySelector('.marquee-container');
+
+	// Clone content until it fills more than twice the container width
+	const content = marquee.innerHTML;
+	let totalWidth = marquee.scrollWidth;
+	while (totalWidth < container.offsetWidth * 5) {
+		marquee.innerHTML += content;
+		totalWidth = marquee.scrollWidth;
+	}
+
+	// Set animation duration dynamically based on total width
+	const speedFactor = 180; // Adjust speed for slower or faster scrolling
+	const duration = totalWidth / speedFactor;
+	marquee.style.animation = `scroll ${duration}s linear infinite`;
+
+	// Add hover event listeners for pause and resume
+	let marqueeStyle = marquee.style;
+
+	container.addEventListener('mouseenter', () => {
+		marqueeStyle.animationPlayState = 'paused';
+	});
+
+	container.addEventListener('mouseleave', () => {
+		marqueeStyle.animationPlayState = 'running';
+	});
+}
+
+function scrollindicesData() {
+	const marquee = document.getElementById('marquee-indices');
+	const container = document.querySelector('.marquee-container');
+
+	// Clone content until it fills more than twice the container width
+	const content = marquee.innerHTML;
+	let totalWidth = marquee.scrollWidth;
+	while (totalWidth < container.offsetWidth * 3) {
+		marquee.innerHTML += content;
+		totalWidth = marquee.scrollWidth;
+	}
+
+	// Set animation duration dynamically based on total width
+	const speedFactor = 180; // Adjust speed for slower or faster scrolling
+	const duration = totalWidth / speedFactor;
+	marquee.style.animation = `scroll ${duration}s linear infinite`;
+
+	// Add hover event listeners for pause and resume
+	let marqueeStyle = marquee.style;
+
+	container.addEventListener('mouseenter', () => {
+		marqueeStyle.animationPlayState = 'paused';
+	});
+
+	container.addEventListener('mouseleave', () => {
+		marqueeStyle.animationPlayState = 'running';
+	});
+}
+
+var marqueeStockPerformance = document.getElementById("marquee");
+callForMarqueeStoxcalls(marqueeStockPerformance);
+
+
+window.onload = function () {
+	stockChart = new CanvasJS.StockChart("chartdata", {
+theme: "light2",
+xValueType: "dateTime", // Interpret x values as date-time
+charts: [
+	{
+		title: { text: "Price" },
+		height: "60%", // Price chart height
+		axisY: {
+			prefix: "₹"
+		},
+		data: [
+			{
+				type: "candlestick",
+				yValueFormatString: "#,###.##",
+				risingColor: "green", // Green for positive movement
+				fallingColor: "red",  // Red for negative movement
+				dataPoints: stockChartDataPoint1
+			}
+		]
+	},
+	{
+		title: { text: "Volume" },
+		height: "40%", // Volume chart height
+		axisY: {
+			margin: 0 // Remove padding from the y-axis
+		},
+		axisX: {
+			margin: 0 // Remove padding from the x-axis
+		},
+		interlacedColor: null, // Optional: Disable background lines for a cleaner look
+		data: [
+			{
+				dataPoints: stockChartDataPoint2
+			}
+		]
+	}
+],
+rangeSelector: {
+  enabled: false, //Change it to true to enable Range Selector
+
+},
+navigator:{
+	enabled: false
+}
+});
+
+};
+
+</script>
+<script>
+
+function scripSearchData(scrip, isGeneric) {
+	fetch(`https://activity.stoxbox.in:9016/stxauthentication/search?&query=${scrip}%20eq`)
+	.then(response => response.json())
+	.then(data => {
+		var finalScrip = data.filter((item) => item.S === scrip);
+		if( finalScrip.length > 0 ){
+			var scripData = finalScrip[0];
+			MS = scripData.MS;
+			T = scripData.T;
+			S = scripData.S;
+			SD = scripData.SD;
+			isin = scripData.IC;
+			scripSelected(MS, T, S, SD, isin, scrip, isGeneric);
+			
+			console.log(">>>>scripSearchData");
+		}
+	})
+	.catch(error => {console.error('Error:', error)});
+	
+	
+}
+// Function to get the value of a specific query parameter
+function getQueryParam(param) {
+	const urlParams = new URLSearchParams(window.location.search);
+	let stockSymbol = urlParams.get(param);
+
+	if (!stockSymbol) {
+		let path = window.location.pathname.split("/");
+		stockSymbol = path[path.length - 1]; // Get last part (stk-ACC)
+
+		if( stockSymbol && stockSymbol.length > 0 && stockSymbol !== "stockdata"){
+			try{
+			history.replaceState(null, "", window.location.origin + "/stockdata/" + stockSymbol);}
+			catch(e){}
+		}
+	}
+	if( stockSymbol !== "" ){
+		stockSymbol = stockSymbol.toUpperCase();
+		if( stockSymbol === "STOCKDATA" || stockSymbol === "STOCKDATA.HTML" ){
+			stockSymbol = "";
+		}
+	}
+	return stockSymbol;
+}
+
+// Read the value of the 'scripinfo' parameter
+var scripInfoValue = getQueryParam('si');
+
+// Alert the value
+if (scripInfoValue) {
+	scripInfoValue = scripInfoValue.replace("STK-","");
+	scripInfoValue = scripInfoValue.replace("stk-","");
+
+	var scripSpecific = document.getElementById("scrip-specific-data");
+	scripSpecific.style.display = "";
+	var genericData = document.getElementById("generic-data");
+	genericData.style.display = 'none';
+	var searchForm = document.getElementById("search-script-form");
+	searchForm.style.display = "none";
+	isGeneric = false;
+	toggleReset();
+	
+	scripSearchData(scripInfoValue, isGeneric);
+	
+	
+} else {
+	isGeneric = true;
+	toggleReset();
+	var scripSpecific = document.getElementById("scrip-specific-data");
+	scripSpecific.style.display = "none";
+	var genericData = document.getElementById("generic-data");
+	genericData.style.display = 'none';
+
+}
+</script>

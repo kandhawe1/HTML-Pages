@@ -1,0 +1,174 @@
+var sIP, sPort, sMode;
+
+sIP = "wave.bpwealth.com";
+sPort = "4511";
+sMode = "wss"
+
+function Connect_ClickEvent()
+{
+	try
+	{
+		//get values from user
+		msgCount = 0;
+		ConnectSocket(sMode,sIP,sPort);
+	}
+	catch(e)
+	{
+	}
+}
+
+function fragmentPacket(_requestPacket)
+{
+		var _strHead = _strHead = String.fromCharCode('5'); //5 comprression char
+
+	  var i;
+	  var _data = new ArrayBuffer(_strHead.length);
+	  var _headerBytes = new Uint8Array(_data);
+	
+	  for (i = 0; i < _strHead.length; i += 1) {
+	      _headerBytes[i] = _strHead.charCodeAt(i);
+	  }
+	  var _baRequest;
+	  _baRequest = HandleCompressedData(_requestPacket);
+	 
+	
+	  var _length = _baRequest.length + 4;
+	  var _lenLength = _length.toString().length;
+	  var _lengthString = "";
+	
+	  for (i = 0; i < (5 - _lenLength); i++) {
+	      _lengthString += "0";
+	  }
+	
+	  _lengthString += _length.toString();
+	
+	  _data = new ArrayBuffer(_lengthString.length);
+	  var _lenBytes = new Uint8Array(_data);
+	
+	  for (i = 0; i < _lengthString.length; i += 1) {
+	      _lenBytes[i] = _lengthString.charCodeAt(i);
+	  }
+	
+	  var _baActualSend = new Uint8Array(5 + _length);
+	  _baActualSend.set(_lenBytes);
+	  _baActualSend.set(_baRequest, 5);
+	
+	  var _outputStream = new Uint8Array(_headerBytes.length + _baActualSend.length);
+	  _outputStream.set(_headerBytes);
+	  _outputStream.set(_baActualSend, 1);
+	   return _outputStream.buffer;
+}
+
+function Disconnect_ClickEvent()
+{
+	try
+	{
+		CloseSocket();
+	}
+	catch(e)
+	{
+	}
+}
+
+function Clear_ClickEvent()
+{
+
+}
+
+function clearStatus()
+{
+	document.getElementById('taConnectionStatus').value='';
+}
+
+function clearResponse()
+{
+	document.getElementById('taServerMessage').value ='';
+}
+
+function Send_ClickEvent(sType)
+{
+	try
+	{
+		UpdateConnectionStatus('Sending message on socket');
+		var sMsg ='',sMsgToSend ='';
+		if(sType == 'TL')
+		{
+			sMsg = document.getElementById('txtMessage').value;
+			var sTokenArr = sMsg.split(',')
+			sMsgToSend = "63=FT3.0|64=206|65=84|66=19:02:31|4=|";
+			 
+			for(var i=0;i<sTokenArr.length;i++)
+			{
+				sMsgToSend += "1=" + (sTokenArr[i].split('_')[0]) + "$7=" + sTokenArr[i].split('_')[1] + "|";
+			}
+			sMsgToSend += "230=1";
+			
+			
+		}
+		else if(sType == 'B5')
+		{
+			sMsg = document.getElementById('txtMessageB5').value;
+			sMsgToSend = "63=FT3.0|64=127|65=84|66=19:02:31|4=|1=" + (sMsg.split('_')[0]) + "|7=" + sMsg.split('_')[1] + "|230=1";
+		}
+		
+		SendMessageOnSocket(sMsgToSend);
+	}
+	catch(ex)
+	{
+		UpdateConnectionStatus('Error occurred while sending message on socket. Reason : ' + ex.message + ' | Stack trace : ' + ex.stack);
+	}
+}
+
+var msgCount = 0;
+function UpdateConnectionStatus(msg){
+	var obj = new Date();
+	var hr,min,sec;
+	
+	hr = obj.getHours().toString();
+	min = obj.getMinutes().toString();
+	sec = obj.getSeconds().toString();
+	
+	if(hr.length==1)
+		hr = '0' + hr;
+		
+	if(min.length==1)
+		min = '0' + min;
+		
+	if(sec.length==1)
+		sec = '0' + sec;
+	
+	var objTime = hr + ':' + min + ':' + sec;
+	document.getElementById('taConnectionStatus').value = objTime + ' - ' + msg + '\n' + document.getElementById('taConnectionStatus').value;
+	
+}
+
+function UpdateServerReceivedMessage(msg){
+	var obj = new Date();
+	var hr,min,sec;
+	
+	hr = obj.getHours().toString();
+	min = obj.getMinutes().toString();
+	sec = obj.getSeconds().toString();
+	
+	if(hr.length==1)
+		hr = '0' + hr;
+		
+	if(min.length==1)
+		min = '0' + min;
+		
+	if(sec.length==1)
+		sec = '0' + sec;
+	
+	var objTime = hr + ':' + min + ':' + sec;
+	
+	if(msgCount == 100)
+	{
+		msgCount =0;
+		document.getElementById('taServerMessage').value ='';
+	}
+	
+	document.getElementById('taServerMessage').value = objTime + ' - ' + msg + '\n' + document.getElementById('taServerMessage').value;
+	msgCount++;
+	
+	
+};

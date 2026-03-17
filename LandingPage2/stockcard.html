@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Card</title>
+    <style>
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .stock-card {
+            width: 230px;
+            height: 245px;
+            background-color: #563eec;
+            border-radius: 10px;
+            color: white;
+            padding: 20px;
+            position: relative;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .stock-card .target-badge {
+            position: absolute;
+            top: 71px;
+            left: -30px;
+			background: #21BF5B;
+			background: linear-gradient(90deg, rgba(33, 191, 91, 1) 0%, rgba(17, 97, 46, 1) 48%);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 12px;
+            transform: rotate(-45deg); /* This rotates the badge diagonally */
+            transform-origin: top left;
+            z-index: 1;
+        }
+
+        /* Flexbox for logo and name */
+        .stock-card .logo-name{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+		
+        .stock-card .logo {
+            width: 64px;
+            height: 50px;
+            background-color: white;
+            border-radius: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .stock-card .logo img {
+            width: 45px;
+            height: 45px;
+			
+        }
+
+        .stock-card div {
+            font-size: 22px;
+            font-weight: bold;
+            text-align: right; /* Right-align company name */
+            color: white;
+        }
+
+        .stock-card .price-info {
+            text-align: center;
+            margin-bottom: 15px;
+			margin-top: 20px;
+        }
+
+        .stock-card .price-info span {
+            display: block;
+            font-size: 14px;
+			text-align: center;
+        }
+
+        .stock-card .price-info .rec-price {
+            font-weight: bold;
+        }
+
+        .stock-card .price-info .target-price {
+            font-weight: bold;
+        }
+		
+		.stock-card .price-info .rec-price-field {
+            font-weight: bold;
+        }
+
+        .stock-card .price-info .target-price-field {
+            font-weight: bold;
+        }
+
+        .stock-card .return-info {
+            text-align: center;
+			background-color: white;
+			border-radius: 5px;
+			padding: 5px;
+			margin-top: 20px;
+        }
+
+        .stock-card .return-info span {
+            display: block;
+            font-size: 16px;
+            font-weight: bold;
+			text-align: left;
+			
+        }
+		
+		.stock-card .return-info .ret-price {
+            color: #22c55e;
+        }
+
+        .stock-card .return-info .ret-price-field {
+            color: #787878;
+        }
+
+        .stock-card .arrow {
+            color: green;
+        }
+
+    </style>
+</head>
+
+<body>
+    <div class="stock-card">
+        <!-- Target Achieved Badge -->
+        <div class="target-badge">TARGET ACHIEVED</div>
+
+        <!-- Logo and Name Section (flex row) -->
+        <div class="logo-name" style="padding: 20px 20px 0px 30px !important;">
+            <!-- Logo Section -->
+            <div class="logo">
+                <img src="https://stoxbox.s3.ap-south-1.amazonaws.com/companylogo/20Microns_31894580010_23450.png" alt="Logo">
+            </div>
+            <!-- Name Section -->
+            <div>BHARTI AIRTEL</div>
+        </div>
+		
+		<div class="logo-name price-info">
+            <div><span class="rec-price">₹ 1,280</span> <span class="rec-price-field">Rec Price</span></div>
+            <div><span class="target-price">₹ 1,502</span> <span class="target-price-field">Target Price</span></div>
+        </div>
+
+        <!-- Return Info -->
+        <div class="logo-name return-info">
+            <span><span class="ret-price">+17.19%</span> <span class="ret-price-field">Return</span></span>
+            <span><img style="vertical-align: middle; zoom: 75%" src="assets/images/greenarrow.png" alt="arrowup"></span>
+        </div>
+    </div>
+
+</body>
+
+</html>

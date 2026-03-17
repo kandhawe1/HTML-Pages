@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Step Process with Tick</title>
+    <style>
+
+        /* Container for the items */
+        .steps-container {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        /* Individual step */
+        .step {
+            text-align: left;
+            width: 20%;
+            position: relative;
+        }
+
+        .step img {
+            width: 50px;
+            height: 50px;
+            margin-bottom: 10px;
+        }
+
+        .step p {
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .step span {
+            font-weight: bold;
+        }
+
+        .step::after {
+            content: "";
+			position: absolute;
+			top: 19%;
+			left: 27%;
+			width: 171px;
+			height: 2px;
+			background-color: #ccc9d9;
+			/* margin-left: 10px; */
+        }
+
+        /* Green tick mark for last step */
+        .tick-mark {
+            position: absolute;
+            top: 0px;
+            left: 100%;
+            margin-left: 10px;
+            background-color: green;
+            color: white;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 16px;
+            font-weight: bold;
+			z-index:1;
+        }
+		
+		.step:last-child::after {
+                display: none;
+            }
+
+        /* Mobile responsiveness */
+        @media (max-width: 768px) {
+            .steps-container {
+                flex-direction: column;
+                justify-content: center;
+                align-items: flex-start;
+            }
+
+            .step {
+                width: 80%;
+                display: flex;
+                align-items: anchor-center;
+				margin-bottom: 10px;
+            }
+
+            .step img {
+                margin-right: 10px;
+            }
+
+            /* Line connecting steps in mobile */
+            .step::after {
+                content: "";
+				position: absolute;
+				left: 4%;
+				top: 82%;
+				width: 2px;
+				height: 40px;
+				background-color: #ccc9d9;
+				margin-left: -1px;
+            }
+
+            .tick-mark {
+                position: absolute;
+                top: -10px;
+                left: 1%;
+                margin-left: -12px;
+                width: 50px;
+                height: 50px;
+                font-size: 12px;
+            }
+			
+			.step:last-child::after {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="steps-container">
+        <!-- Step 1 -->
+        <div class="step">
+            <img src="assets/images/1_step_kyc.png" alt="Step 1">
+            <div>
+                <div>Step 1:</div>
+                <span>Complete KYC</span>
+            </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step">
+            <img src="assets/images/2_step_kyc.png" alt="Step 2">
+            <div>
+                <div>Step 2:</div>
+                <span>Download the StoxBox App</span>
+            </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step">
+            <img src="assets/images/3_step_kyc.png" alt="Step 3">
+            <div>
+                <div>Step 3:</div>
+                <span>Log In to Your Account</span>
+            </div>
+        </div>
+
+        <!-- Step 4 (last step) -->
+        <div class="step">
+            <img src="assets/images/4_step_kyc.png" alt="Step 4">
+            <div>
+                <div>Step 4:</div>
+                <span>Access StoxCalls and Trade</span>
+            </div>
+        </div>
+		
+		<div class="step" style="width:0px;">
+            <img src="assets/images/5_step_kyc.png" alt="Step 5">
+            <div>
+                <div></div>
+                <span></span>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

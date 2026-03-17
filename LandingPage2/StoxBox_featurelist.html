@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>StoxBox Features</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      transition: background-color 1s ease-in-out;
+    }
+	
+	body{
+	background: #111;
+	}
+
+    #featureText {
+      text-align: center;
+      color: #fff;
+      font-weight: bold;
+      transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+      opacity: 0;
+      transform: translateY(20px);
+      position: absolute;
+      width: 90%;
+      word-wrap: break-word;
+    }
+
+    #featureText.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .dots {
+      position: absolute;
+      bottom: 20px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.3);
+    }
+
+    .dot.active {
+      background: #fff;
+    }
+
+    @media (min-width: 1200px) { #featureText { font-size: 5rem; } }
+    @media (min-width: 768px) and (max-width: 1199px) { #featureText { font-size: 4rem; } }
+    @media (max-width: 767px) { #featureText { font-size: 3rem; } }
+    @media (max-width: 480px) { #featureText { font-size: 2.5rem; } }
+  </style>
+</head>
+<body>
+
+  <div id="featureText">Welcome to StoxBox</div>
+  <div class="dots" id="dotContainer"></div>
+
+  <script>
+    const features = ["StoxBox", "StoxCalls", "IPO", "NFO", "Mutual Fund", "Markedopedia", "HotBox", "StoxBOT"];
+    const backgroundColors = ["#0d1117", "#1e3d59", "#ff6f61", "#1abc9c", "#9b59b6", "#f39c12", "#3498db", "#2ecc71"];
+    const featureText = document.getElementById('featureText');
+    const dotContainer = document.getElementById('dotContainer');
+    const body = document.body;
+
+    let currentIndex = 0;
+
+    // Create dots
+    features.forEach(() => {
+      const dot = document.createElement('div');
+      dot.classList.add('dot');
+      dotContainer.appendChild(dot);
+    });
+
+    const dots = document.querySelectorAll('.dot');
+
+    function showFeature() {
+      featureText.classList.remove('active');
+      dots.forEach(dot => dot.classList.remove('active'));
+
+      setTimeout(() => {
+        // ✅ Update index BEFORE showing
+        currentIndex = (currentIndex + 1) % features.length;
+
+        // ✅ Set new background and text
+        body.style.backgroundColor = backgroundColors[currentIndex];
+        featureText.textContent = features[currentIndex];
+        featureText.classList.add('active');
+        dots[currentIndex].classList.add('active');
+      }, 500);
+    }
+
+    // Start with index -1 so first increment shows index 0
+    currentIndex = -1;
+    showFeature();
+    setInterval(showFeature, 3000);
+  </script>
+
+</body>
+</html>

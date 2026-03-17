@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title id="page-title">Stock Data - Dynamic Schema</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+  <h1 id="scrip-name">Loading...</h1>
+  <div id="price"></div>
+  <div id="technical"></div>
+
+  <script>
+    // Simulate API response
+    const stockData = {
+      name: "Reliance Industries Ltd",
+      symbol: "RELIANCE",
+      exchange: "NSE",
+      price: "₹2,715.50",
+      open: "₹2,700.00",
+      high: "₹2,735.90",
+      low: "₹2,685.00",
+      close: "₹2,695.25",
+      rsi: "64.35",
+      macd: "+12.5 (Bullish Crossover)",
+      support: "₹2,650.00",
+      resistance: "₹2,760.00",
+      trend: "Uptrend"
+    };
+
+    // Populate HTML
+    document.getElementById("scrip-name").innerText = stockData.name + " (" + stockData.symbol + ")";
+    document.getElementById("price").innerHTML = `
+      <p><strong>Current Price:</strong> ${stockData.price}</p>
+      <p><strong>Open:</strong> ${stockData.open}</p>
+      <p><strong>High:</strong> ${stockData.high}</p>
+      <p><strong>Low:</strong> ${stockData.low}</p>
+      <p><strong>Previous Close:</strong> ${stockData.close}</p>
+    `;
+
+    document.getElementById("technical").innerHTML = `
+      <h2>Technical Indicators</h2>
+      <p><strong>RSI (14):</strong> ${stockData.rsi}</p>
+      <p><strong>MACD:</strong> ${stockData.macd}</p>
+      <p><strong>Support:</strong> ${stockData.support}</p>
+      <p><strong>Resistance:</strong> ${stockData.resistance}</p>
+      <p><strong>Trend:</strong> ${stockData.trend}</p>
+    `;
+
+    // Build JSON-LD schema dynamically
+    const schema = {
+      "@context": "https://schema.org",
+      "@type": "FinancialProduct",
+      "name": stockData.name,
+      "tickerSymbol": stockData.symbol,
+      "exchange": stockData.exchange,
+      "description": `Live stock data for ${stockData.name}, including today's price, high, low, open, close, RSI, MACD, trend, support and resistance.`,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": window.location.href
+      }
+    };
+
+    // Inject JSON-LD into head
+    const scriptTag = document.createElement('script');
+    scriptTag.setAttribute("type", "application/ld+json");
+    scriptTag.textContent = JSON.stringify(schema);
+    document.head.appendChild(scriptTag);
+  </script>
+</body>
+</html>
